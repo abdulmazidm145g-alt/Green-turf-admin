@@ -177,7 +177,7 @@ slides:['https://i.postimg.cc/zBMyT816/FB-IMG-1793015031191.jpg','https://i.post
 const I={chat:'M21 12a8 8 0 01-11.8 7L3 21l2-5.2A8 8 0 1121 12z',dash:'M3 12l9-9 9 9M5 10v10h14V10',book:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4',slot:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',fin:'M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',cup:'M7 4h10v5a5 5 0 01-10 0zM5 5H3v2a3 3 0 003 3M19 5h2v2a3 3 0 01-3 3M12 14v4M8 20h8',pay:'M3 6h18v12H3zM3 10h18',out:'M9 4H5v16h4M16 8l4 4-4 4M20 12H9',ana:'M4 20V10M10 20V4M16 20v-7M22 20H2',set:'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12l2-1-2-4-2 .6-1.5-1L15 4h-4l-.5 2.6-1.5 1L7 7l-2 4 2 1v2l-2 1 2 4 2-.6 1.5 1L11 20h4l.5-2.6 1.5-1 2 .6 2-4-2-1z'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
 const NAV=[['dash','ড্যাশবোর্ড','Dashboard','dash'],['book','বুকিং','Bookings','book'],['slot','স্লট','Slots','slot'],['ana','অ্যানালিটিক্স','Analytics','ana'],['edit','কনটেন্ট','Content','edit']];
-const MORE=[['fin','হিসাব','Finance','fin'],['plans','মেম্বারশিপ','Membership','star'],['support','সাপোর্ট চ্যাট','Support chat','chat'],['live','লাইভ ম্যাচ','Live match','cup'],['events','টুর্নামেন্ট','Tournaments','cup'],['pay','পেমেন্ট নম্বর','Payment numbers','pay'],['set','সেটিংস','Settings','set'],['out','লগআউট','Logout','out']];
+const MORE=[['fin','হিসাব','Finance','fin'],['plans','মেম্বারশিপ','Membership','star'],['support','সাপোর্ট চ্যাট','Support chat','chat'],['live','লাইভ ম্যাচ','Live match','cup'],['events','টুর্নামেন্ট','Tournaments','cup'],['pay','পেমেন্ট নম্বর','Payment numbers','pay'],['notify','নোটিফিকেশন','Notifications','chat'],['set','সেটিংস','Settings','set'],['out','লগআউট','Logout','out']];
 let CHATS=[],SMSG=[],SUPID='',SUPD='',SMU=null,LVD=null,R='dash',SITE={},PLANS=[],EVS=[],BK=[],SLOTS=[],FIN=[],USERS=[],LOGINS=[],DR=null,DRD=0,DRM={plans:{},events:{}},PAY={},SP='football',DAY=dk(new Date()),FT='all',un=[];
 function dk(d){return d.toDateString()}
 const slotId=(s,ds,h)=>s+'_'+String(ds).replace(/\s+/g,'-')+'_'+h;
@@ -233,6 +233,25 @@ w(collection(db,'finance'),s=>FIN=s.docs.map(d=>({id:d.id,...d.data()})).sort((a
 const btn=(k,n,i,cls)=>`<button class="nv ${R===k?'on':''}" onclick="${k==='out'?'logout()':`go('${k}')`}">${ic(i)}<span>${n}</span></button>`;
 const unr=c=>c.un!=null?Math.max(0,(+c.un||0)-(+c.rn||0)):(c.lf==='u'&&(c.ts||0)>(c.seen||0)?1:0);const UNR=()=>CHATS.reduce((s,c)=>s+unr(c),0);let SUPFULL=0,SUPMK='',SUPH='';
 function nav(){const f=a=>a.map(([k,b,e,i])=>btn(k,T(b,e)+(k==='support'&&UNR()?' ('+UNR()+')':''),i)).join('');$('#bn').innerHTML=f(NAV);$('#sn').innerHTML='<div style="margin-bottom:12px;font:700 16px Oswald">MENU</div>'+f(MORE);$('#dn').innerHTML=f(NAV)+f(MORE)}
+window.sendNativeNotification=async()=>{
+ const status=$('#nt_status'),target=$('#nt_target')?.value,title=$('#nt_title')?.value.trim(),body=$('#nt_body')?.value.trim(),category=$('#nt_category')?.value;
+ if(!title||!body){toast(T('শিরোনাম ও মেসেজ লিখুন','Enter title and message'));return}
+ const uid=target==='user'?$('#nt_uid')?.value:'';
+ if(target==='user'&&!uid){toast(T('একজন ইউজার নির্বাচন করুন','Select a user'));return}
+ const user=auth.currentUser;if(!user){toast(T('আবার লগইন করুন','Please sign in again'));return}
+ const button=status?.previousElementSibling; if(button){button.disabled=true;button.textContent=T('পাঠানো হচ্ছে...','Sending...')}
+ if(status)status.textContent=T('নোটিফিকেশন পাঠানো হচ্ছে...','Sending notification...');
+ try{
+  const idToken=await user.getIdToken(true);
+  const payload={target:target==='user'?'user':target,uid:uid||undefined,title,body,category};
+  const res=await fetch('https://green-turf-push.greenturf121.workers.dev/send',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+idToken},body:JSON.stringify(payload)});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok||!data.success)throw new Error(data.error||data.message||('HTTP '+res.status));
+  if(status)status.textContent=T('সফল! পাঠানো হয়েছে: ','Success! Sent: ')+(data.sent??0)+T('টি ডিভাইস',' device(s)')+(data.failed?(' · '+T('ব্যর্থ: ','Failed: ')+data.failed):'');
+  toast(T('নোটিফিকেশন পাঠানো হয়েছে','Notification sent'));
+ }catch(e){if(status)status.textContent=T('পাঠানো যায়নি: ','Could not send: ')+(e.message||e);toast(T('নোটিফিকেশন পাঠানো যায়নি','Notification failed'))}
+ finally{if(button){button.disabled=false;button.textContent='🔔 '+T('Android অ্যাপে পাঠান','Send to Android app')}}
+};
 window.logout=()=>{side(0);signOut(auth)};window.go=k=>{R=k;side(0);scrollTo({top:0,behavior:'smooth'});draw()};
 const bookInc=()=>BK.flatMap(b=>pays(b).map((p,i)=>({id:'b'+b.id+'_'+i,type:p.a<0?'out':'in',amt:Math.abs(+p.a||0),sp:b.sp,ds:b.ds,hrs:b.hrs,note:nm(b)+' '+T('বুকিং','booking')+' · '+T(...(KL[p.k]||['পেমেন্ট','Payment']))+(p.m?' · '+p.m:''),ts:p.ts||b.c||0})));
 const LEDGER=()=>[...bookInc(),...FIN].sort((a,b)=>b.ts-a.ts);
@@ -308,6 +327,16 @@ ${SPORTS().map(s=>`<label>${sn(s.k)}</label><input id="pp_sp_${s.k}" type="numbe
 <label>${T('হোল্ডের সময় (মিনিট)','Hold time (minutes)')}</label><input id="pp_holdMin" type="number" min="1" value="${P.holdMin}">
 <label>${T('রিফান্ডযোগ্য বাতিলের সময় (খেলার কত ঘণ্টা আগে)','Refundable cancel window (hours before game)')}</label><input id="pp_refundHrs" type="number" min="0" value="${P.refundHrs}">
 <p class="mu" style="font-size:13px;margin:10px 0 0">${T('এর কম সময় আগে বাতিল করলে জমা টাকা ফেরত হবে না।','Cancelling later than this means the deposit is not refunded.')}</p><br><button class="btn" onclick="savePolicy()">${T('সেভ','Save')}</button></div>`},
+notify(){const opts=USERS.map(u=>`<option value="${esc(u.id)}">${esc(u.name||u.email||u.id)}${u.email?' · '+esc(u.email):''}</option>`).join('');
+return `<h2>${T('অ্যাপ নোটিফিকেশন','App notifications')}</h2>
+<div class="card"><p class="mu" style="margin-bottom:12px">${T('এখান থেকে Android অ্যাপে সরাসরি native notification পাঠাতে পারবেন।','Send native notifications directly to the Android app from here.')}</p>
+<label>${T('কাকে পাঠাবেন','Send to')}</label><select id="nt_target" onchange="document.getElementById('nt_user_wrap').style.display=this.value==='user'?'block':'none'"><option value="all">${T('সব অ্যাপ ইউজার','All app users')}</option><option value="announcements">${T('শুধু announcement subscriber','Announcement subscribers only')}</option><option value="user">${T('একজন নির্দিষ্ট ইউজার','One specific user')}</option></select>
+<div id="nt_user_wrap" style="display:none"><label>${T('ইউজার নির্বাচন','Select user')}</label><select id="nt_uid"><option value="">${T('ইউজার বাছাই করুন','Choose a user')}</option>${opts}</select></div>
+<label>${T('নোটিফিকেশনের ধরন','Notification category')}</label><select id="nt_category"><option value="announcement">Announcement</option><option value="booking">Booking</option><option value="payment">Payment</option><option value="support">Support</option><option value="tournament">Tournament</option><option value="membership">Membership</option></select>
+<label>${T('শিরোনাম','Title')}</label><input id="nt_title" maxlength="90" placeholder="${T('Green Turf থেকে নতুন আপডেট','New update from Green Turf')}">
+<label>${T('মেসেজ','Message')}</label><textarea id="nt_body" rows="4" maxlength="500" placeholder="${T('আপনার নোটিফিকেশনের লেখা লিখুন...','Write your notification message...')}"></textarea>
+<br><button class="btn" style="width:100%;padding:14px" onclick="sendNativeNotification()">🔔 ${T('Android অ্যাপে পাঠান','Send to Android app')}</button>
+<p class="mu" id="nt_status" style="font-size:13px;margin-top:10px">${T('পাঠানোর আগে শিরোনাম ও মেসেজ লিখুন।','Enter a title and message before sending.')}</p></div>`},
 set(){const sg=(v,cur,fn,l)=>`<div class="seg">${l.map(([k,n])=>`<button class="${cur===k?'on':''}" onclick="${fn}('${k}')">${n}</button>`).join('')}</div>`;
 return`<h2>${T('সেটিংস','Settings')}</h2><div class="card"><h3>${T('থিম','Theme')}</h3>${sg(0,TH,'setTh',[['system',T('ডিভাইস অনুযায়ী','Device')],['dark',T('ডার্ক','Dark')],['light',T('লাইট','Light')]])}</div><div class="card"><h3>${T('ভাষা','Language')}</h3>${sg(0,LG,'setLg',[['system',T('ডিভাইস অনুযায়ী','Device')],['bn','বাংলা'],['en','English']])}</div>`}};
 const DEFSOC=[{t:'wa',u:''},{t:'call',u:''},{t:'dir',u:''}];
