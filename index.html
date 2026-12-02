@@ -156,6 +156,7 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-ap
 import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,collection,collectionGroup,doc,setDoc,deleteDoc,onSnapshot,writeBatch,addDoc,updateDoc,deleteField}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const ADMINS=['greenturf121@gmail.com']; /* <-- নিজের admin email */
+const PUSH_WORKER_URL='https://green-turf-push.greenturf121.workers.dev';
 const app=initializeApp({apiKey:"AIzaSyCca1PWXnrW8XV_o69fyDdxelr1GM_yLi4",authDomain:"green-turf-86d36.firebaseapp.com",projectId:"green-turf-86d36",storageBucket:"green-turf-86d36.firebasestorage.app",messagingSenderId:"57008159263",appId:"1:57008159263:web:1a770c8f5b1c14bd9f732a"});
 const auth=getAuth(app),db=getFirestore(app);
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -166,6 +167,63 @@ const lang=()=>LG==='system'?((navigator.language||'en').toLowerCase().startsWit
 const T=(b,e)=>lang()==='bn'?b:e;
 const applyTheme=()=>{const d=TH==='system'?matchMedia('(prefers-color-scheme: dark)').matches:TH==='dark';document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.lang=lang();lgLang()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyTheme);
+/* ===== OneSignal Worker Notification Bridge ===== */
+const PUSH_SENT=new Map(),PUSH_INFLIGHT=new Set(),PUSH_DEDUP_MS=300000;
+const realUid=u=>{const s=String(u||'').trim();return !!s&&s!=='admin'&&s!=='offline'&&s!=='guest'&&!s.startsWith('g_')};
+const pushRoute=(cat,explicit)=>{if(explicit)return explicit;const c=String(cat||'').trim().toLowerCase();if(['booking','bookings','payment','payments','pay'].includes(c))return'profile';if(['tournament','tournaments','event','events'].includes(c))return'events';if(['membership','plan','plans'].includes(c))return'plans';return'home'};
+const cleanObj=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==undefined&&v!==null&&v!==''));
+async function pushCall(endpoint,payload,{throwOnError=false}={}){
+ const user=auth.currentUser;if(!user){if(throwOnError)throw new Error(T('আবার লগইন করুন','Please sign in again'));return{success:false,error:'Not signed in'}}
+ const dedupKey=String(payload.dedupKey||'').trim(),now=Date.now();
+ if(dedupKey){
+  if(PUSH_INFLIGHT.has(dedupKey))return{success:true,deduplicated:true};
+  const prev=PUSH_SENT.get(dedupKey);if(prev&&now-prev<PUSH_DEDUP_MS)return{success:true,deduplicated:true};
+  PUSH_INFLIGHT.add(dedupKey);
+ }
+ try{
+  const idToken=await user.getIdToken();
+  const res=await fetch(PUSH_WORKER_URL+endpoint,{
+   method:'POST',
+   headers:{'Content-Type':'application/json','Authorization':'Bearer '+idToken},
+   body:JSON.stringify(cleanObj(payload))
+  });
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok||!data.success){
+   const msg=data.error||data.message||('HTTP '+res.status);
+   console.warn('[GreenTurfPush] Delivery failed:',endpoint,msg);
+   if(throwOnError)throw new Error(msg);
+   return{success:false,sent:0,failed:1,error:msg};
+  }
+  if(dedupKey){
+   PUSH_SENT.set(dedupKey,now);
+   if(PUSH_SENT.size>200)for(const[k,ts]of PUSH_SENT)if(now-ts>PUSH_DEDUP_MS)PUSH_SENT.delete(k);
+  }
+  return data;
+ }catch(err){
+  console.warn('[GreenTurfPush] Request error:',endpoint,err?.message||String(err));
+  if(throwOnError)throw err;
+  return{success:false,sent:0,failed:1,error:err?.message||'Network error'};
+ }finally{if(dedupKey)PUSH_INFLIGHT.delete(dedupKey)}
+}
+function pushUser(opts){
+ const uid=String(opts.uid||'').trim();if(!realUid(uid))return Promise.resolve({success:false,skipped:true});
+ const cat=String(opts.category||'booking').trim().toLowerCase();
+ return pushCall('/send',{
+  target:'user',uid,targetUid:uid,
+  title:opts.title,body:opts.body,category:cat,route:pushRoute(cat,opts.route),
+  bookingId:opts.bookingId,supportId:opts.supportId,eventId:opts.eventId,planId:opts.planId,
+  bookingOwnerUid:opts.bookingOwnerUid,adminAlert:opts.adminAlert?true:undefined,
+  openSupportChat:opts.openSupportChat?true:undefined,dedupKey:opts.dedupKey
+ });
+}
+function pushAll(opts){
+ const cat=String(opts.category||'announcement').trim().toLowerCase();
+ return pushCall('/send-all',{
+  target:opts.target||'all',
+  title:opts.title,body:opts.body,category:cat,route:pushRoute(cat,opts.route),
+  eventId:opts.eventId,planId:opts.planId,dedupKey:opts.dedupKey
+ });
+}
 /* ===== demo data (user site er moto) ===== */
 const DEMO={
 sports:[{k:'football',n:'ফুটবল',e:'Football',p:2000},{k:'cricket',n:'ক্রিকেট',e:'Cricket',p:1800},{k:'badminton',n:'ব্যাডমিন্টন',e:'Badminton',p:600}],
@@ -192,7 +250,7 @@ const amt=b=>+(b.tot??b.total??b.amount??b.amt??b.sum??(b.hrs||[]).reduce((s,h)=
 const ms=x=>x?.toMillis?x.toMillis():(+x||0),fd=t=>t?new Date(t).toLocaleString(lang()==='bn'?'bn-BD':'en',{dateStyle:'medium',timeStyle:'short'}):'—';
 const nm=b=>b.name||b.nm||USERS.find(u=>u.email&&u.email===b.u)?.name||b.u||b.email||(b.uid||'').slice(0,6);
 const isP=b=>b.status==='paid'||b.status==='free'||b.status==='adv',isPend=b=>['pending','hold'].includes(b.status||'pending');
-var BM=null,BMS='',BKI=0,SWP=new Set();
+var BM=null,BMS='',BKI=0,SWP=new Set(),KNOWN_PEND=new Set();
 const DEAD=['rejected','cancelled','expired'],live=b=>!DEAD.includes(b.status);
 const PPd=()=>{const n=(v,f)=>(v!=null&&v!==''&&Number.isFinite(+v)&&+v>=0)?+v:f;return{advOn:PAY.advOn!==false,adv:n(PAY.adv,500),advSp:PAY.advSp&&typeof PAY.advSp==='object'?PAY.advSp:{},cashOn:PAY.cashOn!==false,holdMin:+PAY.holdMin>0?+PAY.holdMin:30,refundHrs:n(PAY.refundHrs,12)}};
 const pays=b=>Array.isArray(b.pays)?b.pays:(isP(b)?[{a:amt(b),ts:b.c||new Date(b.ds).getTime(),k:'full'}]:[]);
@@ -218,16 +276,39 @@ window.login=()=>{if(LGBUSY)return;const e=$('#em').value.trim(),p=$('#pw').valu
 window.side=v=>$('#side').classList.toggle('on',!!v);
 onAuthStateChanged(auth,async u=>{const L=$('#login'),b=$('#lgb');
 if(u&&!ADMINS.includes(u.email)){await signOut(auth);lgFail(lgMsg('not-admin'));return}
-un.forEach(f=>f());un=[];
+un.forEach(f=>f());un=[];BKI=0;KNOWN_PEND.clear();
 if(u){if(LGBUSY){LGBUSY=0;b.classList.remove('ld');b.classList.add('okk');setTimeout(()=>{L.classList.add('out');setTimeout(()=>{L.style.display='none'},550)},750)}else L.style.display='none';start()}
 else{L.style.display='grid';void L.offsetWidth;L.classList.remove('out');b.classList.remove('okk','ld');b.disabled=false;$('#pw').value='';$('#lgerr').textContent=''}});
+function notifyAdminNewBooking(nb){
+ const text=`${nm(nb)} · ${sn(nb.sp)} · ${nb.ds}`;
+ toast('\ud83d\udd14 '+T('নতুন বুকিং অনুরোধ: ','New booking request: ')+text);
+ if(typeof Notification!=='undefined'&&Notification.permission==='granted'){
+  try{new Notification('New Booking Request',{body:text})}catch(e){}
+ }
+ if(auth.currentUser&&realUid(nb.uid)){
+  void pushUser({
+   uid:auth.currentUser.uid,adminAlert:true,bookingOwnerUid:nb.uid,bookingId:nb.id,
+   title:'New Booking Request',body:`${nm(nb)} requested ${sn(nb.sp)} (${nb.ds})`,
+   category:'booking',route:'profile',dedupKey:'admin_newbk:'+nb.uid+':'+nb.id
+  });
+ }
+}
 function start(){const w=(r,f)=>un.push(onSnapshot(r,s=>{f(s);draw()},e=>toast('Permission: '+e.code)));
 w(doc(db,'config','site'),s=>{SITE=s.data()||{};if(!DRD)DR=null});w(doc(db,'config','payment'),s=>PAY=s.data()||{});
 w(collection(db,'plans'),s=>PLANS=s.docs.map(d=>({id:d.id,...d.data()})));w(collection(db,'events'),s=>EVS=s.docs.map(d=>({id:d.id,...d.data()})));
-w(collectionGroup(db,'bookings'),s=>{const o=bq(),first=!BKI;BKI=1;BK=s.docs.map(d=>({...d.data(),id:d.data().id||d.id,uid:d.ref.parent.parent.id})).sort((a,b)=>(b.c||0)-(a.c||0));if(!first&&bq()>o)toast('\ud83d\udd14 '+T('নতুন বুকিং অনুরোধ','New booking request'))});
+w(collectionGroup(db,'bookings'),s=>{
+ const o=bq(),first=!BKI;BKI=1;
+ BK=s.docs.map(d=>({...d.data(),id:d.data().id||d.id,uid:d.ref.parent.parent.id})).sort((a,b)=>(b.c||0)-(a.c||0));
+ const pend=BK.filter(isPend);
+ if(first){pend.forEach(b=>KNOWN_PEND.add(b.uid+':'+b.id));return}
+ const fresh=pend.filter(b=>!KNOWN_PEND.has(b.uid+':'+b.id));
+ pend.forEach(b=>KNOWN_PEND.add(b.uid+':'+b.id));
+ if(fresh.length){fresh.forEach(notifyAdminNewBooking)}
+ else if(bq()>o){toast('\ud83d\udd14 '+T('নতুন বুকিং অনুরোধ','New booking request'))}
+});
 un.push(onSnapshot(collection(db,'support'),s=>{const o=UNR();CHATS=s.docs.map(d=>({id:d.id,...d.data()}));if(UNR()>o&&R!=='support')toast('💬 '+T('নতুন সাপোর্ট মেসেজ','New support message'));draw();supRefresh()},e=>toast('Support: '+e.code)));
 w(collection(db,'slots'),s=>SLOTS=s.docs.map(d=>({id:d.id,...d.data()})));
-w(collection(db,'users'),s=>USERS=s.docs.map(d=>{const x=d.data();return{id:d.id,name:x.name||x.displayName||'',email:x.email||'',cr:ms(x.createdAt),ll:ms(x.lastLogin)}}));
+w(collection(db,'users'),s=>USERS=s.docs.map(d=>{const x=d.data();return{id:d.id,name:x.name||x.displayName||'',email:x.email||'',cr:ms(x.createdAt),ll:ms(x.lastLogin),plan:x.plan||'',planStatus:x.planStatus||'',rg:Array.isArray(x.rg)?x.rg:[],rgStatus:x.rgStatus&&typeof x.rgStatus==='object'?x.rgStatus:{}}}));
 w(collection(db,'logins'),s=>LOGINS=s.docs.map(d=>d.data()));
 w(collection(db,'finance'),s=>FIN=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts))}
 const btn=(k,n,i,cls)=>`<button class="nv ${R===k?'on':''}" onclick="${k==='out'?'logout()':`go('${k}')`}">${ic(i)}<span>${n}</span></button>`;
@@ -242,11 +323,11 @@ window.sendNativeNotification=async()=>{
  const button=status?.previousElementSibling; if(button){button.disabled=true;button.textContent=T('পাঠানো হচ্ছে...','Sending...')}
  if(status)status.textContent=T('নোটিফিকেশন পাঠানো হচ্ছে...','Sending notification...');
  try{
-  const idToken=await user.getIdToken(true);
-  const payload={target:target==='user'?'user':target,uid:uid||undefined,title,body,category};
-  const res=await fetch('https://green-turf-push.greenturf121.workers.dev/send',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+idToken},body:JSON.stringify(payload)});
-  const data=await res.json().catch(()=>({}));
-  if(!res.ok||!data.success)throw new Error(data.error||data.message||('HTTP '+res.status));
+  const endpoint=target==='user'?'/send':'/send-all';
+  const payload=target==='user'
+   ?{target:'user',uid,targetUid:uid,title,body,category,route:pushRoute(category),openSupportChat:category==='support',dedupKey:'manual:'+uid+':'+category+':'+title+':'+body+':'+Math.floor(Date.now()/15000)}
+   :{target,title,body,category,route:pushRoute(category),dedupKey:'manual:all:'+target+':'+category+':'+title+':'+body+':'+Math.floor(Date.now()/15000)};
+  const data=await pushCall(endpoint,payload,{throwOnError:true});
   if(status)status.textContent=T('সফল! পাঠানো হয়েছে: ','Success! Sent: ')+(data.sent??0)+T('টি ডিভাইস',' device(s)')+(data.failed?(' · '+T('ব্যর্থ: ','Failed: ')+data.failed):'');
   toast(T('নোটিফিকেশন পাঠানো হয়েছে','Notification sent'));
  }catch(e){if(status)status.textContent=T('পাঠানো যায়নি: ','Could not send: ')+(e.message||e);toast(T('নোটিফিকেশন পাঠানো যায়নি','Notification failed'))}
@@ -314,8 +395,12 @@ ${lst('sports',T('খেলা ও বেস প্রাইস','Sports & base 
 <button class="btn" style="width:100%;padding:14px" onclick="saveContent()">💾 ${T('সব সেভ করুন','Save all changes')}</button>`},
 fin(){const L=LEDGER().filter(x=>FT==='all'||FT===x.type);
 return`<h2>${T('আয়-ব্যয়ের হিস্ট্রি','Income & expense history')}</h2><div class="tabs">${[['all','সব','All'],['in','আয়','Income'],['out','খরচ','Expense']].map(([k,b,e])=>`<button class="${FT===k?'on':''}" onclick="FT='${k}';draw()">${T(b,e)}</button>`).join('')}</div><div class="card">${L.map(x=>`<div class="row"><div>${esc(x.note||'')}<br><small>${fd(x.ts)}${x.sp?' · '+sn(x.sp)+' · '+esc(x.ds||'')+' · '+(x.hrs||[]).map(hh).join(','):''}</small></div><div><b class="${x.type==='in'?'in':'out'}">${x.type==='in'?'+':'−'}৳${x.amt}</b> ${String(x.id).startsWith('b')?'':`<button class="btn s r" onclick="del('finance','${x.id}')">✕</button>`}</div></div>`).join('')||`<p class="mu">${T('কিছু নেই','Empty')}</p>`}</div>`},
-plans(){return mgr('plans',T('মেম্বারশিপ','Membership'),PLANS,[['n',T('নাম (বাংলা)','Name (Bangla)')],['ne','Name (English)'],['p',T('মাসিক দাম','Monthly price'),'number'],['off',T('ডিসকাউন্ট %','Discount %'),'number'],['f',T('সুবিধা বাংলা (কমা দিয়ে)','Perks Bangla (comma)')],['fe','Perks English (comma, same order)']])},
-events(){return mgr('events',T('টুর্নামেন্ট','Tournaments'),EVS,[['n',T('নাম (বাংলা)','Name (Bangla)')],['ne','Name (English)'],['sp','Sport key ('+SPORTS().map(x=>x.k).join('/')+')'],['date',T('তারিখ','Date'),'date'],['hr',T('ঘণ্টা (0-23)','Hour (0-23)'),'number'],['fee',T('ফি','Fee'),'number'],['spots',T('সিট','Spots'),'number']])},
+plans(){const mems=USERS.filter(u=>u.plan);
+const mCard=`<div class="card" style="margin-top:14px"><h3>${T('সক্রিয়/আবেদনকৃত মেম্বারশিপ','Member subscriptions')} (${mems.length})</h3>${mems.map(u=>{const pl=PLANS.find(p=>p.id===u.plan);const pn=pl?(lang()==='bn'?pl.n:(pl.ne||pl.n)):u.plan;const st=u.planStatus||'pending';return`<div class="row"><div><b>${esc(u.name||u.email||u.id)}</b> <span class="tag ${st==='approved'?'approved':st==='rejected'?'rejected':'pending'}">${esc(st)}</span><br><small>${esc(pn)}${u.email?' · '+esc(u.email):''}</small></div><div class="bka">${st!=='approved'?`<button class="btn s" onclick="setMembershipStatus('${esc(u.id)}','${esc(u.plan)}','approved')">${T('অ্যাপ্রুভ','Approve')}</button>`:''}<button class="btn s r" onclick="setMembershipStatus('${esc(u.id)}','${esc(u.plan)}','rejected')">${T('রিজেক্ট','Reject')}</button></div></div>`}).join('')||`<p class="mu">${T('কোনো মেম্বার নেই','No member subscriptions yet')}</p>`}</div>`;
+return mgr('plans',T('মেম্বারশিপ','Membership'),PLANS,[['n',T('নাম (বাংলা)','Name (Bangla)')],['ne','Name (English)'],['p',T('মাসিক দাম','Monthly price'),'number'],['off',T('ডিসকাউন্ট %','Discount %'),'number'],['f',T('সুবিধা বাংলা (কমা দিয়ে)','Perks Bangla (comma)')],['fe','Perks English (comma, same order)']])+mCard},
+events(){const regs=USERS.flatMap(u=>(u.rg||[]).map(eid=>{const ev=EVS.find(x=>x.id===eid);return{u,eid,ev,st:(u.rgStatus&&u.rgStatus[eid])||'pending'}}));
+const rCard=`<div class="card" style="margin-top:14px"><h3>${T('টুর্নামেন্ট রেজিস্ট্রেশন','Tournament registrations')} (${regs.length})</h3>${regs.map(({u,eid,ev,st})=>{const en=ev?(lang()==='bn'?ev.n:(ev.ne||ev.n)):eid;return`<div class="row"><div><b>${esc(u.name||u.email||u.id)}</b> <span class="tag ${st==='approved'?'approved':st==='rejected'?'rejected':'pending'}">${esc(st)}</span><br><small>${esc(en)}${u.email?' · '+esc(u.email):''}</small></div><div class="bka">${st!=='approved'?`<button class="btn s" onclick="setTournamentEntry('${esc(u.id)}','${esc(eid)}','approved')">${T('অ্যাপ্রুভ','Approve')}</button>`:''}<button class="btn s r" onclick="setTournamentEntry('${esc(u.id)}','${esc(eid)}','rejected')">${T('রিজেক্ট','Reject')}</button></div></div>`}).join('')||`<p class="mu">${T('কোনো রেজিস্ট্রেশন নেই','No tournament registrations yet')}</p>`}</div>`;
+return mgr('events',T('টুর্নামেন্ট','Tournaments'),EVS,[['n',T('নাম (বাংলা)','Name (Bangla)')],['ne','Name (English)'],['sp','Sport key ('+SPORTS().map(x=>x.k).join('/')+')'],['date',T('তারিখ','Date'),'date'],['hr',T('ঘণ্টা (0-23)','Hour (0-23)'),'number'],['fee',T('ফি','Fee'),'number'],['spots',T('সিট','Spots'),'number']])+rCard},
 pay(){const P=PPd(),sel=(id,v)=>`<select id="${id}"><option value="1" ${v?'selected':''}>${T('চালু','On')}</option><option value="0" ${v?'':'selected'}>${T('বন্ধ','Off')}</option></select>`;
 return`<h2>${T('পেমেন্ট নম্বর','Payment numbers')}</h2><div class="card">${['bkash','nagad','upay','rocket'].map(k=>`<label>${k}</label><input id="p_${k}" value="${esc(PAY[k]||'01892002275')}">`).join('')}<br><br><button class="btn" onclick="savePay()">${T('সেভ','Save')}</button></div>
 <h2 style="margin-top:22px">${T('অগ্রিম পেমেন্ট ও বুকিং পলিসি','Advance payment & booking policy')}</h2><div class="card">
@@ -329,7 +414,7 @@ ${SPORTS().map(s=>`<label>${sn(s.k)}</label><input id="pp_sp_${s.k}" type="numbe
 <p class="mu" style="font-size:13px;margin:10px 0 0">${T('এর কম সময় আগে বাতিল করলে জমা টাকা ফেরত হবে না।','Cancelling later than this means the deposit is not refunded.')}</p><br><button class="btn" onclick="savePolicy()">${T('সেভ','Save')}</button></div>`},
 notify(){const opts=USERS.map(u=>`<option value="${esc(u.id)}">${esc(u.name||u.email||u.id)}${u.email?' · '+esc(u.email):''}</option>`).join('');
 return `<h2>${T('অ্যাপ নোটিফিকেশন','App notifications')}</h2>
-<div class="card"><p class="mu" style="margin-bottom:12px">${T('এখান থেকে Android অ্যাপে সরাসরি native notification পাঠাতে পারবেন।','Send native notifications directly to the Android app from here.')}</p>
+<div class="card"><p class="mu" style="margin-bottom:12px">${T('এখান থেকে Android অ্যাপে সরাসরি OneSignal push notification পাঠাতে পারবেন।','Send native OneSignal push notifications directly to the Android app from here.')}</p>
 <label>${T('কাকে পাঠাবেন','Send to')}</label><select id="nt_target" onchange="document.getElementById('nt_user_wrap').style.display=this.value==='user'?'block':'none'"><option value="all">${T('সব অ্যাপ ইউজার','All app users')}</option><option value="announcements">${T('শুধু announcement subscriber','Announcement subscribers only')}</option><option value="user">${T('একজন নির্দিষ্ট ইউজার','One specific user')}</option></select>
 <div id="nt_user_wrap" style="display:none"><label>${T('ইউজার নির্বাচন','Select user')}</label><select id="nt_uid"><option value="">${T('ইউজার বাছাই করুন','Choose a user')}</option>${opts}</select></div>
 <label>${T('নোটিফিকেশনের ধরন','Notification category')}</label><select id="nt_category"><option value="announcement">Announcement</option><option value="booking">Booking</option><option value="payment">Payment</option><option value="support">Support</option><option value="tournament">Tournament</option><option value="membership">Membership</option></select>
@@ -364,17 +449,79 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)supRefresh
 window.supOpen=id=>{SMU&&SMU();SMU=null;SUPID=id;SMSG=[];SUPD='';if(id){SMU=onSnapshot(collection(db,'support',id,'msgs'),s=>{if(SUPID!==id)return;SMSG=s.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>x.ts-y.ts);supRefresh()},e=>toast('Chat: '+e.code))}SUPMK='';SUPFULL=1;draw();supRefresh()};
 window.supIn=el=>{SUPD=el.value;el.style.height='auto';el.style.height=Math.min(el.scrollHeight,110)+'px'};
 window.supSend=async()=>{const i=$('#supi'),t=((i&&i.value)||SUPD||'').trim(),sid=SUPID;if(!t||!sid)return;const cc=CHATS.find(x=>x.id===sid)||{},ts=Math.max(Date.now(),SMSG.reduce((x,m)=>Math.max(x,m.ts||0),0)+1,(cc.ts||0)+1),ut=SMSG.filter(m=>m.f==='u').reduce((x,m)=>Math.max(x,m.ts||0),cc.seen||0);SUPD='';if(i){i.value='';i.style.height='auto'}
-try{await addDoc(collection(db,'support',sid,'msgs'),{f:'a',t,ts});await setDoc(doc(db,'support',sid),{last:t.slice(0,200),lf:'a',ts,seen:ut,rn:cc.un||0},{merge:true})}catch(e){if(SUPID===sid){SUPD=t;const j=$('#supi');if(j)j.value=t}pop(0,T('পাঠানো যায়নি: ','Not sent: ')+(e.code||e.message))}};
+try{
+ await addDoc(collection(db,'support',sid,'msgs'),{f:'a',t,ts});
+ await setDoc(doc(db,'support',sid),{last:t.slice(0,200),lf:'a',ts,seen:ut,rn:cc.un||0},{merge:true});
+ if(!sid.startsWith('g_')){
+  const targetUid=sid.startsWith('u_')?sid.slice(2).trim():String(cc.uid||'').trim();
+  if(realUid(targetUid)){
+   void pushUser({uid:targetUid,title:'Green Turf Support',body:t.slice(0,450),category:'support',route:'home',openSupportChat:true,supportId:sid,dedupKey:`sup:${sid}:${ts}`});
+  }
+ }
+}catch(e){if(SUPID===sid){SUPD=t;const j=$('#supi');if(j)j.value=t}pop(0,T('পাঠানো যায়নি: ','Not sent: ')+(e.code||e.message))}};
 window.supDel=async()=>{if(!SUPID||!confirm(T('এই চ্যাট পুরো ডিলিট করবেন?','Delete this whole chat?')))return;const w=writeBatch(db);SMSG.forEach(m=>w.delete(doc(db,'support',SUPID,'msgs',m.id)));w.delete(doc(db,'support',SUPID));if(await ok(w.commit()))supOpen('')};
 window.setTh=v=>{TH=v;ss('ga_th',v);draw()};window.setLg=v=>{LG=v;ss('ga_lg',v);draw()};
 window.seedDemo=c=>{const w=writeBatch(db);DEMO[c].forEach(x=>w.set(doc(collection(db,c)),x));ok(w.commit())};
 window.upd=(c,id,k,v,t)=>{const cur=DRM[c][id]||{...(c==='plans'?PLANS:EVS).find(x=>x.id===id)};cur[k]=(k==='f'||k==='fe')?v.split(',').map(s=>s.trim()).filter(Boolean):t==='number'?+v:v;DRM[c][id]=cur};
-window.saveM=async c=>{const w=writeBatch(db);Object.values(DRM[c]).forEach(x=>{const{id,...d}=x;id.startsWith('new')?w.set(doc(collection(db,c)),d):w.set(doc(db,c,id),d,{merge:true})});if(!Object.keys(DRM[c]).length)return pop(1,T('কোনো পরিবর্তন নেই','No changes'));if(await ok(w.commit())){DRM[c]={};draw()}};
+window.saveM=async c=>{const items=Object.values(DRM[c]);if(!items.length)return pop(1,T('কোনো পরিবর্তন নেই','No changes'));
+const w=writeBatch(db),added=[],updated=[];
+items.forEach(x=>{const{id,...d}=x;if(id.startsWith('new')){const r=doc(collection(db,c));w.set(r,d);added.push({id:r.id,...d})}else{w.set(doc(db,c,id),d,{merge:true});updated.push(x)}});
+if(await ok(w.commit())){
+ DRM[c]={};draw();
+ if(c==='events'){
+  added.forEach(ev=>{
+   const name=ev.ne||ev.n||'Tournament';
+   void pushAll({title:'New Tournament',body:`${name} is now open for registration on Green Turf.`,category:'tournament',route:'events',eventId:ev.id,dedupKey:`ev_new:${ev.id}`});
+  });
+  updated.forEach(ev=>{
+   const name=ev.ne||ev.n||'Tournament';
+   USERS.filter(u=>Array.isArray(u.rg)&&u.rg.includes(ev.id)&&realUid(u.id)).forEach(u=>{
+    void pushUser({uid:u.id,title:'Tournament Updated',body:`${name} details were updated. Check the latest schedule.`,category:'tournament',route:'events',eventId:ev.id,dedupKey:`ev_upd:${ev.id}:${u.id}:${ev.date||''}:${ev.hr||''}:${ev.spots||''}`});
+   });
+  });
+ }
+}};
+window.setMembershipStatus=async(uid,planId,status)=>{
+ if(!realUid(uid))return;
+ const u=USERS.find(x=>x.id===uid),prev=u?.planStatus||'';
+ const upd=status==='rejected'?{plan:'',planStatus:'rejected'}:{plan:planId,planStatus:'approved'};
+ if(await ok(setDoc(doc(db,'users',uid),upd,{merge:true}))&&prev!==status){
+  const pl=PLANS.find(p=>p.id===planId),pn=pl?(pl.ne||pl.n):'Membership';
+  if(status==='approved'){
+   void pushUser({uid,title:'Membership Approved',body:`Your ${pn} membership has been approved.`,category:'membership',route:'plans',planId,dedupKey:`mem:${uid}:${planId}:approved`});
+  }else{
+   void pushUser({uid,title:'Membership Rejected',body:`Your ${pn} membership request was rejected. Please check your membership details.`,category:'membership',route:'plans',planId,dedupKey:`mem:${uid}:${planId}:rejected`});
+  }
+ }
+};
+window.setTournamentEntry=async(uid,eventId,status)=>{
+ if(!realUid(uid))return;
+ const u=USERS.find(x=>x.id===uid),prev=(u?.rgStatus&&u.rgStatus[eventId])||'';
+ const nextRg=status==='rejected'?(u?.rg||[]).filter(id=>id!==eventId):(u?.rg||[]);
+ const nextStatus={...(u?.rgStatus||{}),[eventId]:status};
+ if(await ok(setDoc(doc(db,'users',uid),{rg:nextRg,rgStatus:nextStatus},{merge:true}))&&prev!==status){
+  const ev=EVS.find(x=>x.id===eventId),en=ev?(ev.ne||ev.n):'Tournament';
+  if(status==='approved'){
+   void pushUser({uid,title:'Tournament Entry Approved',body:`Your registration for ${en} has been approved.`,category:'tournament',route:'events',eventId,dedupKey:`tourn:${uid}:${eventId}:approved`});
+  }else{
+   void pushUser({uid,title:'Tournament Entry Rejected',body:`Your registration for ${en} was rejected. Please check tournament details.`,category:'tournament',route:'events',eventId,dedupKey:`tourn:${uid}:${eventId}:rejected`});
+  }
+ }
+};
 window.addDoc2=c=>{const id='new'+Date.now();DRM[c][id]={id,...(c==='plans'?{n:'নতুন প্ল্যান',ne:'New plan',p:0,off:0,f:[],fe:[]}:{n:'নতুন টুর্নামেন্ট',ne:'New tournament',sp:SPORTS()[0]?.k||'football',fee:0,spots:0,hr:18,date:''})};draw()};
 window.del=(c,id)=>{if(!confirm(T('ডিলিট করবেন?','Delete?')))return;if(id.startsWith('new')){delete DRM[c][id];return draw()}delete DRM[c][id];ok(deleteDoc(doc(db,c,id)))};
 window.li=(key,i,k,v)=>{const a=dr()[key];DRD=1;if(i===-1)a.push({k:'k'+Date.now(),n:'নতুন',e:'New',p:0});else if(k)a[i][k]=v;else{if(!confirm(T('ডিলিট করবেন?','Delete?')))return;a.splice(i,1)}if(i===-1||!k)draw()};
 window.addFin=()=>{const a=+$('#fa').value;if(!a)return toast(T('টাকা দিন','Enter amount'));ok(addDoc(collection(db,'finance'),{type:$('#ft').value,amt:a,note:$('#fn').value,ts:Date.now()}));$('#fa').value=$('#fn').value=''};
-window.setB=(uid,id,st)=>{const b=BK.find(x=>x.id===id),w=writeBatch(db);w.update(doc(db,'users',uid,'bookings',id),{status:st});(b.hrs||[]).forEach(h=>{const r=doc(db,'slots',slotId(b.sp,b.ds,h));st==='rejected'?w.delete(r):w.set(r,{uid,sp:b.sp,ds:b.ds,h,ts:new Date(b.ds).getTime(),bid:id,status:st},{merge:true})});ok(w.commit())};
+window.setB=async(uid,id,st)=>{const b=bget(uid,id)||BK.find(x=>x.id===id);if(!b)return;const prev=b.status||'',w=writeBatch(db);w.update(doc(db,'users',uid,'bookings',id),{status:st});(b.hrs||[]).forEach(h=>{const r=doc(db,'slots',slotId(b.sp,b.ds,h));st==='rejected'?w.delete(r):w.set(r,{uid,sp:b.sp,ds:b.ds,h,ts:new Date(b.ds).getTime(),bid:id,status:st},{merge:true})});
+if(await ok(w.commit())&&prev!==st&&realUid(uid)){
+ if(st==='rejected'){
+  void pushUser({uid,title:'Booking Rejected',body:'Your slot booking was rejected. Please check your booking details.',category:'booking',route:'profile',bookingId:id,dedupKey:`setB:${uid}:${id}:rejected:${prev}`});
+ }else if(st==='cancelled'){
+  void pushUser({uid,title:'Booking Cancelled',body:'Your Green Turf slot booking has been cancelled.',category:'booking',route:'profile',bookingId:id,dedupKey:`setB:${uid}:${id}:cancelled:${prev}`});
+ }else if(['approved','paid','free','adv'].includes(st)){
+  void pushUser({uid,title:'Booking Approved',body:'Your Green Turf slot booking has been approved.',category:'booking',route:'profile',bookingId:id,dedupKey:`setB:${uid}:${id}:${st}:${prev}`});
+ }
+}};
 /* ===== advanced slot manager (popup) ===== */
 const HRS=[...Array(17)].map((_,i)=>i+6);let SM=null;
 const smSt=h=>{const id=slotId(SM.sp,SM.day,h),sl=SLOTS.find(x=>x.id===id),bk=BK.find(b=>b.sp===SM.sp&&b.ds===SM.day&&(b.hrs||[]).includes(h)&&live(b));return{sl,bk,st:bk||(sl&&sl.status!=='busy'&&sl.status!=='closed')?'booked':sl?sl.status:'free'}};
@@ -431,21 +578,59 @@ window.fld=(i,k,v)=>{const f=dr().fields;DRD=1;if(i===-1)f.push({k:'',v:''});els
 window.savePolicy=()=>{const n=id=>{const v=$('#'+id).value.trim();return v===''?null:Math.max(0,+v||0)};const sp={};SPORTS().forEach(s=>{const v=n('pp_sp_'+s.k);if(v)sp[s.k]=v});
  return ok(setDoc(doc(db,'config','payment'),{advOn:$('#pp_advOn').value==='1',adv:n('pp_adv')??0,advSp:sp,cashOn:$('#pp_cashOn').value==='1',holdMin:n('pp_holdMin')||30,refundHrs:n('pp_refundHrs')??12},{mergeFields:['advOn','adv','advSp','cashOn','holdMin','refundHrs']}))};
 window.bkPay=async(uid,id,a,k,m)=>{const b=bget(uid,id);a=Math.round(+a);if(!b)return;if(!(a>0))return toast(T('টাকার পরিমাণ দিন','Enter an amount'));if(DEAD.includes(b.status))return;
- const base=pays(b),t=amt(b),net0=base.reduce((s,p)=>s+(+p.a||0),0);if(net0+a>t&&!confirm(T('মোট টাকার চেয়ে বেশি জমা হচ্ছে, তবুও সেভ করবেন?','This is more than the booking total. Save anyway?')))return;
+ const prev=b.status||'pending',base=pays(b),t=amt(b),net0=base.reduce((s,p)=>s+(+p.a||0),0);if(net0+a>t&&!confirm(T('মোট টাকার চেয়ে বেশি জমা হচ্ছে, তবুও সেভ করবেন?','This is more than the booking total. Save anyway?')))return;
  const np=[...base,{a,ts:Date.now(),k:k||(net0>0?'due':(a>=t?'full':'adv')),m:m||''}],net=np.reduce((s,p)=>s+(+p.a||0),0),st=stAfter(b,net),w=writeBatch(db);
- w.update(bref(b),{pays:np,pd:net,status:st});slotSet(w,b,'paid');if(await ok(w.commit()))BMS=''};
-window.bkHold=async(uid,id)=>{const b=bget(uid,id);if(!b)return;const w=writeBatch(db);w.update(bref(b),{status:'free',pays:Array.isArray(b.pays)?b.pays:[],pd:Array.isArray(b.pays)?paidNet(b):0});slotSet(w,b,'paid');if(await ok(w.commit()))BMS=''};
+ w.update(bref(b),{pays:np,pd:net,status:st});slotSet(w,b,'paid');
+ if(await ok(w.commit())){
+  BMS='';
+  if(realUid(uid)){
+   if(prev==='pending'){
+    void pushUser({uid,title:'Payment Approved',body:'Your payment has been successfully approved.',category:'payment',route:'profile',bookingId:id,dedupKey:`bkPay:${uid}:${id}:approved:${net}`});
+   }else{
+    void pushUser({uid,title:'Payment Received',body:`Your payment of ৳${a} has been received.`,category:'payment',route:'profile',bookingId:id,dedupKey:`bkPay:${uid}:${id}:recv:${net}`});
+   }
+  }
+ }};
+window.bkHold=async(uid,id)=>{const b=bget(uid,id);if(!b)return;const prev=b.status||'',w=writeBatch(db);w.update(bref(b),{status:'free',pays:Array.isArray(b.pays)?b.pays:[],pd:Array.isArray(b.pays)?paidNet(b):0});slotSet(w,b,'paid');
+ if(await ok(w.commit())){
+  BMS='';
+  if(prev!=='free'&&realUid(uid)){
+   void pushUser({uid,title:'Booking Approved',body:'Your Green Turf slot booking has been approved.',category:'booking',route:'profile',bookingId:id,dedupKey:`bkHold:${uid}:${id}:free`});
+  }
+ }};
 window.bkRefund=async(uid,id,a)=>{const b=bget(uid,id);a=Math.round(+a);if(!b)return;if(!(a>0))return toast(T('টাকার পরিমাণ দিন','Enter an amount'));
  const base=pays(b),net0=base.reduce((s,p)=>s+(+p.a||0),0),upd={};let r=a;
  if(net0>0){r=Math.min(a,net0);const np=[...base,{a:-r,ts:Date.now(),k:'refund',m:''}],net=np.reduce((s,p)=>s+(+p.a||0),0);upd.pays=np;upd.pd=net;if(b.status!=='cancelled')upd.status=stAfter(b,net)}
  else if(b.status!=='cancelled')return toast(T('ফেরত দেওয়ার মতো জমা নেই','Nothing received to refund'));
  if(b.status==='cancelled')upd.cx={...(b.cx||{}),done:true,amt:r};
- if(await ok(updateDoc(bref(b),upd)))BMS=''};
+ if(await ok(updateDoc(bref(b),upd))){
+  BMS='';
+  if(realUid(uid)){
+   void pushUser({uid,title:'Refund Completed',body:`Your refund of ৳${r} has been completed.`,category:'payment',route:'profile',bookingId:id,dedupKey:`bkRefund:${uid}:${id}:${r}:${net0}`});
+  }
+ }};
 window.bkKeep=async(uid,id)=>{const b=bget(uid,id),c=b&&cxInfo(b);if(!b||!c.amt)return;const np=[...pays(b),{a:c.amt,ts:Date.now(),k:'forfeit',m:b.pm||''}],net=np.reduce((s,p)=>s+(+p.a||0),0);
  if(await ok(updateDoc(bref(b),{pays:np,pd:net,cx:{...(b.cx||{}),done:true,kept:true,amt:c.amt}})))BMS=''};
-window.bkCancel=async(uid,id,refund)=>{const b=bget(uid,id);if(!b||!confirm(T('এই বুকিং বাতিল করবেন?','Cancel this booking?')))return;const c=cxInfo(b),w=writeBatch(db);slotDel(w,b);
- w.update(bref(b),{status:'cancelled',cx:{ts:Date.now(),rf:!!refund&&c.amt>0,amt:c.amt,done:false,by:'admin'}});if(await ok(w.commit()))BMS=''};
-window.bkReject=async(uid,id)=>{const b=bget(uid,id);if(!b||!confirm(T('রিজেক্ট করবেন? স্লট খালি হয়ে যাবে।','Reject this booking? The slot will be freed.')))return;const w=writeBatch(db);slotDel(w,b);w.update(bref(b),{status:'rejected'});if(await ok(w.commit()))BMS=''};
+window.bkCancel=async(uid,id,refund)=>{const b=bget(uid,id);if(!b||!confirm(T('এই বুকিং বাতিল করবেন?','Cancel this booking?')))return;const prev=b.status||'',c=cxInfo(b),w=writeBatch(db);slotDel(w,b);
+ w.update(bref(b),{status:'cancelled',cx:{ts:Date.now(),rf:!!refund&&c.amt>0,amt:c.amt,done:false,by:'admin'}});
+ if(await ok(w.commit())){
+  BMS='';
+  if(prev!=='cancelled'&&realUid(uid)){
+   const msg=(refund&&c.amt>0)?'Your Green Turf slot booking was cancelled and a refund will be processed.':'Your Green Turf slot booking has been cancelled.';
+   void pushUser({uid,title:'Booking Cancelled',body:msg,category:'booking',route:'profile',bookingId:id,dedupKey:`bkCancel:${uid}:${id}`});
+  }
+ }};
+window.bkReject=async(uid,id)=>{const b=bget(uid,id);if(!b||!confirm(T('রিজেক্ট করবেন? স্লট খালি হয়ে যাবে।','Reject this booking? The slot will be freed.')))return;const prev=b.status||'',hadPay=!!(b.txid||(+b.pa||0)>0),w=writeBatch(db);slotDel(w,b);w.update(bref(b),{status:'rejected'});
+ if(await ok(w.commit())){
+  BMS='';
+  if(prev!=='rejected'&&realUid(uid)){
+   if(hadPay){
+    void pushUser({uid,title:'Payment Rejected',body:'Your payment was rejected and your slot booking could not be confirmed.',category:'payment',route:'profile',bookingId:id,dedupKey:`bkReject:${uid}:${id}:pay`});
+   }else{
+    void pushUser({uid,title:'Booking Rejected',body:'Your slot booking was rejected. Please check your booking details.',category:'booking',route:'profile',bookingId:id,dedupKey:`bkReject:${uid}:${id}`});
+   }
+  }
+ }};
 window.bkDelete=async(uid,id)=>{const b=bget(uid,id);if(!b||!confirm(T('বুকিংয়ের রেকর্ড মুছে ফেলবেন? এটা আর ফেরানো যাবে না।','Delete this booking record permanently?')))return;const w=writeBatch(db);slotDel(w,b);w.delete(bref(b));if(await ok(w.commit()))bmClose()};
 window.bmRecv=()=>{if(!BM)return;bkPay(BM.uid,BM.id,$('#bm_a').value,$('#bm_k').value||undefined,$('#bm_m').value)};
 window.bmRef=()=>{if(BM)bkRefund(BM.uid,BM.id,$('#bm_r').value)};
