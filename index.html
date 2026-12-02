@@ -140,6 +140,12 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;str
 .bmg{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:8px}.bmg2{display:flex;gap:8px}.bmg2 input{flex:1}.bmg2 .btn{flex:1}
 .bmw{width:100%;margin-top:8px}
 .sl.fin{opacity:.5;border-style:dashed;background:var(--sf);cursor:default}.sl.fin b{text-decoration:line-through}
+.tag.submitted{color:#38bdf8;border-color:#38bdf8}.tag.verified{color:var(--g);border-color:var(--g)}.tag.unpaid{color:var(--mu);border-color:var(--ln)}.tag.refunded{color:var(--rd);border-color:var(--rd)}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.flt input{flex:2;min-width:190px}.flt select{flex:1;min-width:130px}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none;transform:none}
+#rm{position:fixed;inset:0;z-index:106;display:flex;align-items:flex-end;justify-content:center;background:#000b;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:.25s}#rm.on{opacity:1;visibility:visible}
+#rm .bmc{max-width:540px}
+@media(min-width:700px){#rm{align-items:center}}
 </style></head><body>
 <div id="login"><div class="lg" id="lgc">
 <div class="lgb"><img src="https://i.postimg.cc/wvPVf1NX/24986-removebg-preview-(1).png" alt=""><h1>GREEN <span>TURF</span><br>ADMIN</h1><p data-t="আপনার টার্ফ ব্যবসার সম্পূর্ণ কন্ট্রোল|Full control of your turf business"></p><ul><li data-t="রিয়েল-টাইম বুকিং কন্ট্রোল|Real-time booking control" style="animation-delay:.2s"></li><li data-t="স্লট ও দাম ম্যানেজ|Manage slots and pricing" style="animation-delay:.3s"></li><li data-t="আয়-ব্যয় ও অ্যানালিটিক্স|Income, expense and analytics" style="animation-delay:.4s"></li></ul></div>
@@ -154,7 +160,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;str
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,collectionGroup,doc,setDoc,deleteDoc,onSnapshot,writeBatch,addDoc,updateDoc,deleteField}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,collection,collectionGroup,doc,setDoc,deleteDoc,onSnapshot,writeBatch,addDoc,updateDoc,deleteField,runTransaction,arrayUnion}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const ADMINS=['greenturf121@gmail.com']; /* <-- নিজের admin email */
 const PUSH_WORKER_URL='https://green-turf-push.greenturf121.workers.dev';
 const app=initializeApp({apiKey:"AIzaSyCca1PWXnrW8XV_o69fyDdxelr1GM_yLi4",authDomain:"green-turf-86d36.firebaseapp.com",projectId:"green-turf-86d36",storageBucket:"green-turf-86d36.firebasestorage.app",messagingSenderId:"57008159263",appId:"1:57008159263:web:1a770c8f5b1c14bd9f732a"});
@@ -212,6 +218,7 @@ function pushUser(opts){
   target:'user',uid,targetUid:uid,
   title:opts.title,body:opts.body,category:cat,route:pushRoute(cat,opts.route),
   bookingId:opts.bookingId,supportId:opts.supportId,eventId:opts.eventId,planId:opts.planId,
+  registrationId:opts.registrationId,requestId:opts.requestId,
   bookingOwnerUid:opts.bookingOwnerUid,adminAlert:opts.adminAlert?true:undefined,
   openSupportChat:opts.openSupportChat?true:undefined,dedupKey:opts.dedupKey
  });
@@ -235,8 +242,9 @@ slides:['https://i.postimg.cc/zBMyT816/FB-IMG-1793015031191.jpg','https://i.post
 const I={chat:'M21 12a8 8 0 01-11.8 7L3 21l2-5.2A8 8 0 1121 12z',dash:'M3 12l9-9 9 9M5 10v10h14V10',book:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4',slot:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',fin:'M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',cup:'M7 4h10v5a5 5 0 01-10 0zM5 5H3v2a3 3 0 003 3M19 5h2v2a3 3 0 01-3 3M12 14v4M8 20h8',pay:'M3 6h18v12H3zM3 10h18',out:'M9 4H5v16h4M16 8l4 4-4 4M20 12H9',ana:'M4 20V10M10 20V4M16 20v-7M22 20H2',set:'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12l2-1-2-4-2 .6-1.5-1L15 4h-4l-.5 2.6-1.5 1L7 7l-2 4 2 1v2l-2 1 2 4 2-.6 1.5 1L11 20h4l.5-2.6 1.5-1 2 .6 2-4-2-1z'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
 const NAV=[['dash','ড্যাশবোর্ড','Dashboard','dash'],['book','বুকিং','Bookings','book'],['slot','স্লট','Slots','slot'],['ana','অ্যানালিটিক্স','Analytics','ana'],['edit','কনটেন্ট','Content','edit']];
-const MORE=[['fin','হিসাব','Finance','fin'],['plans','মেম্বারশিপ','Membership','star'],['support','সাপোর্ট চ্যাট','Support chat','chat'],['live','লাইভ ম্যাচ','Live match','cup'],['events','টুর্নামেন্ট','Tournaments','cup'],['pay','পেমেন্ট নম্বর','Payment numbers','pay'],['notify','নোটিফিকেশন','Notifications','chat'],['set','সেটিংস','Settings','set'],['out','লগআউট','Logout','out']];
-let CHATS=[],SMSG=[],SUPID='',SUPD='',SMU=null,LVD=null,R='dash',SITE={},PLANS=[],EVS=[],BK=[],SLOTS=[],FIN=[],USERS=[],LOGINS=[],DR=null,DRD=0,DRM={plans:{},events:{}},PAY={},SP='football',DAY=dk(new Date()),FT='all',un=[];
+const MORE=[['tournReqs','টুর্নামেন্ট রিকোয়েস্ট','Tournament Reqs','cup'],['memReqs','মেম্বারশিপ রিকোয়েস্ট','Membership Reqs','star'],['fin','হিসাব','Finance','fin'],['plans','মেম্বারশিপ','Membership','star'],['support','সাপোর্ট চ্যাট','Support chat','chat'],['live','লাইভ ম্যাচ','Live match','cup'],['events','টুর্নামেন্ট','Tournaments','cup'],['pay','পেমেন্ট নম্বর','Payment numbers','pay'],['notify','নোটিফিকেশন','Notifications','chat'],['set','সেটিংস','Settings','set'],['out','লগআউট','Logout','out']];
+let CHATS=[],SMSG=[],SUPID='',SUPD='',SMU=null,LVD=null,R='dash',SITE={},PLANS=[],EVS=[],BK=[],SLOTS=[],FIN=[],USERS=[],LOGINS=[],TOURN_REGS=[],MEM_REQS=[],DR=null,DRD=0,DRM={plans:{},events:{}},PAY={},SP='football',DAY=dk(new Date()),FT='all',un=[];
+let TRI=0,MRI=0,KNOWN_TR=new Set(),KNOWN_MR=new Set(),TR_Q='',TR_ST='all',TR_DT='all',MR_Q='',MR_ST='all',MR_DT='all',RM=null,RMS='';
 function dk(d){return d.toDateString()}
 const slotId=(s,ds,h)=>s+'_'+String(ds).replace(/\s+/g,'-')+'_'+h;
 const toast=m=>{const t=$('#ts');t.textContent=m;t.className='toast on';clearTimeout(t._);t._=setTimeout(()=>t.className='toast',2200)};
@@ -276,7 +284,7 @@ window.login=()=>{if(LGBUSY)return;const e=$('#em').value.trim(),p=$('#pw').valu
 window.side=v=>$('#side').classList.toggle('on',!!v);
 onAuthStateChanged(auth,async u=>{const L=$('#login'),b=$('#lgb');
 if(u&&!ADMINS.includes(u.email)){await signOut(auth);lgFail(lgMsg('not-admin'));return}
-un.forEach(f=>f());un=[];BKI=0;KNOWN_PEND.clear();
+un.forEach(f=>f());un=[];BKI=0;TRI=0;MRI=0;KNOWN_PEND.clear();KNOWN_TR.clear();KNOWN_MR.clear();TOURN_REGS=[];MEM_REQS=[];
 if(u){if(LGBUSY){LGBUSY=0;b.classList.remove('ld');b.classList.add('okk');setTimeout(()=>{L.classList.add('out');setTimeout(()=>{L.style.display='none'},550)},750)}else L.style.display='none';start()}
 else{L.style.display='grid';void L.offsetWidth;L.classList.remove('out');b.classList.remove('okk','ld');b.disabled=false;$('#pw').value='';$('#lgerr').textContent=''}});
 function notifyAdminNewBooking(nb){
@@ -293,6 +301,86 @@ function notifyAdminNewBooking(nb){
   });
  }
 }
+function isMemReqActive(r,nowMs=Date.now()){
+ if(!r)return false;
+ const st=String(r.approvalStatus||'pending').toLowerCase();
+ if(st!=='approved')return false;
+ const exp=ms(r.membershipExpiryDate);
+ return exp===0||exp>nowMs;
+}
+function effectiveMemApproval(r,nowMs=Date.now()){
+ if(!r)return'pending';
+ const st=String(r.approvalStatus||'pending').toLowerCase();
+ if(st==='approved'&&ms(r.membershipExpiryDate)>0&&ms(r.membershipExpiryDate)<=nowMs)return'expired';
+ return st;
+}
+function canApproveReg(rec){
+ if(!rec)return false;
+ const amtVal=+rec.amount||0;
+ if(amtVal<=0)return true;
+ return String(rec.paymentStatus||'unpaid').toLowerCase()==='verified';
+}
+function computeMembershipDates(startMs=Date.now(),durationDays=30){
+ const d=Math.max(1,Math.round(+durationDays||30));
+ return{start:startMs,expiry:startMs+d*86400000};
+}
+function computeRegKpis(tournRegs,memReqs,nowMs=Date.now()){
+ return{
+  trTotal:tournRegs.length,
+  trPending:tournRegs.filter(r=>(r.approvalStatus||'pending')==='pending').length,
+  trApproved:tournRegs.filter(r=>r.approvalStatus==='approved').length,
+  trRejected:tournRegs.filter(r=>r.approvalStatus==='rejected').length,
+  mrTotal:memReqs.length,
+  mrPending:memReqs.filter(r=>(r.approvalStatus||'pending')==='pending').length,
+  mrActive:memReqs.filter(r=>isMemReqActive(r,nowMs)).length,
+  mrRejected:memReqs.filter(r=>r.approvalStatus==='rejected').length,
+  paySubmitted:tournRegs.filter(r=>r.paymentStatus==='submitted').length+memReqs.filter(r=>r.paymentStatus==='submitted').length,
+  payVerified:tournRegs.filter(r=>r.paymentStatus==='verified').length+memReqs.filter(r=>r.paymentStatus==='verified').length
+ };
+}
+function filterRegList(list,q,st,dt,nowMs=Date.now(),isMem=false){
+ const tok=String(q||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const startToday=new Date(nowMs);startToday.setHours(0,0,0,0);
+ const cutoff=dt==='today'?startToday.getTime():dt==='7d'?(nowMs-7*86400000):dt==='30d'?(nowMs-30*86400000):0;
+ return list.filter(r=>{
+  const ap=isMem?effectiveMemApproval(r,nowMs):String(r.approvalStatus||'pending').toLowerCase();
+  const ps=String(r.paymentStatus||'unpaid').toLowerCase();
+  if(st&&st!=='all'){
+   if(st==='submitted'||st==='verified'||st==='unpaid'){if(ps!==st)return false}
+   else if(ap!==st)return false;
+  }
+  const ts=ms(r.updatedAt)||ms(r.createdAt);
+  if(cutoff>0&&ts>0&&ts<cutoff)return false;
+  if(tok.length){
+   const hay=[r.id,r.uid,r.userName,r.userEmail,r.userPhone,r.tournamentName,r.planName,r.teamName,r.paymentMethod,r.transactionId,ap,ps].filter(Boolean).join(' ').toLowerCase();
+   if(!tok.every(t=>hay.includes(t)))return false;
+  }
+  return true;
+ });
+}
+function detectNewRegEvents(nextList,knownSet,isInitial){
+ const events=[];
+ const nextKeys=new Set();
+ nextList.forEach(r=>{
+  const sig=r.id+':'+(r.approvalStatus||'pending')+':'+(r.paymentStatus||'unpaid');
+  nextKeys.add(sig);
+  if(!isInitial&&!knownSet.has(sig)){
+   if((r.approvalStatus||'pending')==='pending'||r.paymentStatus==='submitted')events.push(r);
+  }
+ });
+ knownSet.clear();
+ nextKeys.forEach(k=>knownSet.add(k));
+ return events;
+}
+function notifyAdminNewReg(kind,r){
+ const title=kind==='tournament'?(r.tournamentName||'Tournament'):(r.planName||'Membership');
+ const who=r.userName||r.userEmail||(r.uid||'').slice(0,6);
+ const msg=`${who} · ${title}${r.paymentStatus==='submitted'?' (TXID: '+(r.transactionId||'')+')':''}`;
+ toast('🔔 '+T(kind==='tournament'?'নতুন টুর্নামেন্ট আবেদন: ':'নতুন মেম্বারশিপ আবেদন: ','New '+kind+' request: ')+msg);
+ if(typeof Notification!=='undefined'&&Notification.permission==='granted'){
+  try{new Notification(kind==='tournament'?'New Tournament Registration':'New Membership Request',{body:msg})}catch(e){}
+ }
+}
 function start(){const w=(r,f)=>un.push(onSnapshot(r,s=>{f(s);draw()},e=>toast('Permission: '+e.code)));
 w(doc(db,'config','site'),s=>{SITE=s.data()||{};if(!DRD)DR=null});w(doc(db,'config','payment'),s=>PAY=s.data()||{});
 w(collection(db,'plans'),s=>PLANS=s.docs.map(d=>({id:d.id,...d.data()})));w(collection(db,'events'),s=>EVS=s.docs.map(d=>({id:d.id,...d.data()})));
@@ -306,14 +394,31 @@ w(collectionGroup(db,'bookings'),s=>{
  if(fresh.length){fresh.forEach(notifyAdminNewBooking)}
  else if(bq()>o){toast('\ud83d\udd14 '+T('নতুন বুকিং অনুরোধ','New booking request'))}
 });
+w(collection(db,'tournament_registrations'),s=>{
+ const first=!TRI;TRI=1;
+ TOURN_REGS=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(ms(b.updatedAt)||ms(b.createdAt))-(ms(a.updatedAt)||ms(a.createdAt)));
+ const fresh=detectNewRegEvents(TOURN_REGS,KNOWN_TR,first);
+ fresh.forEach(r=>notifyAdminNewReg('tournament',r));
+});
+w(collection(db,'membership_requests'),s=>{
+ const first=!MRI;MRI=1;
+ MEM_REQS=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(ms(b.updatedAt)||ms(b.createdAt))-(ms(a.updatedAt)||ms(a.createdAt)));
+ const fresh=detectNewRegEvents(MEM_REQS,KNOWN_MR,first);
+ fresh.forEach(r=>notifyAdminNewReg('membership',r));
+});
 un.push(onSnapshot(collection(db,'support'),s=>{const o=UNR();CHATS=s.docs.map(d=>({id:d.id,...d.data()}));if(UNR()>o&&R!=='support')toast('💬 '+T('নতুন সাপোর্ট মেসেজ','New support message'));draw();supRefresh()},e=>toast('Support: '+e.code)));
 w(collection(db,'slots'),s=>SLOTS=s.docs.map(d=>({id:d.id,...d.data()})));
-w(collection(db,'users'),s=>USERS=s.docs.map(d=>{const x=d.data();return{id:d.id,name:x.name||x.displayName||'',email:x.email||'',cr:ms(x.createdAt),ll:ms(x.lastLogin),plan:x.plan||'',planStatus:x.planStatus||'',rg:Array.isArray(x.rg)?x.rg:[],rgStatus:x.rgStatus&&typeof x.rgStatus==='object'?x.rgStatus:{}}}));
+w(collection(db,'users'),s=>USERS=s.docs.map(d=>{const x=d.data();return{id:d.id,name:x.name||x.displayName||'',email:x.email||'',cr:ms(x.createdAt),ll:ms(x.lastLogin),plan:x.plan||'',planStatus:x.planStatus||'',membershipExpiryDate:ms(x.membershipExpiryDate),rg:Array.isArray(x.rg)?x.rg:[],rgStatus:x.rgStatus&&typeof x.rgStatus==='object'?x.rgStatus:{}}}));
 w(collection(db,'logins'),s=>LOGINS=s.docs.map(d=>d.data()));
 w(collection(db,'finance'),s=>FIN=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts))}
 const btn=(k,n,i,cls)=>`<button class="nv ${R===k?'on':''}" onclick="${k==='out'?'logout()':`go('${k}')`}">${ic(i)}<span>${n}</span></button>`;
 const unr=c=>c.un!=null?Math.max(0,(+c.un||0)-(+c.rn||0)):(c.lf==='u'&&(c.ts||0)>(c.seen||0)?1:0);const UNR=()=>CHATS.reduce((s,c)=>s+unr(c),0);let SUPFULL=0,SUPMK='',SUPH='';
-function nav(){const f=a=>a.map(([k,b,e,i])=>btn(k,T(b,e)+(k==='support'&&UNR()?' ('+UNR()+')':''),i)).join('');$('#bn').innerHTML=f(NAV);$('#sn').innerHTML='<div style="margin-bottom:12px;font:700 16px Oswald">MENU</div>'+f(MORE);$('#dn').innerHTML=f(NAV)+f(MORE)}
+function nav(){
+ const trP=TOURN_REGS.filter(r=>(r.approvalStatus||'pending')==='pending').length;
+ const mrP=MEM_REQS.filter(r=>(r.approvalStatus||'pending')==='pending').length;
+ const f=a=>a.map(([k,b,e,i])=>btn(k,T(b,e)+(k==='support'&&UNR()?' ('+UNR()+')':k==='tournReqs'&&trP?' ('+trP+')':k==='memReqs'&&mrP?' ('+mrP+')':''),i)).join('');
+ $('#bn').innerHTML=f(NAV);$('#sn').innerHTML='<div style="margin-bottom:12px;font:700 16px Oswald">MENU</div>'+f(MORE);$('#dn').innerHTML=f(NAV)+f(MORE);
+}
 window.sendNativeNotification=async()=>{
  const status=$('#nt_status'),target=$('#nt_target')?.value,title=$('#nt_title')?.value.trim(),body=$('#nt_body')?.value.trim(),category=$('#nt_category')?.value;
  if(!title||!body){toast(T('শিরোনাম ও মেসেজ লিখুন','Enter title and message'));return}
@@ -336,14 +441,15 @@ window.sendNativeNotification=async()=>{
 window.logout=()=>{side(0);signOut(auth)};window.go=k=>{R=k;side(0);scrollTo({top:0,behavior:'smooth'});draw()};
 const bookInc=()=>BK.flatMap(b=>pays(b).map((p,i)=>({id:'b'+b.id+'_'+i,type:p.a<0?'out':'in',amt:Math.abs(+p.a||0),sp:b.sp,ds:b.ds,hrs:b.hrs,note:nm(b)+' '+T('বুকিং','booking')+' · '+T(...(KL[p.k]||['পেমেন্ট','Payment']))+(p.m?' · '+p.m:''),ts:p.ts||b.c||0})));
 const LEDGER=()=>[...bookInc(),...FIN].sort((a,b)=>b.ts-a.ts);
-function draw(){applyTheme();nav();if(BM)bmRender();const a=$('#app');if(R==='support'&&!SUPFULL&&$('#supl')){supRefresh();return}const force=SUPFULL;SUPFULL=0;if(force||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){a.innerHTML=(P[R]||P.dash)()}}
+function draw(){applyTheme();nav();if(BM)bmRender();if(RM)rmRender();const a=$('#app');if(R==='support'&&!SUPFULL&&$('#supl')){supRefresh();return}const force=SUPFULL;SUPFULL=0;if(force||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){a.innerHTML=(P[R]||P.dash)()}}
 const days=n=>[...Array(n)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(n-1-i));return d});
 const bars=(a)=>{const m=Math.max(1,...a.map(x=>x.v));return`<div class="bars">${a.map(x=>`<div title="${x.v}"><span>${x.v||''}</span><i style="height:${x.v/m*85}%"></i><span>${x.l}</span></div>`).join('')}</div>`};
 const dl=d=>d.getDate();
 const P={
-dash(){const L=LEDGER(),i=L.filter(x=>x.type==='in').reduce((s,x)=>s+x.amt,0),o=L.filter(x=>x.type==='out').reduce((s,x)=>s+x.amt,0),pn=BK.filter(isPend).length,t0=new Date().setHours(0,0,0,0);
+dash(){const L=LEDGER(),i=L.filter(x=>x.type==='in').reduce((s,x)=>s+x.amt,0),o=L.filter(x=>x.type==='out').reduce((s,x)=>s+x.amt,0),pn=BK.filter(isPend).length,t0=new Date().setHours(0,0,0,0),kpis=computeRegKpis(TOURN_REGS,MEM_REQS);
 const ev=[...USERS.filter(u=>u.cr).map(u=>({u,t:u.cr,k:'su'})),...LOGINS.map(l=>({u:{name:l.name,email:l.email,id:l.uid||''},t:l.ts,k:'si'})),...USERS.filter(u=>u.ll&&!LOGINS.some(l=>l.uid===u.id)).map(u=>({u,t:u.ll,k:'si'}))].sort((a,b)=>b.t-a.t).slice(0,15),act=(a,b)=>new Set([...LOGINS.filter(l=>l.ts>=a&&l.ts<b).map(l=>l.uid),...USERS.filter(u=>u.ll>=a&&u.ll<b).map(u=>u.id)]).size;
 return`<h2>${T('ড্যাশবোর্ড','Dashboard')}</h2><div class="grid"><div class="stat" onclick="FT='in';go('fin')"><small>${T('মোট আয়','Total income')}</small><b class="in">৳${i}</b></div><div class="stat" onclick="FT='out';go('fin')"><small>${T('মোট খরচ','Total expense')}</small><b class="out">৳${o}</b></div><div class="stat" onclick="FT='all';go('fin')"><small>${T('নেট লাভ','Net profit')}</small><b>৳${i-o}</b></div><div class="stat" onclick="FT='pending';go('book')"><small>${T('পেন্ডিং বুকিং','Pending bookings')}</small><b style="color:var(--am)">${pn}</b></div></div>
+<div class="grid" style="margin-top:12px"><div class="stat" onclick="TR_ST='pending';go('tournReqs')"><small>${T('পেন্ডিং টুর্নামেন্ট','Pending tournaments')}</small><b style="color:var(--am)">${kpis.trPending}</b><small>${T('মোট','Total')}: ${kpis.trTotal}</small></div><div class="stat" onclick="TR_ST='approved';go('tournReqs')"><small>${T('অ্যাপ্রুভড টুর্নামেন্ট','Approved tournaments')}</small><b class="in">${kpis.trApproved}</b></div><div class="stat" onclick="MR_ST='pending';go('memReqs')"><small>${T('পেন্ডিং মেম্বারশিপ','Pending memberships')}</small><b style="color:var(--am)">${kpis.mrPending}</b><small>${T('মোট','Total')}: ${kpis.mrTotal}</small></div><div class="stat" onclick="MR_ST='approved';go('memReqs')"><small>${T('সক্রিয় মেম্বারশিপ','Active memberships')}</small><b class="in">${kpis.mrActive}</b></div><div class="stat" onclick="TR_ST='submitted';go('tournReqs')"><small>${T('পেমেন্ট যাচাই বাকি','Payments to verify')}</small><b style="color:#38bdf8">${kpis.paySubmitted}</b></div><div class="stat" onclick="TR_ST='verified';go('tournReqs')"><small>${T('ভেরিফায়েড পেমেন্ট','Verified payments')}</small><b class="in">${kpis.payVerified}</b></div><div class="stat" onclick="TR_ST='rejected';go('tournReqs')"><small>${T('রিজেক্টেড রিকোয়েস্ট','Rejected requests')}</small><b class="out">${kpis.trRejected+kpis.mrRejected}</b></div></div>
 <div class="grid" style="margin-top:12px"><div class="stat" onclick="go('ana')"><small>${T('মোট ইউজার','Total users')}</small><b>${USERS.length}</b></div><div class="stat" onclick="go('ana')"><small>${T('আজ সাইন আপ','Signed up today')}</small><b class="in">${USERS.filter(u=>u.cr>=t0).length}</b></div><div class="stat" onclick="go('ana')"><small>${T('আজ সাইন ইন','Signed in today')}</small><b>${act(t0,1e15)}</b></div></div>
 <div class="card" style="margin-top:14px"><h3>${T('সাম্প্রতিক ইউজার অ্যাক্টিভিটি','Recent user activity')}</h3>${ev.map(e=>`<div class="row"><div><b>${esc(e.u.name||e.u.email||(e.u.id||'').slice(0,6))}</b><br><small>${esc(e.u.email||'')}</small></div><div style="text-align:end"><span class="tag ${e.k==='su'?'approved':''}">${e.k==='su'?T('সাইন আপ','Sign up'):T('সাইন ইন','Sign in')}</span><br><small>${fd(e.t)}</small></div></div>`).join('')||`<p class="mu">${T('কোনো ডেটা নেই','No data')}</p>`}</div>
 <div class="card"><h3>${T('খেলা অনুযায়ী আয়','Income by sport')}</h3>${SPORTS().map(s=>`<div class="row"><span>${sn(s.k)}</span><b class="in">৳${L.filter(x=>x.type==='in'&&x.sp===s.k).reduce((a,x)=>a+x.amt,0)}</b></div>`).join('')}</div>
@@ -396,11 +502,35 @@ ${lst('sports',T('খেলা ও বেস প্রাইস','Sports & base 
 fin(){const L=LEDGER().filter(x=>FT==='all'||FT===x.type);
 return`<h2>${T('আয়-ব্যয়ের হিস্ট্রি','Income & expense history')}</h2><div class="tabs">${[['all','সব','All'],['in','আয়','Income'],['out','খরচ','Expense']].map(([k,b,e])=>`<button class="${FT===k?'on':''}" onclick="FT='${k}';draw()">${T(b,e)}</button>`).join('')}</div><div class="card">${L.map(x=>`<div class="row"><div>${esc(x.note||'')}<br><small>${fd(x.ts)}${x.sp?' · '+sn(x.sp)+' · '+esc(x.ds||'')+' · '+(x.hrs||[]).map(hh).join(','):''}</small></div><div><b class="${x.type==='in'?'in':'out'}">${x.type==='in'?'+':'−'}৳${x.amt}</b> ${String(x.id).startsWith('b')?'':`<button class="btn s r" onclick="del('finance','${x.id}')">✕</button>`}</div></div>`).join('')||`<p class="mu">${T('কিছু নেই','Empty')}</p>`}</div>`},
 plans(){const mems=USERS.filter(u=>u.plan);
-const mCard=`<div class="card" style="margin-top:14px"><h3>${T('সক্রিয়/আবেদনকৃত মেম্বারশিপ','Member subscriptions')} (${mems.length})</h3>${mems.map(u=>{const pl=PLANS.find(p=>p.id===u.plan);const pn=pl?(lang()==='bn'?pl.n:(pl.ne||pl.n)):u.plan;const st=u.planStatus||'pending';return`<div class="row"><div><b>${esc(u.name||u.email||u.id)}</b> <span class="tag ${st==='approved'?'approved':st==='rejected'?'rejected':'pending'}">${esc(st)}</span><br><small>${esc(pn)}${u.email?' · '+esc(u.email):''}</small></div><div class="bka">${st!=='approved'?`<button class="btn s" onclick="setMembershipStatus('${esc(u.id)}','${esc(u.plan)}','approved')">${T('অ্যাপ্রুভ','Approve')}</button>`:''}<button class="btn s r" onclick="setMembershipStatus('${esc(u.id)}','${esc(u.plan)}','rejected')">${T('রিজেক্ট','Reject')}</button></div></div>`}).join('')||`<p class="mu">${T('কোনো মেম্বার নেই','No member subscriptions yet')}</p>`}</div>`;
+const mCard=`<div class="card" style="margin-top:14px"><div class="row" style="padding-top:0"><h3>${T('মেম্বারশিপ রিকোয়েস্ট ও সক্রিয় মেম্বার','Membership requests & active members')}</h3><button class="btn s" onclick="go('memReqs')">${T('সব রিকোয়েস্ট ম্যানেজ','Manage Requests')} (${MEM_REQS.length})</button></div>${mems.map(u=>{const pl=PLANS.find(p=>p.id===u.plan);const pn=pl?(lang()==='bn'?pl.n:(pl.ne||pl.n)):u.plan;const st=u.planStatus||'pending';return`<div class="row"><div><b>${esc(u.name||u.email||u.id)}</b> <span class="tag ${st==='approved'?'approved':st==='rejected'?'rejected':'pending'}">${esc(st)}</span><br><small>${esc(pn)}${u.email?' · '+esc(u.email):''}</small></div><div class="bka">${st!=='approved'?`<button class="btn s" onclick="setMembershipStatus('${esc(u.id)}','${esc(u.plan)}','approved')">${T('অ্যাপ্রুভ','Approve')}</button>`:''}<button class="btn s r" onclick="setMembershipStatus('${esc(u.id)}','${esc(u.plan)}','rejected')">${T('রিজেক্ট','Reject')}</button></div></div>`}).join('')||`<p class="mu">${T('কোনো মেম্বার নেই','No member subscriptions yet')}</p>`}</div>`;
 return mgr('plans',T('মেম্বারশিপ','Membership'),PLANS,[['n',T('নাম (বাংলা)','Name (Bangla)')],['ne','Name (English)'],['p',T('মাসিক দাম','Monthly price'),'number'],['off',T('ডিসকাউন্ট %','Discount %'),'number'],['f',T('সুবিধা বাংলা (কমা দিয়ে)','Perks Bangla (comma)')],['fe','Perks English (comma, same order)']])+mCard},
 events(){const regs=USERS.flatMap(u=>(u.rg||[]).map(eid=>{const ev=EVS.find(x=>x.id===eid);return{u,eid,ev,st:(u.rgStatus&&u.rgStatus[eid])||'pending'}}));
-const rCard=`<div class="card" style="margin-top:14px"><h3>${T('টুর্নামেন্ট রেজিস্ট্রেশন','Tournament registrations')} (${regs.length})</h3>${regs.map(({u,eid,ev,st})=>{const en=ev?(lang()==='bn'?ev.n:(ev.ne||ev.n)):eid;return`<div class="row"><div><b>${esc(u.name||u.email||u.id)}</b> <span class="tag ${st==='approved'?'approved':st==='rejected'?'rejected':'pending'}">${esc(st)}</span><br><small>${esc(en)}${u.email?' · '+esc(u.email):''}</small></div><div class="bka">${st!=='approved'?`<button class="btn s" onclick="setTournamentEntry('${esc(u.id)}','${esc(eid)}','approved')">${T('অ্যাপ্রুভ','Approve')}</button>`:''}<button class="btn s r" onclick="setTournamentEntry('${esc(u.id)}','${esc(eid)}','rejected')">${T('রিজেক্ট','Reject')}</button></div></div>`}).join('')||`<p class="mu">${T('কোনো রেজিস্ট্রেশন নেই','No tournament registrations yet')}</p>`}</div>`;
+const rCard=`<div class="card" style="margin-top:14px"><div class="row" style="padding-top:0"><h3>${T('টুর্নামেন্ট রেজিস্ট্রেশন রিকোয়েস্ট','Tournament registration requests')}</h3><button class="btn s" onclick="go('tournReqs')">${T('সব রিকোয়েস্ট ম্যানেজ','Manage Requests')} (${TOURN_REGS.length})</button></div>${regs.map(({u,eid,ev,st})=>{const en=ev?(lang()==='bn'?ev.n:(ev.ne||ev.n)):eid;return`<div class="row"><div><b>${esc(u.name||u.email||u.id)}</b> <span class="tag ${st==='approved'?'approved':st==='rejected'?'rejected':'pending'}">${esc(st)}</span><br><small>${esc(en)}${u.email?' · '+esc(u.email):''}</small></div><div class="bka">${st!=='approved'?`<button class="btn s" onclick="setTournamentEntry('${esc(u.id)}','${esc(eid)}','approved')">${T('অ্যাপ্রুভ','Approve')}</button>`:''}<button class="btn s r" onclick="setTournamentEntry('${esc(u.id)}','${esc(eid)}','rejected')">${T('রিজেক্ট','Reject')}</button></div></div>`}).join('')||`<p class="mu">${T('কোনো রেজিস্ট্রেশন নেই','No tournament registrations yet')}</p>`}</div>`;
 return mgr('events',T('টুর্নামেন্ট','Tournaments'),EVS,[['n',T('নাম (বাংলা)','Name (Bangla)')],['ne','Name (English)'],['sp','Sport key ('+SPORTS().map(x=>x.k).join('/')+')'],['date',T('তারিখ','Date'),'date'],['hr',T('ঘণ্টা (0-23)','Hour (0-23)'),'number'],['fee',T('ফি','Fee'),'number'],['spots',T('সিট','Spots'),'number']])+rCard},
+tournReqs(){
+ const L=filterRegList(TOURN_REGS,TR_Q,TR_ST,TR_DT,Date.now(),false);
+ const tabs=[['all','সব','All'],['pending','অপেক্ষমাণ','Pending'],['submitted','পেমেন্ট জমা','Payment submitted'],['verified','ভেরিফায়েড','Verified'],['approved','অ্যাপ্রুভড','Approved'],['rejected','রিজেক্টেড','Rejected']];
+ return`<h2>${T('টুর্নামেন্ট রেজিস্ট্রেশন রিকোয়েস্ট','Tournament Registration Requests')}</h2>
+ <div class="flt"><input placeholder="${T('নাম, ইমেইল, দল বা TXID খুঁজুন...','Search player, email, team or TXID...')}" value="${esc(TR_Q)}" oninput="TR_Q=this.value;draw()"><select onchange="TR_DT=this.value;draw()"><option value="all" ${TR_DT==='all'?'selected':''}>${T('সব সময়','All time')}</option><option value="today" ${TR_DT==='today'?'selected':''}>${T('আজ','Today')}</option><option value="7d" ${TR_DT==='7d'?'selected':''}>${T('গত ৭ দিন','Last 7 days')}</option><option value="30d" ${TR_DT==='30d'?'selected':''}>${T('গত ৩০ দিন','Last 30 days')}</option></select></div>
+ <div class="tabs">${tabs.map(([k,b,e])=>`<button class="${TR_ST===k?'on':''}" onclick="TR_ST='${k}';draw()">${T(b,e)}</button>`).join('')}</div>
+ <div class="card">${L.map(r=>{
+  const ap=r.approvalStatus||'pending',ps=r.paymentStatus||'unpaid',canApp=canApproveReg(r);
+  const idq=`'tournament','${esc(r.id)}'`;
+  return`<div class="row"><div><b>${esc(r.userName||r.userEmail||r.uid)}</b> · <span class="in">${esc(r.tournamentName||r.tournamentId)}</span><br><small>${esc(r.teamName||'—')} (${+r.playerCount||1}) · ${esc(r.userPhone||'—')} · ${(+r.amount||0)>0?'৳'+r.amount:T('ফ্রি','Free')}${r.paymentMethod?' · '+esc(r.paymentMethod):''}${r.transactionId?' · TXID: '+esc(r.transactionId):''}</small><br><small class="mu">#${esc(r.id)} · ${fd(ms(r.createdAt))}</small>${r.rejectionReason?`<br><small class="out">${T('কারণ','Reason')}: ${esc(r.rejectionReason)}</small>`:''}</div><div class="bka"><span class="tag ${ap}">${esc(ap)}</span>${(+r.amount||0)>0?`<span class="tag ${ps}">${esc(ps)}</span>`:''}${ap==='pending'&&(+r.amount||0)>0&&ps!=='verified'?`<button class="btn s" onclick="verifyRegPayment(${idq},'verified')">${T('পেমেন্ট ভেরিফাই','Verify Pay')}</button>`:''}${ap==='pending'?`<button class="btn s" ${canApp?'':'disabled'} onclick="approveRegistration(${idq})">${T('অ্যাপ্রুভ','Approve')}</button><button class="btn s r" onclick="openRegModal(${idq})">${T('রিজেক্ট','Reject')}</button>`:''}<button class="btn s o" onclick="openRegModal(${idq})">${T('বিস্তারিত','Details')}</button></div></div>`;
+ }).join('')||`<p class="mu">${T('কোনো রিকোয়েস্ট পাওয়া যায়নি','No tournament requests found')}</p>`}</div>`;
+},
+memReqs(){
+ const now=Date.now(),L=filterRegList(MEM_REQS,MR_Q,MR_ST,MR_DT,now,true);
+ const tabs=[['all','সব','All'],['pending','অপেক্ষমাণ','Pending'],['submitted','পেমেন্ট জমা','Payment submitted'],['verified','ভেরিফায়েড','Verified'],['approved','সক্রিয়','Active'],['expired','মেয়াদ শেষ','Expired'],['rejected','রিজেক্টেড','Rejected']];
+ return`<h2>${T('মেম্বারশিপ রিকোয়েস্ট','Membership Requests')}</h2>
+ <div class="flt"><input placeholder="${T('নাম, ইমেইল, প্ল্যান বা TXID খুঁজুন...','Search user, email, plan or TXID...')}" value="${esc(MR_Q)}" oninput="MR_Q=this.value;draw()"><select onchange="MR_DT=this.value;draw()"><option value="all" ${MR_DT==='all'?'selected':''}>${T('সব সময়','All time')}</option><option value="today" ${MR_DT==='today'?'selected':''}>${T('আজ','Today')}</option><option value="7d" ${MR_DT==='7d'?'selected':''}>${T('গত ৭ দিন','Last 7 days')}</option><option value="30d" ${MR_DT==='30d'?'selected':''}>${T('গত ৩০ দিন','Last 30 days')}</option></select></div>
+ <div class="tabs">${tabs.map(([k,b,e])=>`<button class="${MR_ST===k?'on':''}" onclick="MR_ST='${k}';draw()">${T(b,e)}</button>`).join('')}</div>
+ <div class="card">${L.map(r=>{
+  const ap=effectiveMemApproval(r,now),ps=r.paymentStatus||'unpaid',canApp=canApproveReg(r);
+  const idq=`'membership','${esc(r.id)}'`;
+  return`<div class="row"><div><b>${esc(r.userName||r.userEmail||r.uid)}</b> · <span class="in">${esc(r.planName||r.planId)}</span> (${+r.discountPct||0}% off)<br><small>${esc(r.userPhone||'—')} · ৳${+r.amount||0} · ${+r.durationDays||30}d${r.paymentMethod?' · '+esc(r.paymentMethod):''}${r.transactionId?' · TXID: '+esc(r.transactionId):''}</small><br><small class="mu">#${esc(r.id)} · ${fd(ms(r.createdAt))}${ms(r.membershipExpiryDate)?' · '+T('মেয়াদ শেষ','Expires')+': '+fd(ms(r.membershipExpiryDate)):''}</small>${r.rejectionReason?`<br><small class="out">${T('কারণ','Reason')}: ${esc(r.rejectionReason)}</small>`:''}</div><div class="bka"><span class="tag ${ap==='expired'?'rejected':ap}">${esc(ap)}</span>${(+r.amount||0)>0?`<span class="tag ${ps}">${esc(ps)}</span>`:''}${r.approvalStatus==='pending'&&(+r.amount||0)>0&&ps!=='verified'?`<button class="btn s" onclick="verifyRegPayment(${idq},'verified')">${T('পেমেন্ট ভেরিফাই','Verify Pay')}</button>`:''}${r.approvalStatus==='pending'?`<button class="btn s" ${canApp?'':'disabled'} onclick="approveRegistration(${idq})">${T('অ্যাপ্রুভ','Approve')}</button><button class="btn s r" onclick="openRegModal(${idq})">${T('রিজেক্ট','Reject')}</button>`:''}<button class="btn s o" onclick="openRegModal(${idq})">${T('বিস্তারিত','Details')}</button></div></div>`;
+ }).join('')||`<p class="mu">${T('কোনো রিকোয়েস্ট পাওয়া যায়নি','No membership requests found')}</p>`}</div>`;
+},
 pay(){const P=PPd(),sel=(id,v)=>`<select id="${id}"><option value="1" ${v?'selected':''}>${T('চালু','On')}</option><option value="0" ${v?'':'selected'}>${T('বন্ধ','Off')}</option></select>`;
 return`<h2>${T('পেমেন্ট নম্বর','Payment numbers')}</h2><div class="card">${['bkash','nagad','upay','rocket'].map(k=>`<label>${k}</label><input id="p_${k}" value="${esc(PAY[k]||'01892002275')}">`).join('')}<br><br><button class="btn" onclick="savePay()">${T('সেভ','Save')}</button></div>
 <h2 style="margin-top:22px">${T('অগ্রিম পেমেন্ট ও বুকিং পলিসি','Advance payment & booking policy')}</h2><div class="card">
@@ -660,10 +790,169 @@ function bmRender(){const el=$('#bmc'),b=BM&&bget(BM.uid,BM.id);if(!el)return;if
  h+=`<button class="btn o bmw" style="margin-top:18px;color:var(--rd)" onclick="bkDelete(${u})">${T('রেকর্ড মুছুন','Delete record')}</button>`;
  el.innerHTML=h}
 document.body.insertAdjacentHTML('beforeend','<div id="bm" onclick="if(event.target===this)bmClose()"><div class="bmc" id="bmc"></div></div>');
+document.body.insertAdjacentHTML('beforeend','<div id="rm" onclick="if(event.target===this)closeRegModal()"><div class="bmc" id="rmc"></div></div>');
+function findRegRec(type,id){return(type==='tournament'?TOURN_REGS:MEM_REQS).find(x=>x.id===id)}
+window.openRegModal=(type,id)=>{RM={type,id};RMS='';rmRender();$('#rm').classList.add('on')};
+window.closeRegModal=()=>{RM=null;$('#rm').classList.remove('on')};
+function rmRender(){
+ const el=$('#rmc'),r=RM&&findRegRec(RM.type,RM.id);
+ if(!el)return;if(!r){if(RM)closeRegModal();return}
+ const sig=JSON.stringify([r.approvalStatus,r.paymentStatus,r.rejectionReason,r.transactionId,r.updatedAt]);
+ if(sig===RMS)return;RMS=sig;
+ const isT=RM.type==='tournament',ap=isT?(r.approvalStatus||'pending'):effectiveMemApproval(r),ps=r.paymentStatus||'unpaid',canApp=canApproveReg(r);
+ const row=(l,v,c)=>`<div class="row"><span class="mu">${l}</span><b class="${c||''}">${v}</b></div>`;
+ const idq=`'${RM.type}','${esc(r.id)}'`;
+ let h=`<div class="bmh"><div><b style="font-size:18px">${esc(isT?(r.tournamentName||r.tournamentId):(r.planName||r.planId))}</b> <span class="tag ${ap==='expired'?'rejected':ap}">${esc(ap)}</span> <span class="tag ${ps}">${esc(ps)}</span><br><small class="mu">#${esc(r.id)} · UID: ${esc(r.uid)}</small></div><button class="btn o s" onclick="closeRegModal()">✕</button></div>`;
+ h+=row(T('নাম','User'),esc(r.userName||'—'))+row(T('ইমেইল','Email'),esc(r.userEmail||'—'))+row(T('ফোন','Phone'),esc(r.userPhone||'—'));
+ if(isT){
+  h+=row(T('দল','Team'),esc(r.teamName||'—'))+row(T('খেলোয়াড়','Players'),+r.playerCount||1);
+  if(r.notes)h+=row(T('নোট','Notes'),esc(r.notes));
+ }else{
+  h+=row(T('ডিসকাউন্ট','Discount'),(+r.discountPct||0)+'%')+row(T('মেয়াদ','Duration'),(+r.durationDays||30)+'d');
+  if(ms(r.membershipStartDate))h+=row(T('শুরু','Start'),fd(ms(r.membershipStartDate)));
+  if(ms(r.membershipExpiryDate))h+=row(T('শেষ','Expires'),fd(ms(r.membershipExpiryDate)));
+ }
+ h+=row(T('ফি','Amount'),(+r.amount||0)>0?'৳'+r.amount:T('ফ্রি','Free'));
+ h+=row(T('পেমেন্ট মাধ্যম','Method'),esc(r.paymentMethod||'—'))+row('TXID',esc(r.transactionId||'—'))+row(T('পেমেন্ট প্রমাণ','Proof note'),esc(r.paymentProof||'—'));
+ h+=row(T('জমার সময়','Created'),fd(ms(r.createdAt)));
+ if(r.reviewedByAdminUid)h+=row(T('রিভিউ করেছেন','Reviewed by'),esc(r.reviewedByAdminUid)+' · '+fd(ms(r.reviewedAt)));
+ if(r.rejectionReason)h+=row(T('বাতিলের কারণ','Rejection reason'),esc(r.rejectionReason),'out');
+ if(r.approvalStatus==='pending'&&(+r.amount||0)>0){
+  h+=`<h4 class="bmt">${T('পেমেন্ট যাচাই','Payment verification')}</h4><div class="bmg2"><button class="btn" onclick="verifyRegPayment(${idq},'verified')">✓ ${T('পেমেন্ট ভেরিফাই','Verify Payment')}</button><button class="btn o r" onclick="verifyRegPayment(${idq},'rejected')">✕ ${T('পেমেন্ট রিজেক্ট','Reject Payment')}</button></div>`;
+ }
+ if(r.approvalStatus==='pending'){
+  h+=`<h4 class="bmt">${T('অনুমোদন / বাতিল','Approval Decision')}</h4>`;
+  if(!canApp)h+=`<p class="mu" style="font-size:12.5px;color:var(--am);margin-bottom:8px">${T('পেমেন্ট ভেরিফাই না হওয়া পর্যন্ত অ্যাপ্রুভ করা যাবে না।','Cannot approve paid request until payment is verified.')}</p>`;
+  h+=`<button class="btn bmw" ${canApp?'':'disabled'} onclick="approveRegistration(${idq})">✓ ${T('অ্যাপ্রুভ করুন','Approve Request')}</button>`;
+  h+=`<label>${T('রিজেকশনের কারণ (ঐচ্ছিক)','Rejection reason (optional)')}</label><input id="rm_reason" value="${esc(r.rejectionReason||'')}" placeholder="${T('কারণ লিখুন...','Enter reason...')}">`;
+  h+=`<button class="btn r bmw" onclick="rejectRegistration(${idq},$('#rm_reason')?.value||'')">✕ ${T('রিজেক্ট করুন','Reject Request')}</button>`;
+ }
+ el.innerHTML=h;
+}
+window.verifyRegPayment=async(type,id,nextPayStatus)=>{
+ const rec=findRegRec(type,id);if(!rec)return;
+ if(nextPayStatus==='rejected'&&!confirm(T('এই পেমেন্ট রিজেক্ট করবেন?','Reject this payment submission?')))return;
+ const col=type==='tournament'?'tournament_registrations':'membership_requests';
+ const now=Date.now(),adminUid=auth.currentUser?.uid||'admin';
+ const res=await ok(updateDoc(doc(db,col,id),{paymentStatus:nextPayStatus,reviewedByAdminUid:adminUid,reviewedAt:now,updatedAt:now}));
+ if(res){
+  RMS='';rmRender();
+  if(realUid(rec.uid)){
+   const label=type==='tournament'?(rec.tournamentName||'Tournament'):(rec.planName||'Membership');
+   const payload={uid:rec.uid,category:'payment',route:type==='tournament'?'events':'plans',dedupKey:`pay:${type}:${id}:${nextPayStatus}:${now}`};
+   if(type==='tournament')payload.registrationId=id;else payload.requestId=id;
+   if(nextPayStatus==='verified'){
+    payload.title='Payment Verified';payload.body=`Your payment for ${label} has been verified. Approval will follow shortly.`;
+   }else{
+    payload.title='Payment Verification Failed';payload.body=`Your payment for ${label} could not be verified. Please submit valid payment details.`;
+   }
+   void pushUser(payload);
+  }
+ }
+};
+window.approveRegistration=async(type,id)=>{
+ const rec=findRegRec(type,id);if(!rec)return;
+ if(!canApproveReg(rec)){pop(0,T('আগে পেমেন্ট ভেরিফাই করুন','Verify payment before approving'));return}
+ if(!confirm(T('এই রিকোয়েস্টটি অ্যাপ্রুভ করবেন?','Approve this request?')))return;
+ const now=Date.now(),adminUid=auth.currentUser?.uid||'admin';
+ try{
+  if(type==='tournament'){
+   await runTransaction(db,async tx=>{
+    const regRef=doc(db,'tournament_registrations',id);
+    const regSnap=await tx.get(regRef);
+    if(!regSnap.exists())throw new Error('Registration not found');
+    const rd=regSnap.data();
+    if(!canApproveReg(rd))throw new Error('Payment must be verified before approval');
+    if(rd.approvalStatus==='approved')throw new Error('Already approved');
+    const userRef=doc(db,'users',rd.uid);
+    const userSnap=await tx.get(userRef);
+    const ud=userSnap.exists()?userSnap.data():{};
+    const evRef=doc(db,'events',rd.tournamentId);
+    const evSnap=rd.tournamentId?await tx.get(evRef):null;
+    const prevRg=Array.isArray(ud.rg)?ud.rg:[];
+    const nextRg=prevRg.includes(rd.tournamentId)?prevRg:[...prevRg,rd.tournamentId];
+    const nextStatus={...(ud.rgStatus||{}),[rd.tournamentId]:'approved'};
+    tx.update(regRef,{approvalStatus:'approved',rejectionReason:'',reviewedByAdminUid:adminUid,reviewedAt:now,updatedAt:now});
+    tx.set(userRef,{rg:nextRg,rgStatus:nextStatus},{merge:true});
+    if(evSnap&&evSnap.exists()&&(+evSnap.data().spots||0)>0){
+     tx.update(evRef,{spots:Math.max(0,(+evSnap.data().spots||0)-1)});
+    }
+   });
+   pop(1,T('টুর্নামেন্ট রিকোয়েস্ট অ্যাপ্রুভ হয়েছে','Tournament request approved'));
+   RMS='';rmRender();
+   if(realUid(rec.uid)){
+    void pushUser({uid:rec.uid,title:'Tournament Registration Approved',body:`Your registration for ${rec.tournamentName||'the tournament'} is approved!`,category:'tournament',route:'events',eventId:rec.tournamentId,registrationId:id,dedupKey:`tr_app:${id}`});
+   }
+  }else{
+   const dates=computeMembershipDates(now,rec.durationDays||30);
+   await runTransaction(db,async tx=>{
+    const reqRef=doc(db,'membership_requests',id);
+    const reqSnap=await tx.get(reqRef);
+    if(!reqSnap.exists())throw new Error('Membership request not found');
+    const md=reqSnap.data();
+    if(!canApproveReg(md))throw new Error('Payment must be verified before approval');
+    if(md.approvalStatus==='approved')throw new Error('Already approved');
+    const d=computeMembershipDates(now,md.durationDays||30);
+    const userRef=doc(db,'users',md.uid);
+    tx.update(reqRef,{approvalStatus:'approved',rejectionReason:'',reviewedByAdminUid:adminUid,reviewedAt:now,membershipStartDate:d.start,membershipExpiryDate:d.expiry,updatedAt:now});
+    tx.set(userRef,{plan:md.planId,planStatus:'approved',membershipStartDate:d.start,membershipExpiryDate:d.expiry,activeMembershipRequestId:id},{merge:true});
+   });
+   pop(1,T('মেম্বারশিপ অ্যাপ্রুভ হয়েছে','Membership request approved'));
+   RMS='';rmRender();
+   if(realUid(rec.uid)){
+    void pushUser({uid:rec.uid,title:'Membership Approved',body:`Your ${rec.planName||'Green Turf'} membership is now active until ${fd(dates.expiry)}.`,category:'membership',route:'plans',planId:rec.planId,requestId:id,dedupKey:`mr_app:${id}`});
+   }
+  }
+ }catch(e){pop(0,T('অ্যাপ্রুভ করা যায়নি: ','Could not approve: ')+(e.message||e.code||e))}
+};
+window.rejectRegistration=async(type,id,reasonInput)=>{
+ const rec=findRegRec(type,id);if(!rec)return;
+ const reason=String(reasonInput||'').trim()||T('অ্যাডমিন কর্তৃক বাতিল করা হয়েছে','Rejected by admin');
+ if(!confirm(T('এই রিকোয়েস্টটি রিজেক্ট করবেন?','Reject this request?')))return;
+ const now=Date.now(),adminUid=auth.currentUser?.uid||'admin';
+ try{
+  if(type==='tournament'){
+   await runTransaction(db,async tx=>{
+    const regRef=doc(db,'tournament_registrations',id);
+    const userRef=doc(db,'users',rec.uid);
+    const userSnap=await tx.get(userRef);
+    const ud=userSnap.exists()?userSnap.data():{};
+    const nextRg=(Array.isArray(ud.rg)?ud.rg:[]).filter(x=>x!==rec.tournamentId);
+    const nextStatus={...(ud.rgStatus||{}),[rec.tournamentId]:'rejected'};
+    tx.update(regRef,{approvalStatus:'rejected',rejectionReason:reason,reviewedByAdminUid:adminUid,reviewedAt:now,updatedAt:now});
+    tx.set(userRef,{rg:nextRg,rgStatus:nextStatus},{merge:true});
+   });
+   pop(1,T('রিজেক্ট করা হয়েছে','Registration rejected'));
+   RMS='';rmRender();
+   if(realUid(rec.uid)){
+    void pushUser({uid:rec.uid,title:'Tournament Registration Rejected',body:`Your registration for ${rec.tournamentName||'the tournament'} was rejected: ${reason}`,category:'tournament',route:'events',eventId:rec.tournamentId,registrationId:id,dedupKey:`tr_rej:${id}`});
+   }
+  }else{
+   await runTransaction(db,async tx=>{
+    const reqRef=doc(db,'membership_requests',id);
+    const userRef=doc(db,'users',rec.uid);
+    const userSnap=await tx.get(userRef);
+    const ud=userSnap.exists()?userSnap.data():{};
+    tx.update(reqRef,{approvalStatus:'rejected',rejectionReason:reason,reviewedByAdminUid:adminUid,reviewedAt:now,updatedAt:now});
+    if(ud.activeMembershipRequestId===id||ud.planStatus==='pending'){
+     tx.set(userRef,{plan:'',planStatus:'rejected',membershipStartDate:0,membershipExpiryDate:0},{merge:true});
+    }
+   });
+   pop(1,T('মেম্বারশিপ রিজেক্ট হয়েছে','Membership request rejected'));
+   RMS='';rmRender();
+   if(realUid(rec.uid)){
+    void pushUser({uid:rec.uid,title:'Membership Request Rejected',body:`Your ${rec.planName||'membership'} request was rejected: ${reason}`,category:'membership',route:'plans',planId:rec.planId,requestId:id,dedupKey:`mr_rej:${id}`});
+   }
+  }
+ }catch(e){pop(0,T('রিজেক্ট করা যায়নি: ','Could not reject: ')+(e.message||e.code||e))}
+};
 function sweep(){const n=Date.now();BK.forEach(b=>{if(b.status==='hold'&&b.hx&&b.hx<n&&!SWP.has(b.id)){SWP.add(b.id);const w=writeBatch(db);slotDel(w,b);w.update(bref(b),{status:'expired'});w.commit().catch(()=>SWP.delete(b.id))}})}
 setInterval(()=>{if(auth.currentUser)sweep()},20000);
 setInterval(()=>{if(R==='slot'&&!SM&&auth.currentUser)draw()},60000);
 window.savePay=()=>ok(setDoc(doc(db,'config','payment'),Object.fromEntries(['bkash','nagad','upay','rocket'].map(k=>[k,$('#p_'+k).value.trim()])),{merge:true}));
 window.draw=draw;window.$=$;Object.defineProperty(window,'FT',{get:()=>FT,set:v=>FT=v});Object.defineProperty(window,'SP',{get:()=>SP,set:v=>SP=v});Object.defineProperty(window,'DAY',{get:()=>DAY,set:v=>DAY=v});
+Object.defineProperty(window,'TR_Q',{get:()=>TR_Q,set:v=>TR_Q=v});Object.defineProperty(window,'TR_ST',{get:()=>TR_ST,set:v=>TR_ST=v});Object.defineProperty(window,'TR_DT',{get:()=>TR_DT,set:v=>TR_DT=v});
+Object.defineProperty(window,'MR_Q',{get:()=>MR_Q,set:v=>MR_Q=v});Object.defineProperty(window,'MR_ST',{get:()=>MR_ST,set:v=>MR_ST=v});Object.defineProperty(window,'MR_DT',{get:()=>MR_DT,set:v=>MR_DT=v});
+window.__gtAdminHelpers={isMemReqActive,effectiveMemApproval,canApproveReg,computeMembershipDates,computeRegKpis,filterRegList,detectNewRegEvents};
 applyTheme();nav();
 </script></body></html>
