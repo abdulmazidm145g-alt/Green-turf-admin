@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="bn" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Green Turf Admin</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Oswald:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07110b;--sf:#0e1c13;--sf2:#14271a;--ln:#1f3526;--tx:#eef6ef;--mu:#8fa596;--g:#b6f23a;--g2:#2f9e4f;--ink:#06160a;--rd:#ef4444;--am:#f59e0b;color-scheme:dark}
 [data-theme=light]{--bg:#f2f7f2;--sf:#fff;--sf2:#e6efe7;--ln:#d3e1d6;--tx:#0b2012;--mu:#546b5b;--g:#2f9e4f;--g2:#1f7a39;--ink:#fff;color-scheme:light}
@@ -146,6 +146,15 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;str
 #rm{position:fixed;inset:0;z-index:106;display:flex;align-items:flex-end;justify-content:center;background:#000b;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:.25s}#rm.on{opacity:1;visibility:visible}
 #rm .bmc{max-width:540px}
 @media(min-width:700px){#rm{align-items:center}}
+
+/* ===== powered by branding ===== */
+.br-box{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 16px;border-radius:16px;border:1px solid var(--ln);background:var(--bg);text-align:center}
+.br-lbl{display:flex;align-items:center;gap:8px;font:600 10px/1 'Space Grotesk',Oswald,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--mu)}
+.br-lbl i{display:inline-block;width:20px;height:1px;background:var(--ln)}
+.br-prev{display:grid;place-items:center;max-width:236px;max-height:82px;min-width:110px;min-height:44px;padding:6px 10px;border-radius:14px;border:1px solid var(--ln);background:var(--sf2);overflow:hidden}
+.br-prev video,.br-prev img{max-width:210px;max-height:66px;width:auto;height:auto;object-fit:contain;border-radius:10px;display:block}
+.br-err{color:var(--rd);font-size:12.5px;margin-top:6px}
+.br-hint{color:var(--mu);font-size:12.5px;margin-top:6px;line-height:1.45}
 </style></head><body>
 <div id="login"><div class="lg" id="lgc">
 <div class="lgb"><img src="https://i.postimg.cc/wvPVf1NX/24986-removebg-preview-(1).png" alt=""><h1>GREEN <span>TURF</span><br>ADMIN</h1><p data-t="আপনার টার্ফ ব্যবসার সম্পূর্ণ কন্ট্রোল|Full control of your turf business"></p><ul><li data-t="রিয়েল-টাইম বুকিং কন্ট্রোল|Real-time booking control" style="animation-delay:.2s"></li><li data-t="স্লট ও দাম ম্যানেজ|Manage slots and pricing" style="animation-delay:.3s"></li><li data-t="আয়-ব্যয় ও অ্যানালিটিক্স|Income, expense and analytics" style="animation-delay:.4s"></li></ul></div>
@@ -242,8 +251,8 @@ slides:['https://i.postimg.cc/zBMyT816/FB-IMG-1793015031191.jpg','https://i.post
 const I={chat:'M21 12a8 8 0 01-11.8 7L3 21l2-5.2A8 8 0 1121 12z',dash:'M3 12l9-9 9 9M5 10v10h14V10',book:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4',slot:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',fin:'M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',cup:'M7 4h10v5a5 5 0 01-10 0zM5 5H3v2a3 3 0 003 3M19 5h2v2a3 3 0 01-3 3M12 14v4M8 20h8',pay:'M3 6h18v12H3zM3 10h18',out:'M9 4H5v16h4M16 8l4 4-4 4M20 12H9',ana:'M4 20V10M10 20V4M16 20v-7M22 20H2',set:'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12l2-1-2-4-2 .6-1.5-1L15 4h-4l-.5 2.6-1.5 1L7 7l-2 4 2 1v2l-2 1 2 4 2-.6 1.5 1L11 20h4l.5-2.6 1.5-1 2 .6 2-4-2-1z'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
 const NAV=[['dash','ড্যাশবোর্ড','Dashboard','dash'],['book','বুকিং','Bookings','book'],['slot','স্লট','Slots','slot'],['ana','অ্যানালিটিক্স','Analytics','ana'],['edit','কনটেন্ট','Content','edit']];
-const MORE=[['tournReqs','টুর্নামেন্ট রিকোয়েস্ট','Tournament Reqs','cup'],['memReqs','মেম্বারশিপ রিকোয়েস্ট','Membership Reqs','star'],['fin','হিসাব','Finance','fin'],['plans','মেম্বারশিপ','Membership','star'],['support','সাপোর্ট চ্যাট','Support chat','chat'],['live','লাইভ ম্যাচ','Live match','cup'],['events','টুর্নামেন্ট','Tournaments','cup'],['pay','পেমেন্ট নম্বর','Payment numbers','pay'],['notify','নোটিফিকেশন','Notifications','chat'],['set','সেটিংস','Settings','set'],['out','লগআউট','Logout','out']];
-let CHATS=[],SMSG=[],SUPID='',SUPD='',SMU=null,LVD=null,R='dash',SITE={},PLANS=[],EVS=[],BK=[],SLOTS=[],FIN=[],USERS=[],LOGINS=[],TOURN_REGS=[],MEM_REQS=[],DR=null,DRD=0,DRM={plans:{},events:{}},PAY={},SP='football',DAY=dk(new Date()),FT='all',un=[];
+const MORE=[['branding','Powered By ব্র্যান্ডিং','Powered By Branding','star'],['tournReqs','টুর্নামেন্ট রিকোয়েস্ট','Tournament Reqs','cup'],['memReqs','মেম্বারশিপ রিকোয়েস্ট','Membership Reqs','star'],['fin','হিসাব','Finance','fin'],['plans','মেম্বারশিপ','Membership','star'],['support','সাপোর্ট চ্যাট','Support chat','chat'],['live','লাইভ ম্যাচ','Live match','cup'],['events','টুর্নামেন্ট','Tournaments','cup'],['pay','পেমেন্ট নম্বর','Payment numbers','pay'],['notify','নোটিফিকেশন','Notifications','chat'],['set','সেটিংস','Settings','set'],['out','লগআউট','Logout','out']];
+let CHATS=[],SMSG=[],SUPID='',SUPD='',SMU=null,LVD=null,R='dash',SITE={},BRANDING=null,BR_DRAFT=null,PLANS=[],EVS=[],BK=[],SLOTS=[],FIN=[],USERS=[],LOGINS=[],TOURN_REGS=[],MEM_REQS=[],DR=null,DRD=0,DRM={plans:{},events:{}},PAY={},SP='football',DAY=dk(new Date()),FT='all',un=[];
 let TRI=0,MRI=0,KNOWN_TR=new Set(),KNOWN_MR=new Set(),TR_Q='',TR_ST='all',TR_DT='all',MR_Q='',MR_ST='all',MR_DT='all',RM=null,RMS='';
 function dk(d){return d.toDateString()}
 const slotId=(s,ds,h)=>s+'_'+String(ds).replace(/\s+/g,'-')+'_'+h;
@@ -284,7 +293,7 @@ window.login=()=>{if(LGBUSY)return;const e=$('#em').value.trim(),p=$('#pw').valu
 window.side=v=>$('#side').classList.toggle('on',!!v);
 onAuthStateChanged(auth,async u=>{const L=$('#login'),b=$('#lgb');
 if(u&&!ADMINS.includes(u.email)){await signOut(auth);lgFail(lgMsg('not-admin'));return}
-un.forEach(f=>f());un=[];BKI=0;TRI=0;MRI=0;KNOWN_PEND.clear();KNOWN_TR.clear();KNOWN_MR.clear();TOURN_REGS=[];MEM_REQS=[];
+un.forEach(f=>f());un=[];BKI=0;TRI=0;MRI=0;KNOWN_PEND.clear();KNOWN_TR.clear();KNOWN_MR.clear();TOURN_REGS=[];MEM_REQS=[];BRANDING=null;BR_DRAFT=null;
 if(u){if(LGBUSY){LGBUSY=0;b.classList.remove('ld');b.classList.add('okk');setTimeout(()=>{L.classList.add('out');setTimeout(()=>{L.style.display='none'},550)},750)}else L.style.display='none';start()}
 else{L.style.display='grid';void L.offsetWidth;L.classList.remove('out');b.classList.remove('okk','ld');b.disabled=false;$('#pw').value='';$('#lgerr').textContent=''}});
 function notifyAdminNewBooking(nb){
@@ -381,8 +390,78 @@ function notifyAdminNewReg(kind,r){
   try{new Notification(kind==='tournament'?'New Tournament Registration':'New Membership Request',{body:msg})}catch(e){}
  }
 }
+/* ===== Powered By Branding validation & helpers ===== */
+function normalizeBrandingMediaType(v){return String(v||'').trim().toLowerCase()==='video'?'video':'image'}
+function validateBrandingMediaUrl(type,urlInput){
+ const raw=String(urlInput||'').trim(),mode=normalizeBrandingMediaType(type);
+ if(!raw)return{ok:false,mode,url:'',reason:T('মিডিয়া URL দিন','Enter a media URL')};
+ if(/\s/.test(raw))return{ok:false,mode,url:raw,reason:T('URL-এ স্পেস থাকতে পারবে না','URL must not contain spaces')};
+ let u;
+ try{u=new URL(raw)}catch(e){return{ok:false,mode,url:raw,reason:T('সঠিক HTTPS URL দিন','Enter a valid HTTPS URL')}}
+ if(u.protocol!=='https:'||!u.hostname)return{ok:false,mode,url:raw,reason:T('শুধুমাত্র HTTPS লিংক ব্যবহার করুন','Only HTTPS URLs are allowed')};
+ const host=u.hostname.toLowerCase(),path=u.pathname.toLowerCase();
+ if(host==='player.cloudinary.com'||path.includes('/embed')||/\.(html?|php|aspx?|jsp)(\?|$|#)/i.test(path))
+  return{ok:false,mode,url:raw,reason:T('HTML বা embed পেজ লিংক নয়, সরাসরি মিডিয়া ফাইল URL দিন','HTML/embed player pages are not allowed; paste a direct media file URL')};
+ const vidExt=/\.(mp4|webm|mov|m4v|m3u8)(\?|$|#)/i.test(path);
+ const imgExt=/\.(png|jpe?g|webp|gif|bmp|avif)(\?|$|#)/i.test(path);
+ const isCldVideo=host.includes('cloudinary.com')&&path.includes('/video/upload/');
+ const isCldImage=host.includes('cloudinary.com')&&path.includes('/image/upload/');
+ const isKnownImgHost=['i.postimg.cc','i.imgur.com','images.unsplash.com','lh3.googleusercontent.com','firebasestorage.googleapis.com'].includes(host);
+ if(mode==='video'){
+  if((host==='youtube.com'||host.endsWith('.youtube.com')||host==='youtu.be'||host==='vimeo.com'||host.endsWith('.vimeo.com'))&&!vidExt)
+   return{ok:false,mode,url:raw,reason:T('YouTube/Vimeo পেজ নয়, সরাসরি Cloudinary video URL (.mp4/.webm) দিন','Web player pages are not supported; use a direct Cloudinary video URL (.mp4/.webm)')};
+  if(isCldImage||(imgExt&&!vidExt))
+   return{ok:false,mode,url:raw,reason:T('এটি একটি ইমেজ URL। Media Type "Post Image" বাছুন অথবা ভিডিও লিংক দিন','This looks like an image URL. Switch Media Type to Post Image or provide a video URL')};
+  if(isCldVideo||vidExt)return{ok:true,mode,url:raw,reason:''};
+  return{ok:false,mode,url:raw,reason:T('সঠিক সরাসরি ভিডিও ফাইল (.mp4/.webm/.m3u8 বা Cloudinary /video/upload/) দিন','Provide a valid direct video file (.mp4/.webm/.m3u8 or Cloudinary /video/upload/)')};
+ }else{
+  if(host==='postimg.cc')return{ok:false,mode,url:raw,reason:T('postimg.cc পেজ নয়, সরাসরি ইমেজ লিংক (i.postimg.cc/...) দিন','Use the direct image link (i.postimg.cc/...), not the HTML page URL')};
+  if(isCldVideo||(vidExt&&!imgExt))
+   return{ok:false,mode,url:raw,reason:T('এটি একটি ভিডিও URL। Media Type "Cloudinary Video" বাছুন অথবা ইমেজ লিংক দিন','This looks like a video URL. Switch Media Type to Cloudinary Video or provide an image URL')};
+  if(isCldImage||imgExt||isKnownImgHost)return{ok:true,mode,url:raw,reason:''};
+  return{ok:false,mode,url:raw,reason:T('সঠিক সরাসরি ইমেজ URL (.png/.jpg/.webp বা direct CDN লিংক) দিন','Provide a valid direct image URL (.png/.jpg/.webp or direct CDN URL)')};
+ }
+}
+function buildBrandingPayload(draft,adminEmail,nowMs=Date.now()){
+ const enabled=!!draft?.enabled;
+ const mediaType=normalizeBrandingMediaType(draft?.mediaType);
+ const rawUrl=String(draft?.mediaUrl||'').trim();
+ if(enabled){
+  const v=validateBrandingMediaUrl(mediaType,rawUrl);
+  if(!v.ok)throw new Error(v.reason);
+  return{enabled:true,mediaType:v.mode,mediaUrl:v.url,updatedAt:nowMs,updatedBy:String(adminEmail||'admin')};
+ }
+ if(rawUrl){
+  const v=validateBrandingMediaUrl(mediaType,rawUrl);
+  if(!v.ok)throw new Error(v.reason);
+  return{enabled:false,mediaType:v.mode,mediaUrl:v.url,updatedAt:nowMs,updatedBy:String(adminEmail||'admin')};
+ }
+ return{enabled:false,mediaType,mediaUrl:'',updatedAt:nowMs,updatedBy:String(adminEmail||'admin')};
+}
+const brState=()=>BR_DRAFT||(BR_DRAFT={enabled:!!BRANDING?.enabled,mediaType:normalizeBrandingMediaType(BRANDING?.mediaType||'video'),mediaUrl:String(BRANDING?.mediaUrl||'')});
+function brPreviewHtml(b){
+ const v=validateBrandingMediaUrl(b.mediaType,b.mediaUrl);
+ if(!v.url)return`<p class="mu" style="font-size:13px">${T('প্রিভিউ দেখতে একটি মিডিয়া URL দিন','Enter a media URL to preview')}</p>`;
+ if(!v.ok)return`<div class="br-err">⚠ ${esc(v.reason)}</div>`;
+ const media=v.mode==='video'
+  ?`<video src="${esc(v.url)}" autoplay loop muted playsinline controlslist="nodownload" onerror="const e=this.closest('.br-box')?.nextElementSibling;if(e)e.textContent='${T('ভিডিও লোড হয়নি — URL ও ফরম্যাট চেক করুন','Could not load video — check URL and format')}'"></video>`
+  :`<img src="${esc(v.url)}" alt="Powered By preview" onerror="const e=this.closest('.br-box')?.nextElementSibling;if(e)e.textContent='${T('ইমেজ লোড হয়নি — সরাসরি ইমেজ লিংক দিন','Could not load image — use a direct image link')}'">`;
+ return`<div class="br-box" style="opacity:${b.enabled?1:.6}"><div class="br-lbl"><i></i><span>POWERED BY</span><i></i></div><div class="br-prev">${media}</div><small class="mu">${b.enabled?T('হোম ফুটার ও ইন্ট্রো স্ক্রিনে দেখাবে','Visible on Home Footer & Intro Screen'):T('বর্তমানে বন্ধ আছে (ড্রাফট প্রিভিউ)','Currently disabled (draft preview)')}</small></div><div class="br-err" id="br_load_err"></div>`;
+}
+window.brSet=(k,v)=>{const b=brState();b[k]=k==='enabled'?!!v:v;draw()};
+window.brUrlInput=val=>{const b=brState();b.mediaUrl=val;const el=$('#br_prev_wrap');if(el)el.innerHTML=brPreviewHtml(b);const btn=$('#br_save_btn');if(btn){const v=b.enabled?validateBrandingMediaUrl(b.mediaType,b.mediaUrl):(!b.mediaUrl.trim()?{ok:true}:validateBrandingMediaUrl(b.mediaType,b.mediaUrl));btn.disabled=!v.ok}};
+window.saveBranding=async()=>{
+ try{
+  const payload=buildBrandingPayload(brState(),auth.currentUser?.email||'admin',Date.now());
+  if(await ok(setDoc(doc(db,'config','branding'),payload))){BR_DRAFT=null;draw()}
+ }catch(e){toast(e.message||String(e))}
+};
+window.removeBranding=async()=>{
+ if(!confirm(T('Powered By ব্র্যান্ডিং মুছে ফেলবেন?','Remove Powered By branding from the app?')))return;
+ if(await ok(deleteDoc(doc(db,'config','branding')))){BRANDING=null;BR_DRAFT=null;draw()}
+};
 function start(){const w=(r,f)=>un.push(onSnapshot(r,s=>{f(s);draw()},e=>toast('Permission: '+e.code)));
-w(doc(db,'config','site'),s=>{SITE=s.data()||{};if(!DRD)DR=null});w(doc(db,'config','payment'),s=>PAY=s.data()||{});
+w(doc(db,'config','site'),s=>{SITE=s.data()||{};if(!DRD)DR=null});w(doc(db,'config','branding'),s=>{BRANDING=s.exists()?(s.data()||null):null;if(!BR_DRAFT)BR_DRAFT=null});w(doc(db,'config','payment'),s=>PAY=s.data()||{});
 w(collection(db,'plans'),s=>PLANS=s.docs.map(d=>({id:d.id,...d.data()})));w(collection(db,'events'),s=>EVS=s.docs.map(d=>({id:d.id,...d.data()})));
 w(collectionGroup(db,'bookings'),s=>{
  const o=bq(),first=!BKI;BKI=1;
@@ -489,9 +568,25 @@ ${side('cA','iA',T('ক্লাব A (বাম পাশ)','Club A (left)'))}$
 <div class="row" style="border:0"><button class="btn" style="flex:2;padding:14px" onclick="saveLive()">💾 ${T('সেভ ও লাইভ করুন','Save & go live')}</button><button class="btn o r" style="flex:1;padding:14px" onclick="clearLive()">${T('মুছে ফেলুন','Clear')}</button></div><p class="mu" style="font-size:13px">${T('সময় দিয়ে সেভ করলেই ইউজার সাইটে কাউন্টডাউন শুরু হবে। কাউন্টডাউন শেষ হলে অটো LIVE, তারপর ম্যাচ শেষ, তারপর ফলব্যাক বক্স।','Save with a time and the countdown starts on the user site. When it ends: LIVE → finished → fallback box, automatically.')}</p>`},
 support(){const cur=CHATS.find(c=>c.id===SUPID);
 return`<h2>${T('সাপোর্ট চ্যাট','Support chat')}</h2><div class="sup ${cur?'has':''}"><div class="supl" id="supl">${supList()}</div><div class="supm">${cur?`<div class="suph"><button class="btn o s bk" onclick="supOpen('')">←</button><div class="sav">${esc((cur.n||cur.e||'?').trim().charAt(0).toUpperCase())}</div><div><b>${esc(cur.n||cur.e||cur.id)}</b><br><small class="mu">${cur.p?`<a href="tel:${esc(cur.p)}">${esc(cur.p)}</a> · `:''}${esc(cur.e||'')}</small></div><button class="btn s r" onclick="supDel()">${T('ডিলিট','Delete')}</button></div><div class="supt" id="supt">${(SUPH=supThread())}</div><div class="supf"><textarea id="supi" rows="1" placeholder="${T('উত্তর লিখুন...','Type a reply...')}" oninput="supIn(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();supSend()}">${esc(SUPD)}</textarea><button class="btn snd" onmousedown="event.preventDefault()" onclick="supSend()" aria-label="${T('পাঠান','Send')}"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button></div>`:`<p class="mu" style="margin:auto;padding:20px;text-align:center">${T('বাম পাশ থেকে একটি চ্যাট বেছে নিন','Pick a chat from the list')}</p>`}</div></div>${(setTimeout(supScroll,30),'')}`},
+branding(){const b=brState(),val=b.mediaUrl.trim()?validateBrandingMediaUrl(b.mediaType,b.mediaUrl):{ok:!b.enabled,reason:''},canSave=b.enabled?val.ok:(!b.mediaUrl.trim()||val.ok);
+return`<h2>${T('POWERED BY ব্র্যান্ডিং','POWERED BY Branding')}</h2>
+<div class="card"><div class="row" style="padding-top:0"><div><b>${T('বর্তমান অবস্থা','Current Status')}</b><br><small class="mu">${BRANDING?.updatedAt?(T('সর্বশেষ আপডেট: ','Last updated: ')+fd(ms(BRANDING.updatedAt))+(BRANDING.updatedBy?' · '+esc(BRANDING.updatedBy):'')):T('এখনো কনফিগার করা হয়নি','Not configured yet')}</small></div><span class="tag ${BRANDING?.enabled?'approved':'rejected'}">${BRANDING?.enabled?T('চালু','Enabled'):T('বন্ধ','Disabled')}</span></div></div>
+<div class="card">
+<label>${T('অবস্থা (চালু / বন্ধ)','Status (Enable / Disable)')}</label>
+<div class="seg"><button class="${b.enabled?'on':''}" onclick="brSet('enabled',true)">${T('চালু করুন','Enabled')}</button><button class="${!b.enabled?'on':''}" onclick="brSet('enabled',false)">${T('বন্ধ রাখুন','Disabled')}</button></div>
+<label style="margin-top:14px">${T('মিডিয়ার ধরন','Media Type')}</label>
+<div class="seg"><button class="${b.mediaType==='video'?'on':''}" onclick="brSet('mediaType','video')">🎬 Cloudinary Video</button><button class="${b.mediaType==='image'?'on':''}" onclick="brSet('mediaType','image')">🖼 Post Image</button></div>
+<label style="margin-top:14px">${b.mediaType==='video'?T('Cloudinary ভিডিও ডিরেক্ট URL (.mp4 / .webm)','Cloudinary Direct Video URL (.mp4 / .webm)'):T('সরাসরি ইমেজ URL (.png / .jpg / .webp)','Direct Post Image URL (.png / .jpg / .webp)')}</label>
+<input id="br_url" type="url" value="${esc(b.mediaUrl)}" placeholder="${b.mediaType==='video'?'https://res.cloudinary.com/.../video/upload/.../brand.mp4':'https://i.postimg.cc/.../brand-logo.png'}" oninput="brUrlInput(this.value)">
+<p class="br-hint">${b.mediaType==='video'?T('Cloudinary থেকে <b>res.cloudinary.com/.../video/upload/.../*.mp4</b> সরাসরি লিংক ব্যবহার করুন। HTML বা player.cloudinary.com/embed পেজ ব্যবহার করবেন না।','Use a direct Cloudinary asset URL like <b>https://res.cloudinary.com/&lt;cloud&gt;/video/upload/.../brand.mp4</b>. Do not use player.cloudinary.com/embed HTML pages.'):T('সরাসরি ইমেজ ফাইল লিংক (.png/.jpg/.webp, যেমন i.postimg.cc বা Cloudinary /image/upload/) দিন।','Paste a direct HTTPS image file link (.png/.jpg/.webp, e.g. i.postimg.cc/... or Cloudinary /image/upload/...).')}</p>
+<div id="br_prev_wrap" style="margin-top:14px">${brPreviewHtml(b)}</div>
+<div class="bmg2" style="margin-top:16px"><button id="br_save_btn" class="btn" ${canSave?'':'disabled'} onclick="saveBranding()">💾 ${BRANDING?T('আপডেট করুন','Save & Update'):T('সেভ করুন','Save')}</button>${BRANDING?`<button class="btn r" onclick="removeBranding()">${T('মুছে ফেলুন','Remove')}</button>`:''}</div>
+</div>`},
 edit(){const s=SITE,t=TX(),sl=s.slides||DEMO.slides,D=dr(),bl=(b,e)=>T(b,e);
 const two=(id,lb,v,ve,ta,rows)=>`<label>${lb} — বাংলা</label>${ta?`<textarea id="${id}" rows="${rows}">${esc(v)}</textarea>`:`<input id="${id}" value="${esc(v)}">`}<label>${lb} — English</label>${ta?`<textarea id="${id}e" rows="${rows}">${esc(ve)}</textarea>`:`<input id="${id}e" value="${esc(ve)}">`}`;
-return`<h2>${T('কনটেন্ট কাস্টমাইজ','Customise content')}</h2><div class="card"><h3>${T('স্লাইডশো ছবি (লিংক বসান)','Slideshow images (paste link)')}</h3>${D.slides.map((x,i)=>`<label>${T('ছবি','Image')} ${i+1}</label><div class="row" style="padding:0;border:0"><input style="flex:1" value="${esc(x)}" oninput="sd(${i},this.value);this.parentNode.nextElementSibling.src=this.value"><button class="btn s r" onclick="sd(${i})">✕</button></div><img class="prev" src="${esc(x)}">`).join('')}<br><button class="btn o s" onclick="sd(-1)">+ ${T('নতুন ছবি যোগ করুন','Add image')}</button><p class="mu" style="font-size:13px;margin-top:8px">${T('প্রতি ৩ সেকেন্ডে অটো বদলাবে, মোবাইলে ডানে-বামে সোয়াইপ করা যাবে।','Auto-changes every 3 seconds; swipe left/right on mobile.')}</p></div>
+return`<h2>${T('কনটেন্ট কাস্টমাইজ','Customise content')}</h2>
+<div class="card"><div class="row" style="padding:0;border:0"><div><b>POWERED BY Branding</b><br><small class="mu">${BRANDING?.enabled?(T('চালু আছে · ','Active · ')+(BRANDING.mediaType==='video'?'Cloudinary Video':'Post Image')):T('বন্ধ / কনফিগার করা হয়নি','Disabled / Not configured')}</small></div><button class="btn s" onclick="go('branding')">${T('ম্যানেজ করুন','Configure')}</button></div></div>
+<div class="card"><h3>${T('স্লাইডশো ছবি (লিংক বসান)','Slideshow images (paste link)')}</h3>${D.slides.map((x,i)=>`<label>${T('ছবি','Image')} ${i+1}</label><div class="row" style="padding:0;border:0"><input style="flex:1" value="${esc(x)}" oninput="sd(${i},this.value);this.parentNode.nextElementSibling.src=this.value"><button class="btn s r" onclick="sd(${i})">✕</button></div><img class="prev" src="${esc(x)}">`).join('')}<br><button class="btn o s" onclick="sd(-1)">+ ${T('নতুন ছবি যোগ করুন','Add image')}</button><p class="mu" style="font-size:13px;margin-top:8px">${T('প্রতি ৩ সেকেন্ডে অটো বদলাবে, মোবাইলে ডানে-বামে সোয়াইপ করা যাবে।','Auto-changes every 3 seconds; swipe left/right on mobile.')}</p></div>
 <div class="card"><h3>${T('হোম পেজের লেখা (বাংলা + English)','Home page text (Bangla + English)')}</h3>${two('t_h1',T('হেডলাইন','Headline'),t.h1,t.h1e||'',0)}${two('t_hp',T('সাব টেক্সট','Sub text'),t.hp,t.hpe||'',1,3)}${two('t_feat',T('হাইলাইট (৪টি, প্রতি লাইনে একটা)','Highlights (4, one per line)'),t.feat.join('\n'),(t.feate||[]).join('\n'),1,4)}${two('t_fac',T('সুবিধাসমূহ (৮টি, প্রতি লাইনে একটা)','Facilities (8, one per line)'),t.fac.join('\n'),(t.face||[]).join('\n'),1,8)}</div>
 <div class="card"><h3>${T('যোগাযোগ ও লোগো','Contact & logo')}</h3><label>Logo</label><input id="c_logo" value="${esc(s.logo||DEMO.logo)}"><label>${T('ফোন','Phone')}</label><input id="c_tel" value="${esc(s.tel||DEMO.tel)}"><label>${T('ফুটারের যোগাযোগ নম্বর (প্রতি লাইনে একটা, ফাঁকা = উপরের ফোন)','Footer contact numbers (one per line, empty = phone above)')}</label><textarea id="c_ftn" rows="3">${esc((s.ftn||[]).join('\n'))}</textarea><label>WhatsApp (880...)</label><input id="c_wa" value="${esc(s.wa||DEMO.wa)}"><label>${T('ঠিকানা (ম্যাপ)','Address (map)')}</label><input id="c_map" value="${esc(s.map||DEMO.map)}"></div>
 ${lst('sports',T('খেলা ও বেস প্রাইস','Sports & base price'),D.sports)}${lst('addons',T('অ্যাড-অন (এক্সট্রা সার্ভিস)','Add-ons (extras)'),D.addons)}
@@ -953,6 +1048,6 @@ window.savePay=()=>ok(setDoc(doc(db,'config','payment'),Object.fromEntries(['bka
 window.draw=draw;window.$=$;Object.defineProperty(window,'FT',{get:()=>FT,set:v=>FT=v});Object.defineProperty(window,'SP',{get:()=>SP,set:v=>SP=v});Object.defineProperty(window,'DAY',{get:()=>DAY,set:v=>DAY=v});
 Object.defineProperty(window,'TR_Q',{get:()=>TR_Q,set:v=>TR_Q=v});Object.defineProperty(window,'TR_ST',{get:()=>TR_ST,set:v=>TR_ST=v});Object.defineProperty(window,'TR_DT',{get:()=>TR_DT,set:v=>TR_DT=v});
 Object.defineProperty(window,'MR_Q',{get:()=>MR_Q,set:v=>MR_Q=v});Object.defineProperty(window,'MR_ST',{get:()=>MR_ST,set:v=>MR_ST=v});Object.defineProperty(window,'MR_DT',{get:()=>MR_DT,set:v=>MR_DT=v});
-window.__gtAdminHelpers={isMemReqActive,effectiveMemApproval,canApproveReg,computeMembershipDates,computeRegKpis,filterRegList,detectNewRegEvents};
+window.__gtAdminHelpers={isMemReqActive,effectiveMemApproval,canApproveReg,computeMembershipDates,computeRegKpis,filterRegList,detectNewRegEvents,normalizeBrandingMediaType,validateBrandingMediaUrl,buildBrandingPayload};
 applyTheme();nav();
 </script></body></html>
