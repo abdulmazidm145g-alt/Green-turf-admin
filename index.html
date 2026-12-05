@@ -168,8 +168,37 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;str
 .ci-card{border:1px solid var(--ln);background:var(--sf2);border-radius:14px;padding:12px;margin-bottom:10px}
 .ci-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .ci-idx{font:700 12px Oswald,sans-serif;background:var(--g);color:var(--ink);padding:2px 8px;border-radius:99px}
-.ci-prev{width:100%;height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--ln);margin-top:8px;background:#000;display:block}
-.ci-iframe{width:100%;height:150px;border-radius:10px;border:1px solid var(--ln);margin-top:8px;background:#000;display:block}
+.ci-prev{width:100%;height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--ln);margin-top:8px;background:#07170e;display:block}
+video.ci-prev{height:auto;max-height:220px;min-height:120px;object-fit:contain;background:#07170e}
+.ci-iframe{width:100%;height:190px;border-radius:10px;border:1px solid var(--ln);margin-top:8px;background:#07170e;display:block}
+
+/* ===== direct video upload widget (Cloudinary unsigned) ===== */
+.vu-box{margin-top:8px;border:1px solid var(--ln);background:var(--bg);border-radius:14px;padding:12px;transition:border-color .18s,background .18s}
+.vu-box.drag{border-color:var(--g);background:color-mix(in srgb,var(--g) 9%,var(--bg))}
+.vu-drop{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 14px;border:1.5px dashed color-mix(in srgb,var(--g) 55%,var(--ln));border-radius:12px;background:color-mix(in srgb,var(--g) 6%,var(--sf));color:var(--tx);cursor:pointer;text-align:center;min-height:92px;transition:border-color .18s,background .18s,transform .12s}
+.vu-drop:hover{border-color:var(--g);background:color-mix(in srgb,var(--g) 11%,var(--sf))}
+.vu-drop:active{transform:scale(.99)}
+.vu-drop b{font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.vu-drop small{font-size:11.5px;color:var(--mu);line-height:1.4}
+.vu-badge-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:var(--g);color:var(--ink);font:700 12px/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:.03em;margin-top:2px}
+.vu-prog-wrap{display:flex;flex-direction:column;gap:8px;padding:10px 4px}
+.vu-prog-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px}
+.vu-prog-hd b{color:var(--g);font-variant-numeric:tabular-nums}
+.vu-prog-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx);font-weight:600}
+.vu-track{width:100%;height:9px;border-radius:99px;background:var(--sf2);border:1px solid var(--ln);overflow:hidden}
+.vu-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--g),#4ade80);transition:width .18s ease}
+.vu-stage{width:100%;background:#07170e;border:1px solid var(--ln);border-radius:11px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+.vu-prev-vid{width:100%;max-height:220px;min-height:110px;height:auto;object-fit:contain;display:block;background:#07170e}
+.vu-box.compact .vu-prev-vid{max-height:148px;min-height:80px}
+.vu-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;align-items:center}
+.vu-chip{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--sf2);border:1px solid var(--ln);color:var(--mu);white-space:nowrap}
+.vu-chip.ok{color:var(--g);border-color:color-mix(in srgb,var(--g) 45%,var(--ln));background:color-mix(in srgb,var(--g) 10%,var(--sf2))}
+.vu-chip.warn{color:var(--am);border-color:color-mix(in srgb,var(--am) 45%,var(--ln))}
+.vu-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.vu-acts .btn{min-height:38px}
+.vu-err{margin-top:8px;padding:9px 11px;border-radius:10px;border:1px solid color-mix(in srgb,var(--rd) 50%,var(--ln));background:color-mix(in srgb,var(--rd) 11%,var(--sf));color:var(--rd);font-size:12px;line-height:1.45;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.vu-err button{background:none;border:0;color:var(--rd);cursor:pointer;font-size:14px;line-height:1;padding:2px 4px;flex:none}
+.vu-note{font-size:11px;color:var(--mu);margin-top:6px;line-height:1.4}
 
 /* ===== archive tags, audit log & edit panels ===== */
 .tag.archived{color:#94a3b8;border-color:#64748b;background:color-mix(in srgb,#64748b 14%,transparent)}
@@ -533,19 +562,38 @@ function validateBrandingMediaUrl(type,urlInput){
   return{ok:false,mode,url:raw,reason:T('সঠিক সরাসরি ইমেজ URL (.png/.jpg/.webp বা direct CDN লিংক) দিন','Provide a valid direct image URL (.png/.jpg/.webp or direct CDN URL)')};
  }
 }
+function normalizeVideoMeta(raw){
+ if(!raw||typeof raw!=='object')return null;
+ const out={};
+ if(raw.publicId)out.publicId=String(raw.publicId).trim().slice(0,220);
+ const w=Math.floor(+raw.width||0),h=Math.floor(+raw.height||0);
+ if(w>0&&h>0){out.width=w;out.height=h}
+ const dur=+raw.duration;
+ if(Number.isFinite(dur)&&dur>0)out.duration=Math.round(dur*10)/10;
+ if(raw.format)out.format=String(raw.format).trim().toLowerCase().slice(0,16);
+ const b=Math.floor(+raw.bytes||0);
+ if(b>0)out.bytes=b;
+ if(raw.resourceType)out.resourceType=String(raw.resourceType).trim().toLowerCase().slice(0,16);
+ const up=Math.floor(+raw.uploadedAt||0);
+ if(up>0)out.uploadedAt=up;
+ if(raw.fileHash)out.fileHash=String(raw.fileHash).trim().slice(0,128);
+ return Object.keys(out).length?out:null;
+}
 function validateThemeVariant(variant,label){
  const enabled=!!variant?.enabled;
  const mediaType=normalizeBrandingMediaType(variant?.mediaType||'image');
  const rawUrl=String(variant?.mediaUrl||'').trim();
+ const meta=mediaType==='video'?normalizeVideoMeta(variant?.videoMeta):null;
+ const attach=obj=>meta?{...obj,videoMeta:meta}:obj;
  if(enabled){
   const v=validateBrandingMediaUrl(mediaType,rawUrl);
   if(!v.ok)throw new Error((label?label+': ':'')+v.reason);
-  return{enabled:true,mediaType:v.mode,mediaUrl:v.url};
+  return attach({enabled:true,mediaType:v.mode,mediaUrl:v.url});
  }
  if(rawUrl){
   const v=validateBrandingMediaUrl(mediaType,rawUrl);
   if(!v.ok)throw new Error((label?label+': ':'')+v.reason);
-  return{enabled:false,mediaType:v.mode,mediaUrl:v.url};
+  return attach({enabled:false,mediaType:v.mode,mediaUrl:v.url});
  }
  return{enabled:false,mediaType,mediaUrl:''};
 }
@@ -566,7 +614,13 @@ function buildBrandingPayload(draft,adminEmail,nowMs=Date.now()){
 function brState(){
  if(BR_DRAFT)return BR_DRAFT;
  const hasSplit=!!(BRANDING&&(BRANDING.light||BRANDING.dark));
- const mk=(raw,fb)=>({enabled:!!(raw?.enabled??fb?.enabled),mediaType:normalizeBrandingMediaType(raw?.mediaType??fb?.mediaType??'image'),mediaUrl:String(raw?.mediaUrl??fb?.mediaUrl??'')});
+ const mk=(raw,fb)=>{
+  const mediaType=normalizeBrandingMediaType(raw?.mediaType??fb?.mediaType??'image');
+  const vm=mediaType==='video'?normalizeVideoMeta(raw?.videoMeta??fb?.videoMeta):null;
+  const o={enabled:!!(raw?.enabled??fb?.enabled),mediaType,mediaUrl:String(raw?.mediaUrl??fb?.mediaUrl??'')};
+  if(vm)o.videoMeta=vm;
+  return o;
+ };
  if(hasSplit){
   BR_DRAFT={
    light:BRANDING.light?mk(BRANDING.light):{enabled:false,mediaType:'image',mediaUrl:''},
@@ -580,7 +634,7 @@ function brState(){
 }
 function brThemeValid(v){
  const raw=String(v?.mediaUrl||'').trim();
- if(!raw)return{ok:!v?.enabled,url:'',mode:normalizeBrandingMediaType(v?.mediaType),reason:v?.enabled?T('মিডিয়া URL দিন','Enter a media URL'):''};
+ if(!raw)return{ok:!v?.enabled,url:'',mode:normalizeBrandingMediaType(v?.mediaType),reason:v?.enabled?(v?.mediaType==='video'?T('একটি ভিডিও আপলোড করুন','Please upload a video'):T('মিডিয়া URL দিন','Enter a media URL')):''};
  return validateBrandingMediaUrl(v.mediaType,raw);
 }
 function brCanSaveAll(st){return brThemeValid(st.light).ok&&brThemeValid(st.dark).ok}
@@ -590,7 +644,7 @@ function brPreviewHtml(modeKey,v){
  if(!res.url)return`<div class="br-box ${cls}" style="opacity:.75"><small style="opacity:.75">${T('কোনো মিডিয়া কনফিগার করা হয়নি — এই থিমে লুকানো থাকবে','No media configured — hidden in this theme')}</small></div>`;
  if(!res.ok)return`<div class="br-err">⚠ ${esc(res.reason)}</div>`;
  const media=res.mode==='video'
-  ?`<video src="${esc(res.url)}" autoplay loop muted playsinline controlslist="nodownload" onerror="const e=this.closest('.br-box')?.nextElementSibling;if(e)e.textContent='${T('ভিডিও লোড হয়নি — URL ও ফরম্যাট চেক করুন','Could not load video — check URL and format')}'"></video>`
+  ?`<video src="${esc(res.url)}" autoplay loop muted playsinline controlslist="nodownload" onerror="const e=this.closest('.br-box')?.nextElementSibling;if(e)e.textContent='${T('ভিডিও লোড হয়নি — ভিডিও পুনরায় আপলোড বা ফরম্যাট চেক করুন','Could not load video — please re-upload or check format')}'"></video>`
   :`<img src="${esc(res.url)}" alt="Powered By ${modeKey} preview" onerror="const e=this.closest('.br-box')?.nextElementSibling;if(e)e.textContent='${T('ইমেজ লোড হয়নি — সরাসরি ইমেজ লিংক দিন','Could not load image — use a direct image link')}'">`;
  return`<div class="br-box ${cls}" style="opacity:${v.enabled?1:.58}">
   <small style="font-size:10.5px;opacity:.65;letter-spacing:.08em;text-transform:uppercase">${T('হোম ফুটার (এক লাইন, ফ্রেমলেস)','Home Footer (single-line, frameless)')}</small>
@@ -599,11 +653,25 @@ function brPreviewHtml(modeKey,v){
   <small style="font-size:11px;opacity:.68">${v.enabled?(isDark?T('ডার্ক মোডে দেখাবে','Visible in Dark Mode'):T('লাইট মোডে দেখাবে','Visible in Light Mode')):T('বন্ধ আছে (ড্রাফট প্রিভিউ)','Disabled (draft preview)')}</small>
  </div><div class="br-err"></div>`;
 }
-window.brSet=(theme,k,val)=>{const s=brState();if(!s[theme])return;s[theme][k]=k==='enabled'?!!val:val;draw()};
+window.brSet=(theme,k,val)=>{
+ const s=brState();if(!s[theme])return;
+ if(k==='mediaType'){
+  const nextType=normalizeBrandingMediaType(val);
+  if(s[theme].mediaType!==nextType){
+   const cur=String(s[theme].mediaUrl||'').trim();
+   if(cur&&!validateBrandingMediaUrl(nextType,cur).ok){s[theme].mediaUrl='';delete s[theme].videoMeta}
+  }
+  s[theme].mediaType=nextType;
+ }else{
+  s[theme][k]=k==='enabled'?!!val:val;
+ }
+ draw();
+};
 window.brUrlInput=(theme,val)=>{const s=brState();if(!s[theme])return;s[theme].mediaUrl=val;const el=$('#br_prev_'+theme);if(el)el.innerHTML=brPreviewHtml(theme,s[theme]);const btn=$('#br_save_btn');if(btn)btn.disabled=!brCanSaveAll(s)};
-window.brCopyTheme=(from,to)=>{const s=brState();s[to]={...s[from]};toast(T('কপি করা হয়েছে — সেভ করুন','Copied — remember to save'));draw()};
-window.brClearTheme=theme=>{const s=brState();s[theme]={enabled:false,mediaType:'image',mediaUrl:''};toast(T('রিসেট হয়েছে — সেভ করুন','Reset — remember to save'));draw()};
+window.brCopyTheme=(from,to)=>{const s=brState();s[to]={...s[from],...(s[from]?.videoMeta?{videoMeta:{...s[from].videoMeta}}:{})};toast(T('কপি করা হয়েছে — সেভ করুন','Copied — remember to save'));draw()};
+window.brClearTheme=theme=>{const s=brState();vuCancel('brand_'+theme,true);s[theme]={enabled:false,mediaType:'image',mediaUrl:''};toast(T('রিসেট হয়েছে — সেভ করুন','Reset — remember to save'));draw()};
 window.saveBranding=async()=>{
+ if(vuHasActiveUpload('brand_')){toast(T('ভিডিও আপলোড শেষ হওয়া পর্যন্ত অপেক্ষা করুন','Wait for the video upload to finish'));return}
  try{
   const payload=buildBrandingPayload(brState(),auth.currentUser?.email||'admin',Date.now());
   if(await ok(setDoc(doc(db,'config','branding'),payload))){BR_DRAFT=null;draw()}
@@ -611,8 +679,555 @@ window.saveBranding=async()=>{
 };
 window.removeBranding=async()=>{
  if(!confirm(T('Light ও Dark উভয় Powered By ব্র্যান্ডিং মুছে ফেলবেন?','Remove both Light and Dark Powered By branding from the app?')))return;
+ vuCancel('brand_light',true);vuCancel('brand_dark',true);
  if(await ok(deleteDoc(doc(db,'config','branding')))){BRANDING=null;BR_DRAFT=null;draw()}
 };
+
+/* ===== Reusable Cloudinary Direct Video Upload Engine (Unsigned, NO API key/secret) ===== */
+const CLD_CLOUD_NAME='lk1gl0ic3';
+const CLD_VIDEO_PRESET='greenturf_videos';
+const CLD_VIDEO_FOLDER='green-turf/videos';
+const CLD_VIDEO_ENDPOINT=`https://api.cloudinary.com/v1_1/${CLD_CLOUD_NAME}/video/upload`;
+const CLD_VIDEO_MAX_BYTES=100*1024*1024;
+const CLD_VIDEO_ALLOWED_MIMES=['video/mp4','video/webm','video/quicktime','video/x-m4v'];
+const CLD_VIDEO_ALLOWED_EXTS=['.mp4','.webm','.mov','.m4v'];
+const CLD_VIDEO_CACHE_KEY='gt_cld_vid_cache_v1';
+const CLD_VIDEO_MEM_CACHE=new Map();
+const VU_STATE={};
+
+function vuDomId(slotKey){return String(slotKey||'slot').replace(/[^a-zA-Z0-9_-]/g,'_')}
+function vuHasActiveUpload(prefix=''){
+ return Object.entries(VU_STATE).some(([k,v])=>(!prefix||k.startsWith(prefix))&&!!v?.uploading);
+}
+function formatVideoBytes(bytes){
+ const b=+bytes||0;
+ if(b<=0)return'';
+ if(b<1024)return`${b} B`;
+ if(b<1024*1024)return`${(b/1024).toFixed(0)} KB`;
+ return`${(b/(1024*1024)).toFixed(b>=10*1024*1024?1:2)} MB`;
+}
+function formatVideoDuration(sec){
+ const s=Math.round(+sec||0);
+ if(s<=0)return'';
+ const m=Math.floor(s/60),r=s%60;
+ return`${m}:${String(r).padStart(2,'0')}`;
+}
+function describeVideoOrientation(w,h){
+ const wn=+w||0,hn=+h||0;
+ if(wn<=0||hn<=0)return'';
+ if(wn>hn*1.05)return'Landscape';
+ if(hn>wn*1.05)return'Portrait';
+ return'Square';
+}
+function validateVideoUploadFile(file){
+ if(!file||typeof file!=='object')return{ok:false,code:'no_file',reason:T('কোনো ভিডিও ফাইল নির্বাচিত হয়নি','No video file selected')};
+ const name=String(file.name||'').trim();
+ const lowerName=name.toLowerCase();
+ const mime=String(file.type||'').trim().toLowerCase().split(';')[0];
+ const size=Number(file.size||0);
+ if(!Number.isFinite(size)||size<=0){
+  return{ok:false,code:'empty_file',reason:T('খালি বা ক্ষতিগ্রস্ত ভিডিও ফাইল আপলোড করা যাবে না','Empty or corrupt video file cannot be uploaded')};
+ }
+ if(size>CLD_VIDEO_MAX_BYTES){
+  return{ok:false,code:'too_large',reason:T(`ভিডিও ফাইলটি অনেক বড় (${formatVideoBytes(size)})। সর্বোচ্চ ${formatVideoBytes(CLD_VIDEO_MAX_BYTES)} অনুমোদিত।`,`Video is too large (${formatVideoBytes(size)}). Maximum allowed size is ${formatVideoBytes(CLD_VIDEO_MAX_BYTES)}.`)};
+ }
+ const hasAllowedExt=CLD_VIDEO_ALLOWED_EXTS.some(ext=>lowerName.endsWith(ext));
+ const isGenericMime=!mime||mime==='application/octet-stream';
+ const hasAllowedMime=CLD_VIDEO_ALLOWED_MIMES.includes(mime);
+ if(!isGenericMime&&!hasAllowedMime){
+  if(mime.startsWith('image/')){
+   return{ok:false,code:'image_not_video',reason:T('এটি একটি ছবি। ছবির জন্য PostImage URL ব্যবহার করুন; এখানে MP4, WebM বা MOV ভিডিও দিন।','This is an image. Use PostImage URL for images; upload an MP4, WebM, or MOV video here.')};
+  }
+  return{ok:false,code:'invalid_type',reason:T(`অসমর্থিত ফাইল ফরম্যাট (${mime})। শুধুমাত্র MP4, WebM বা MOV ভিডিও নির্বাচন করুন।`,`Unsupported file type (${mime}). Choose an MP4, WebM, or MOV video.`)};
+ }
+ if(isGenericMime&&!hasAllowedExt){
+  return{ok:false,code:'invalid_ext',reason:T('অসমর্থিত ফাইল এক্সটেনশন। শুধুমাত্র .mp4, .webm বা .mov ভিডিও আপলোড করা যাবে।','Unsupported file extension. Only .mp4, .webm, or .mov videos are supported.')};
+ }
+ return{ok:true,code:'',reason:'',name:name||'video.mp4',mime:hasAllowedMime?mime:'video/mp4',size};
+}
+function shouldRetryVideoUploadWithoutFolder(status,rawText){
+ if(status!==400)return false;
+ const t=String(rawText||'').toLowerCase();
+ return t.includes('folder')&&(t.includes('not allowed')||t.includes('unsigned')||t.includes('whitelist')||t.includes('preset')||t.includes('dynamic'));
+}
+function buildCloudinaryVideoFormData(file,includeFolder=true){
+ const fd=new FormData();
+ fd.append('upload_preset',CLD_VIDEO_PRESET);
+ if(includeFolder&&CLD_VIDEO_FOLDER)fd.append('folder',CLD_VIDEO_FOLDER);
+ fd.append('file',file,file?.name||'video.mp4');
+ return fd;
+}
+function parseCloudinaryVideoResponse(json,nowMs=Date.now()){
+ if(!json||typeof json!=='object')throw new Error(T('Cloudinary থেকে সঠিক রেসপন্স পাওয়া যায়নি','Invalid response from Cloudinary'));
+ const url=String(json.secure_url||'').trim();
+ if(!url||!url.startsWith('https://'))throw new Error(T('Cloudinary থেকে নিরাপদ ভিডিও URL (secure_url) পাওয়া যায়নি','Cloudinary response did not include a valid HTTPS secure_url'));
+ let parsed;
+ try{parsed=new URL(url)}catch(e){throw new Error(T('অবৈধ Cloudinary ভিডিও URL','Malformed Cloudinary video URL'))}
+ const host=(parsed.hostname||'').toLowerCase(),path=(parsed.pathname||'').toLowerCase();
+ const validHost=host==='res.cloudinary.com'||host.endsWith('.cloudinary.com');
+ const validPath=path.startsWith(`/${CLD_CLOUD_NAME}/video/upload/`);
+ if(!validHost||!validPath)throw new Error(T('Cloudinary video URL যাচাই ব্যর্থ হয়েছে','Cloudinary video URL failed host/path verification'));
+ const resType=String(json.resource_type||'video').toLowerCase();
+ if(resType!=='video')throw new Error(T('আপলোডকৃত ফাইলটি ভিডিও হিসেবে গৃহীত হয়নি','Uploaded asset was not accepted as a video'));
+ const videoMeta=normalizeVideoMeta({
+  publicId:json.public_id||'',
+  width:json.width||0,
+  height:json.height||0,
+  duration:json.duration||0,
+  format:json.format||'',
+  bytes:json.bytes||0,
+  resourceType:'video',
+  uploadedAt:nowMs
+ })||{resourceType:'video',uploadedAt:nowMs};
+ return{url,videoMeta};
+}
+function friendlyCloudinaryVideoError(status,rawText){
+ let msg='';
+ try{const j=JSON.parse(rawText||'');msg=String(j?.error?.message||'').trim()}catch(e){}
+ const low=(msg||rawText||'').toLowerCase();
+ if(low.includes('upload preset')&&(low.includes('not found')||low.includes('must be specified')||low.includes('whitelist')||low.includes('unsigned'))){
+  return T(`Cloudinary Dashboard-এ "${CLD_VIDEO_PRESET}" নামে Unsigned Video Upload Preset তৈরি করা নেই। Preset তৈরি করে আবার চেষ্টা করুন।`,`Unsigned upload preset "${CLD_VIDEO_PRESET}" is not configured in Cloudinary Dashboard. Create it (Signing Mode: Unsigned, Folder: ${CLD_VIDEO_FOLDER}) and retry.`);
+ }
+ if(status===413||low.includes('file size too large')||low.includes('too large')||low.includes('maximum')){
+  return T('ভিডিও ফাইলটি আপনার Cloudinary অ্যাকাউন্টের সর্বোচ্চ সাইজ সীমা অতিক্রম করেছে। ছোট বা compressed MP4 ভিডিও ব্যবহার করুন।','Video exceeds your Cloudinary account upload size limit. Please upload a smaller or compressed MP4 file.');
+ }
+ if(low.includes('invalid video')||low.includes('unsupported')||low.includes('format not allowed')){
+  return T('ভিডিও ফরম্যাটটি Cloudinary সমর্থন করেনি। অনুগ্রহ করে স্ট্যান্ডার্ড MP4 (H.264) ভিডিও দিন।','Unsupported video format. Please choose a standard MP4 (H.264), WebM, or MOV video.');
+ }
+ if(status===401||status===403){
+  return T(`Cloudinary আপলোড অনুমোদিত হয়নি (${status})। "${CLD_VIDEO_PRESET}" preset-এর Signing Mode "Unsigned" আছে কি না চেক করুন।`,`Cloudinary rejected the upload (${status}). Ensure preset "${CLD_VIDEO_PRESET}" uses Unsigned signing mode.`);
+ }
+ if(msg)return T('আপলোড ব্যর্থ: ','Upload failed: ')+msg;
+ if(status)return T(`আপলোড ব্যর্থ হয়েছে (HTTP ${status})। আবার চেষ্টা করুন।`,`Upload failed (HTTP ${status}). Please try again.`);
+ return T('নেটওয়ার্ক সমস্যার কারণে ভিডিও আপলোড ব্যর্থ হয়েছে। ইন্টারনেট চেক করে আবার চেষ্টা করুন।','Network error during video upload. Check your connection and try again.');
+}
+function loadVideoUploadCache(){
+ try{
+  const raw=localStorage.getItem(CLD_VIDEO_CACHE_KEY);
+  const parsed=raw?JSON.parse(raw):{};
+  return parsed&&typeof parsed==='object'?parsed:{};
+ }catch(e){return{}}
+}
+function vidCacheGet(fileKey){
+ if(!fileKey)return null;
+ const scoped=`${CLD_CLOUD_NAME}:${CLD_VIDEO_PRESET}:${fileKey}`;
+ if(CLD_VIDEO_MEM_CACHE.has(scoped))return CLD_VIDEO_MEM_CACHE.get(scoped);
+ const stored=loadVideoUploadCache()[scoped];
+ if(stored&&stored.url&&validateBrandingMediaUrl('video',stored.url).ok){
+  CLD_VIDEO_MEM_CACHE.set(scoped,stored);
+  return stored;
+ }
+ return null;
+}
+function vidCacheSet(fileKey,entry){
+ if(!fileKey||!entry?.url)return;
+ const scoped=`${CLD_CLOUD_NAME}:${CLD_VIDEO_PRESET}:${fileKey}`;
+ const val={url:entry.url,videoMeta:normalizeVideoMeta({...entry.videoMeta,fileHash:fileKey}),ts:Date.now()};
+ CLD_VIDEO_MEM_CACHE.set(scoped,val);
+ try{
+  const all=loadVideoUploadCache();
+  all[scoped]=val;
+  const keys=Object.keys(all).sort((a,b)=>(+all[b]?.ts||0)-(+all[a]?.ts||0));
+  const trimmed={};
+  keys.slice(0,30).forEach(k=>{trimmed[k]=all[k]});
+  localStorage.setItem(CLD_VIDEO_CACHE_KEY,JSON.stringify(trimmed));
+ }catch(e){}
+}
+async function computeVideoFileKey(file){
+ const size=Number(file?.size||0);
+ const name=String(file?.name||'video').trim();
+ const lm=Number(file?.lastModified||0);
+ try{
+  if(typeof crypto!=='undefined'&&crypto.subtle&&typeof file.slice==='function'){
+   let buf;
+   const fullLimit=24*1024*1024;
+   if(size<=fullLimit){
+    buf=await file.arrayBuffer();
+   }else{
+    const chunk=256*1024;
+    const mid=Math.max(0,Math.floor(size/2)-Math.floor(chunk/2));
+    const tail=Math.max(0,size-chunk);
+    const [a,b,c]=await Promise.all([
+     file.slice(0,chunk).arrayBuffer(),
+     file.slice(mid,mid+chunk).arrayBuffer(),
+     file.slice(tail,size).arrayBuffer()
+    ]);
+    const metaBytes=new TextEncoder().encode(`|${size}|${name}`);
+    const merged=new Uint8Array(a.byteLength+b.byteLength+c.byteLength+metaBytes.byteLength);
+    merged.set(new Uint8Array(a),0);
+    merged.set(new Uint8Array(b),a.byteLength);
+    merged.set(new Uint8Array(c),a.byteLength+b.byteLength);
+    merged.set(metaBytes,a.byteLength+b.byteLength+c.byteLength);
+    buf=merged.buffer;
+   }
+   const digest=await crypto.subtle.digest('SHA-256',buf);
+   const hex=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');
+   return`sha256_${size}_${hex.slice(0,32)}`;
+  }
+ }catch(e){}
+ return`meta_${size}_${lm}_${name.slice(0,60)}`;
+}
+function findExistingUploadedVideoByHash(fileHash){
+ if(!fileHash)return null;
+ const cached=vidCacheGet(fileHash);
+ if(cached)return cached;
+ const check=(u,vm)=>{
+  if(u&&vm?.fileHash===fileHash&&validateBrandingMediaUrl('video',u).ok)return{url:u,videoMeta:normalizeVideoMeta(vm)};
+  return null;
+ };
+ const br=BRANDING||{};
+ for(const v of [br.light,br.dark,BR_DRAFT?.light,BR_DRAFT?.dark]){
+  const hit=check(v?.mediaUrl,v?.videoMeta);
+  if(hit)return hit;
+ }
+ for(const it of [...(SITE?.carouselItems||[]),...(DR?.carouselItems||[])]){
+  const hit=check(it?.url,it?.videoMeta);
+  if(hit)return hit;
+ }
+ return null;
+}
+function probeLocalVideoMetadata(file){
+ return new Promise(resolve=>{
+  if(typeof document==='undefined'||typeof URL==='undefined'||!URL.createObjectURL){resolve({});return}
+  let objUrl='';
+  const v=document.createElement('video');
+  const done=data=>{
+   clearTimeout(timer);
+   v.onloadedmetadata=v.onerror=null;
+   if(objUrl)try{URL.revokeObjectURL(objUrl)}catch(e){}
+   resolve(data||{});
+  };
+  const timer=setTimeout(()=>done({}),3500);
+  v.preload='metadata';v.muted=true;v.playsInline=true;
+  v.onloadedmetadata=()=>done({width:v.videoWidth||0,height:v.videoHeight||0,duration:Number.isFinite(v.duration)?v.duration:0});
+  v.onerror=()=>done({});
+  try{objUrl=URL.createObjectURL(file);v.src=objUrl}catch(e){done({})}
+ });
+}
+function sendCloudinaryVideoXhr(file,includeFolder,onProgress,onXhr){
+ return new Promise((resolve,reject)=>{
+  const xhr=new XMLHttpRequest();
+  if(onXhr)onXhr(xhr);
+  xhr.open('POST',CLD_VIDEO_ENDPOINT,true);
+  xhr.timeout=300000;
+  xhr.upload.onprogress=ev=>{
+   if(ev.lengthComputable&&ev.total>0){
+    const pct=Math.min(99,Math.max(1,Math.round((ev.loaded/ev.total)*100)));
+    if(onProgress)onProgress(pct,ev.loaded,ev.total);
+   }
+  };
+  xhr.onload=()=>resolve({status:xhr.status,text:xhr.responseText||''});
+  xhr.onerror=()=>reject(new Error(T('নেটওয়ার্ক সমস্যার কারণে ভিডিও আপলোড ব্যর্থ হয়েছে। ইন্টারনেট চেক করে আবার চেষ্টা করুন।','Network error during video upload. Check your connection and try again.')));
+  xhr.ontimeout=()=>reject(new Error(T('আপলোড টাইমআউট হয়েছে। ভালো ইন্টারনেট সংযোগ বা ছোট ভিডিও দিয়ে চেষ্টা করুন।','Upload timed out. Please try again on a stronger connection or with a smaller video.')));
+  xhr.onabort=()=>{const err=new Error(T('আপলোড বাতিল করা হয়েছে','Upload cancelled'));err.aborted=true;reject(err)};
+  xhr.send(buildCloudinaryVideoFormData(file,includeFolder));
+ });
+}
+async function uploadVideoToCloudinary(file,{onProgress,onXhr,transport}={}){
+ const check=validateVideoUploadFile(file);
+ if(!check.ok)throw new Error(check.reason);
+ const runSend=transport||((f,inc)=>sendCloudinaryVideoXhr(f,inc,onProgress,onXhr));
+ let resp=await runSend(file,true);
+ if(shouldRetryVideoUploadWithoutFolder(resp.status,resp.text)){
+  if(onProgress)onProgress(5,0,file.size||0);
+  resp=await runSend(file,false);
+ }
+ if(resp.status<200||resp.status>=300){
+  throw new Error(friendlyCloudinaryVideoError(resp.status,resp.text));
+ }
+ let json;
+ try{json=JSON.parse(resp.text||'')}catch(e){throw new Error(T('Cloudinary রেসপন্স পড়া যায়নি','Could not parse Cloudinary upload response'))}
+ if(onProgress)onProgress(100,file.size||0,file.size||0);
+ return parseCloudinaryVideoResponse(json);
+}
+function renderVideoUploadWidget({slotKey,url='',videoMeta=null,legacyEmbed=false,compact=false,saved=false}){
+ const id=vuDomId(slotKey);
+ const st=VU_STATE[slotKey]||{};
+ const cleanUrl=String(url||'').trim();
+ const validDirect=!legacyEmbed&&!!cleanUrl&&validateBrandingMediaUrl('video',cleanUrl).ok;
+ const validEmbed=legacyEmbed&&!!cleanUrl&&validateCarouselMediaUrl('video_embed',cleanUrl).ok;
+ const meta=normalizeVideoMeta(videoMeta);
+ const errHtml=st.error?`<div class="vu-err"><span>⚠ ${esc(st.error)}</span><button type="button" onclick="vuDismissErr('${esc(slotKey)}')" aria-label="dismiss">✕</button></div>`:'';
+ const fileInput=`<input id="vu_in_${id}" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" style="display:none" onchange="vuHandleInput('${esc(slotKey)}',this)">`;
+
+ if(st.uploading){
+  const pct=Math.max(0,Math.min(100,Math.round(+st.progress||0)));
+  return`<div class="vu-box ${compact?'compact':''}" id="vu_box_${id}">${fileInput}
+   <div class="vu-prog-wrap">
+    <div class="vu-prog-hd">
+     <span class="vu-prog-name">⏳ ${esc(st.fileName||T('ভিডিও আপলোড হচ্ছে...','Uploading video...'))}</span>
+     <b id="vu_pct_${id}">${pct}%</b>
+    </div>
+    <div class="vu-track"><div class="vu-fill" id="vu_fill_${id}" style="width:${pct}%"></div></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+     <small class="mu" id="vu_stat_${id}" style="font-size:11.5px">${esc(st.statusText||T('Cloudinary-তে আপলোড হচ্ছে...','Uploading to Cloudinary...'))}</small>
+     <button type="button" class="btn s o r" onclick="vuCancel('${esc(slotKey)}')">✕ ${T('বাতিল','Cancel')}</button>
+    </div>
+   </div>
+  </div>`;
+ }
+
+ if(validEmbed){
+  const sep=cleanUrl.includes('?')?'&':'?';
+  const prevSrc=cleanUrl+(cleanUrl.includes('muted=')?'':sep+'autoplay=true&loop=true&muted=true&controls=false');
+  return`<div class="vu-box ${compact?'compact':''}" id="vu_box_${id}">${fileInput}
+   <div class="vu-stage"><iframe class="ci-iframe" style="margin-top:0;border:0" src="${esc(prevSrc)}" allow="autoplay; encrypted-media" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="no-referrer"></iframe></div>
+   <div class="vu-meta">
+    <span class="vu-chip warn">▶ ${T('পুরোনো Cloudinary Embed (সাপোর্টেড)','Legacy Cloudinary Embed (supported)')}</span>
+   </div>
+   <div class="vu-acts">
+    <button type="button" class="btn s" onclick="vuPick('${esc(slotKey)}')">📤 ${T('নতুন ভিডিও আপলোড করে বদলান','Replace with Uploaded Video')}</button>
+    <button type="button" class="btn s o r" onclick="vuRemove('${esc(slotKey)}')">🗑 ${T('মুছুন','Remove')}</button>
+   </div>
+   ${errHtml}
+  </div>`;
+ }
+
+ if(validDirect){
+  const chips=[];
+  const isCld=cleanUrl.toLowerCase().includes('res.cloudinary.com/');
+  if(saved||st.justSaved)chips.push(`<span class="vu-chip ok">✓ ${st.reused?T('সংরক্ষিত ভিডিও ব্যবহৃত ও সেভড','Reused & Saved'):T('আপলোড ও সেভ সম্পন্ন','Uploaded & Saved')}</span>`);
+  else if(isCld)chips.push(`<span class="vu-chip ok">☁ Cloudinary Video</span>`);
+  else chips.push(`<span class="vu-chip warn">🔗 ${T('পুরোনো ভিডিও লিংক (সাপোর্টেড)','Existing Video URL (supported)')}</span>`);
+  if(meta?.width&&meta?.height){
+   const ori=describeVideoOrientation(meta.width,meta.height);
+   chips.push(`<span class="vu-chip">${meta.width}×${meta.height}${ori?' · '+ori:''}</span>`);
+  }
+  if(meta?.duration)chips.push(`<span class="vu-chip">⏱ ${esc(formatVideoDuration(meta.duration))}</span>`);
+  if(meta?.format)chips.push(`<span class="vu-chip">${esc(meta.format.toUpperCase())}</span>`);
+  if(meta?.bytes)chips.push(`<span class="vu-chip">${esc(formatVideoBytes(meta.bytes))}</span>`);
+  return`<div class="vu-box ${compact?'compact':''}" id="vu_box_${id}" ondragover="vuDrag(event,'${id}',true)" ondragleave="vuDrag(event,'${id}',false)" ondrop="vuDrop(event,'${esc(slotKey)}','${id}')">${fileInput}
+   <div class="vu-stage">
+    <video class="vu-prev-vid" src="${esc(cleanUrl)}" autoplay loop muted playsinline controls preload="metadata" onerror="const n=this.parentElement?.nextElementSibling;if(n&&!n.dataset.err){n.dataset.err='1';n.insertAdjacentHTML('beforeend','<span class=&quot;vu-chip warn&quot;>⚠ Preview unavailable</span>')}"></video>
+   </div>
+   <div class="vu-meta">${chips.join('')}</div>
+   <div class="vu-acts">
+    <button type="button" class="btn s o" onclick="vuPick('${esc(slotKey)}')">🔄 ${T('ভিডিও বদলান','Replace Video')}</button>
+    <button type="button" class="btn s o r" onclick="vuRemove('${esc(slotKey)}')">🗑 ${T('মুছুন','Remove')}</button>
+   </div>
+   <div class="vu-note">${T('সম্পূর্ণ ফ্রেম প্রিভিউ (কোনো অংশ কাটা হয়নি) — Android অ্যাপেও একইভাবে পূর্ণ ভিডিও দেখাবে।','Full-frame preview (no cropping) — matches Android app playback framing.')}</div>
+   ${errHtml}
+  </div>`;
+ }
+
+ return`<div class="vu-box ${compact?'compact':''}" id="vu_box_${id}" ondragover="vuDrag(event,'${id}',true)" ondragleave="vuDrag(event,'${id}',false)" ondrop="vuDrop(event,'${esc(slotKey)}','${id}')">${fileInput}
+  <button type="button" class="vu-drop" onclick="vuPick('${esc(slotKey)}')">
+   <b>🎬 ${T('ফোন গ্যালারি বা ফাইল থেকে ভিডিও আপলোড করুন','Upload Video from Gallery or Files')}</b>
+   <small>${T('কোনো URL কপি-পেস্ট করতে হবে না · সরাসরি Cloudinary-তে সংরক্ষিত হবে','No URL copy-paste needed · uploads directly to Cloudinary & saves automatically')}</small>
+   <span class="vu-badge-btn">📤 ${T('ভিডিও নির্বাচন করুন','Choose Video')}</span>
+   <small>MP4, WebM, MOV · ${T('সর্বোচ্চ','Max')} ${formatVideoBytes(CLD_VIDEO_MAX_BYTES)}</small>
+  </button>
+  ${errHtml}
+ </div>`;
+}
+function vuUpdateProgressDom(slotKey,pct,statusText){
+ const id=vuDomId(slotKey);
+ const p=$('#vu_pct_'+id),f=$('#vu_fill_'+id),s=$('#vu_stat_'+id);
+ if(p)p.textContent=`${pct}%`;
+ if(f)f.style.width=`${pct}%`;
+ if(s&&statusText)s.textContent=statusText;
+}
+function vuRefreshSlot(slotKey){
+ const st=VU_STATE[slotKey]||{};
+ if(slotKey==='brand_light'||slotKey==='brand_dark'){
+  const theme=slotKey==='brand_dark'?'dark':'light';
+  const bs=brState(),v=bs[theme];
+  const wrap=$('#br_vu_'+theme);
+  if(wrap)wrap.innerHTML=renderVideoUploadWidget({slotKey,url:v.mediaUrl,videoMeta:v.videoMeta,compact:true,saved:!!st.justSaved});
+  const pv=$('#br_prev_'+theme);
+  if(pv)pv.innerHTML=brPreviewHtml(theme,v);
+  const btn=$('#br_save_btn');
+  if(btn)btn.disabled=!brCanSaveAll(bs)||vuHasActiveUpload('brand_');
+  return;
+ }
+ if(slotKey.startsWith('carousel_')){
+  const itemId=slotKey.slice('carousel_'.length);
+  const a=dr().carouselItems;
+  const idx=a.findIndex(x=>x.id===itemId);
+  if(idx>=0){
+   const it=a[idx];
+   const wrap=$('#ci_vu_'+idx);
+   if(wrap)wrap.innerHTML=renderVideoUploadWidget({slotKey,url:it.url,videoMeta:it.videoMeta,legacyEmbed:it.type==='video_embed',saved:!!it._saved});
+  }
+ }
+}
+async function vuPersistBranding(theme){
+ const bs=brState();
+ if(!brCanSaveAll(bs)){
+  toast(T('ভিডিও আপলোড হয়েছে! অন্য থিম সম্পূর্ণ করে "সেভ করুন" বাটনে চাপুন।','Video uploaded! Finish the other theme and tap Save Branding.'));
+  return false;
+ }
+ try{
+  const payload=buildBrandingPayload(bs,auth.currentUser?.email||'admin',Date.now());
+  await setDoc(doc(db,'config','branding'),payload);
+  toast(T('✓ ভিডিও আপলোড ও Firestore-এ সেভ হয়েছে','✓ Video uploaded & saved to Firestore'));
+  return true;
+ }catch(e){
+  toast(T('ভিডিও আপলোড হয়েছে, কিন্তু সেভ ব্যর্থ — "সেভ করুন" চাপুন: ','Video uploaded, save failed — tap Save: ')+(e.code||e.message));
+  return false;
+ }
+}
+async function vuPersistCarousel(){
+ try{
+  const D=dr();
+  const validList=D.carouselItems.filter(it=>{
+   const clean=extractIframeSrc(it.url);
+   return !!clean&&validateCarouselMediaUrl(it.type,clean).ok;
+  });
+  const norm=normalizeCarouselItems(validList,[]);
+  const syncedSlides=norm.slides.length?norm.slides:(validList.length?[]:(SITE.slides||DEMO.slides));
+  await setDoc(doc(db,'config','site'),{carouselItems:norm.carouselItems,slides:syncedSlides},{merge:true});
+  SITE={...SITE,carouselItems:norm.carouselItems,slides:syncedSlides};
+  toast(T('✓ ভিডিও আপলোড ও ক্যারোসেল সেভ হয়েছে','✓ Video uploaded & carousel saved to Firestore'));
+  return true;
+ }catch(e){
+  toast(T('ভিডিও আপলোড হয়েছে, কিন্তু সেভ ব্যর্থ — "সব সেভ করুন" চাপুন: ','Video uploaded, save failed — tap Save all changes: ')+(e.code||e.message));
+  return false;
+ }
+}
+window.vuPick=slotKey=>{
+ if(VU_STATE[slotKey]?.uploading)return;
+ const inp=$('#vu_in_'+vuDomId(slotKey));
+ if(inp){inp.value='';inp.click()}
+};
+window.vuDrag=(ev,domId,on)=>{
+ ev.preventDefault();ev.stopPropagation();
+ const box=$('#vu_box_'+domId);
+ if(box)box.classList.toggle('drag',!!on);
+};
+window.vuDrop=(ev,slotKey,domId)=>{
+ ev.preventDefault();ev.stopPropagation();
+ const box=$('#vu_box_'+domId);
+ if(box)box.classList.remove('drag');
+ const file=ev.dataTransfer?.files?.[0];
+ if(file)void vuStartUpload(slotKey,file);
+};
+window.vuHandleInput=(slotKey,input)=>{
+ const file=input?.files?.[0];
+ if(input)input.value='';
+ if(file)void vuStartUpload(slotKey,file);
+};
+window.vuCancel=(slotKey,silent=false)=>{
+ const st=VU_STATE[slotKey];
+ if(!st)return;
+ if(st.xhr){try{st.xhr.abort()}catch(e){}}
+ delete VU_STATE[slotKey];
+ if(!silent){toast(T('আপলোড বাতিল করা হয়েছে','Upload cancelled'));vuRefreshSlot(slotKey)}
+};
+window.vuDismissErr=slotKey=>{
+ if(VU_STATE[slotKey]){VU_STATE[slotKey].error='';vuRefreshSlot(slotKey)}
+};
+window.vuRemove=async slotKey=>{
+ vuCancel(slotKey,true);
+ if(slotKey==='brand_light'||slotKey==='brand_dark'){
+  const theme=slotKey==='brand_dark'?'dark':'light';
+  const bs=brState();
+  if(!bs[theme])return;
+  bs[theme].mediaUrl='';delete bs[theme].videoMeta;
+  bs[theme].enabled=false;
+  draw();
+  toast(T('ভিডিও সরানো হয়েছে — স্থায়ী করতে সেভ করুন','Video removed — tap Save to apply'));
+  return;
+ }
+ if(slotKey.startsWith('carousel_')){
+  const itemId=slotKey.slice('carousel_'.length);
+  const a=dr().carouselItems;
+  const idx=a.findIndex(x=>x.id===itemId);
+  if(idx>=0){
+   DRD=1;
+   a[idx].url='';delete a[idx].videoMeta;delete a[idx]._saved;
+   if(a[idx].type==='video_embed')a[idx].type='video_direct';
+   draw();
+   toast(T('ভিডিও সরানো হয়েছে — নতুন ভিডিও আপলোড করুন বা সেভ করুন','Video removed — upload a new video or save changes'));
+  }
+ }
+};
+async function vuStartUpload(slotKey,file){
+ if(VU_STATE[slotKey]?.uploading)return;
+ const check=validateVideoUploadFile(file);
+ if(!check.ok){
+  VU_STATE[slotKey]={uploading:false,error:check.reason};
+  vuRefreshSlot(slotKey);
+  toast('⚠ '+check.reason);
+  return;
+ }
+ if(typeof navigator!=='undefined'&&navigator.onLine===false){
+  const msg=T('ইন্টারনেট সংযোগ নেই। অনলাইনে এসে ভিডিও আপলোড করুন।','You are offline. Reconnect to upload video.');
+  VU_STATE[slotKey]={uploading:false,error:msg};
+  vuRefreshSlot(slotKey);
+  toast('⚠ '+msg);
+  return;
+ }
+ VU_STATE[slotKey]={uploading:true,progress:2,fileName:check.name,statusText:T('ভিডিও যাচাই করা হচ্ছে...','Checking video & duplicate cache...'),error:'',xhr:null};
+ vuRefreshSlot(slotKey);
+ try{
+  const [fileHash,localMeta]=await Promise.all([computeVideoFileKey(file),probeLocalVideoMetadata(file)]);
+  if(!VU_STATE[slotKey]?.uploading)return;
+  let result=null,reused=false;
+  const existing=findExistingUploadedVideoByHash(fileHash);
+  if(existing){
+   result={url:existing.url,videoMeta:normalizeVideoMeta({...localMeta,...existing.videoMeta,fileHash})};
+   reused=true;
+   vuUpdateProgressDom(slotKey,100,T('একই ভিডিও আগেই আপলোড করা আছে — সংরক্ষিত লিংক ব্যবহার হচ্ছে...','Same video already uploaded — reusing saved URL...'));
+  }else{
+   vuUpdateProgressDom(slotKey,5,T(`আপলোড হচ্ছে (${formatVideoBytes(check.size)})...`,`Uploading (${formatVideoBytes(check.size)})...`));
+   const up=await uploadVideoToCloudinary(file,{
+    onXhr:xhr=>{if(VU_STATE[slotKey])VU_STATE[slotKey].xhr=xhr},
+    onProgress:(pct,loaded,total)=>{
+     if(!VU_STATE[slotKey])return;
+     VU_STATE[slotKey].progress=pct;
+     const lbl=pct>=99?T('Cloudinary প্রসেস করছে...','Processing on Cloudinary...'):T(`আপলোড হচ্ছে: ${formatVideoBytes(loaded)} / ${formatVideoBytes(total)}`,`Uploading: ${formatVideoBytes(loaded)} / ${formatVideoBytes(total)}`);
+     VU_STATE[slotKey].statusText=lbl;
+     vuUpdateProgressDom(slotKey,pct,lbl);
+    }
+   });
+   const mergedMeta=normalizeVideoMeta({
+    ...localMeta,
+    ...up.videoMeta,
+    bytes:up.videoMeta?.bytes||check.size,
+    fileHash
+   });
+   result={url:up.url,videoMeta:mergedMeta};
+   vidCacheSet(fileHash,result);
+  }
+  if(!VU_STATE[slotKey]?.uploading)return;
+  VU_STATE[slotKey]={uploading:false,progress:100,error:'',reused,justSaved:false};
+
+  if(slotKey==='brand_light'||slotKey==='brand_dark'){
+   const theme=slotKey==='brand_dark'?'dark':'light';
+   const bs=brState();
+   bs[theme].mediaType='video';
+   bs[theme].mediaUrl=result.url;
+   if(result.videoMeta)bs[theme].videoMeta=result.videoMeta;
+   const saved=await vuPersistBranding(theme);
+   VU_STATE[slotKey].justSaved=saved;
+   if(reused&&saved)toast(T('✓ একই ভিডিও পুনরায় ব্যবহার ও সেভ হয়েছে','✓ Reused existing video & saved'));
+   draw();
+   return;
+  }
+  if(slotKey.startsWith('carousel_')){
+   const itemId=slotKey.slice('carousel_'.length);
+   const a=dr().carouselItems;
+   const idx=a.findIndex(x=>x.id===itemId);
+   if(idx>=0){
+    a[idx].type='video_direct';
+    a[idx].url=result.url;
+    if(result.videoMeta)a[idx].videoMeta=result.videoMeta;
+    const saved=await vuPersistCarousel();
+    a[idx]._saved=saved;
+    VU_STATE[slotKey].justSaved=saved;
+    if(reused&&saved)toast(T('✓ একই ভিডিও পুনরায় ব্যবহার ও সেভ হয়েছে','✓ Reused existing video & saved'));
+    draw();
+   }
+  }
+ }catch(err){
+  if(err?.aborted){delete VU_STATE[slotKey];vuRefreshSlot(slotKey);return}
+  const msg=err?.message||T('ভিডিও আপলোড ব্যর্থ হয়েছে','Video upload failed');
+  VU_STATE[slotKey]={uploading:false,progress:0,error:msg};
+  vuRefreshSlot(slotKey);
+  toast('⚠ '+msg);
+ }
+}
 
 /* ===== Game Zone helpers & manager ===== */
 function normalizeGameOrientation(raw){
@@ -1118,7 +1733,12 @@ function normalizeCarouselItems(items,fallbackSlides){
   if(!url)return;
   const type=normalizeCarouselType(typeof it==='string'?'image':it.type);
   const id=String((typeof it==='object'&&it.id)||('c_'+i)).trim()||('c_'+i);
-  normalized.push({id,type,url});
+  const entry={id,type,url};
+  if(type==='video_direct'&&typeof it==='object'&&it.videoMeta){
+   const vm=normalizeVideoMeta(it.videoMeta);
+   if(vm)entry.videoMeta=vm;
+  }
+  normalized.push(entry);
  });
  const slides=normalized.filter(x=>x.type==='image').map(x=>x.url);
  return{carouselItems:normalized,slides};
@@ -1430,9 +2050,12 @@ branding(){
    <label>${T('অবস্থা','Status')}</label>
    <div class="seg"><button class="${v.enabled?'on':''}" onclick="brSet('${theme}','enabled',true)">${T('চালু','Enabled')}</button><button class="${!v.enabled?'on':''}" onclick="brSet('${theme}','enabled',false)">${T('বন্ধ','Disabled')}</button></div>
    <label style="margin-top:12px">${T('মিডিয়ার ধরন','Media Type')}</label>
-   <div class="seg"><button class="${v.mediaType==='image'?'on':''}" onclick="brSet('${theme}','mediaType','image')">🖼 ${T('ইমেজ','Image')}</button><button class="${v.mediaType==='video'?'on':''}" onclick="brSet('${theme}','mediaType','video')">🎬 Cloudinary Video</button></div>
-   <label style="margin-top:12px">${v.mediaType==='video'?T('সরাসরি ভিডিও URL (.mp4 / .webm / .m3u8)','Direct Video URL (.mp4 / .webm / .m3u8)'):T('সরাসরি ইমেজ URL (.png / .jpg / .webp)','Direct Image URL (.png / .jpg / .webp)')}</label>
-   <input id="br_url_${theme}" type="url" value="${esc(v.mediaUrl)}" placeholder="${v.mediaType==='video'?'https://res.cloudinary.com/.../video/upload/.../brand.mp4':'https://i.postimg.cc/.../brand-logo.png'}" oninput="brUrlInput('${theme}',this.value)">
+   <div class="seg"><button class="${v.mediaType==='image'?'on':''}" onclick="brSet('${theme}','mediaType','image')">🖼 ${T('ইমেজ (PostImage URL)','Image (PostImage URL)')}</button><button class="${v.mediaType==='video'?'on':''}" onclick="brSet('${theme}','mediaType','video')">🎬 ${T('ভিডিও আপলোড','Upload Video')}</button></div>
+   ${v.mediaType==='video'
+    ?`<label style="margin-top:12px">${T('ফোন বা ফাইল থেকে সরাসরি ভিডিও আপলোড করুন','Upload Video Directly from Phone / Files')}</label>
+      <div id="br_vu_${theme}">${renderVideoUploadWidget({slotKey:'brand_'+theme,url:v.mediaUrl,videoMeta:v.videoMeta,compact:true,saved:!!VU_STATE['brand_'+theme]?.justSaved})}</div>`
+    :`<label style="margin-top:12px">${T('সরাসরি ইমেজ URL (PostImage: .png / .jpg / .webp)','Direct Image URL (PostImage: .png / .jpg / .webp)')}</label>
+      <input id="br_url_${theme}" type="url" value="${esc(v.mediaUrl)}" placeholder="https://i.postimg.cc/.../brand-logo.png" oninput="brUrlInput('${theme}',this.value)">`}
    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
     <button type="button" class="btn s o" onclick="brCopyTheme('${other}','${theme}')">⇄ ${T(otherLabel+' থেকে কপি','Copy from '+otherLabel)}</button>
     <button type="button" class="btn s o" onclick="brClearTheme('${theme}')">↺ ${T('রিসেট / মুছুন','Reset / Clear')}</button>
@@ -1442,9 +2065,9 @@ branding(){
  };
  return`<h2>${T('POWERED BY ব্র্যান্ডিং (Light ও Dark)','POWERED BY Branding (Light & Dark)')}</h2>
  <div class="card"><div class="row" style="padding:0;border:0"><div><b>${T('আলাদা থিম-ভিত্তিক ব্র্যান্ডিং','Separate Theme Branding')}</b><br><small class="mu">${BRANDING?.updatedAt?(T('সর্বশেষ আপডেট: ','Last updated: ')+fd(ms(BRANDING.updatedAt))+(BRANDING.updatedBy?' · '+esc(BRANDING.updatedBy):'')):T('এখনো কনফিগার করা হয়নি','Not configured yet')}${isLegacy?' · '+T('লিগ্যাসি কনফিগ (সেভ করলে Light/Dark আলাদা হবে)','Legacy config (will split into Light/Dark on save)'):''}</small></div><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag ${BRANDING?.light?.enabled?'approved':''}">☀ ${BRANDING?.light?.enabled?'ON':'OFF'}</span><span class="tag ${BRANDING?.dark?.enabled?'approved':''}">🌙 ${BRANDING?.dark?.enabled?'ON':'OFF'}</span></div></div>
- <p class="br-hint">${T('Light Mode এবং Dark Mode-এর জন্য সম্পূর্ণ আলাদা লোগো বা ভিডিও দিন। একটি থিম বন্ধ থাকলে অন্য থিমের মিডিয়া সেখানে দেখাবে না। Firestore rules-এর সাথে সামঞ্জস্য রাখতে টপ-লেভেল ফিল্ড স্বয়ংক্রিয়ভাবে সেভ হয়।','Configure separate logos or videos for Light Mode and Dark Mode. Disabled themes stay hidden without leaking the opposite theme. Top-level legacy fields stay synced automatically for Firestore rules compatibility.')}</p></div>
+ <p class="br-hint">${T('Light Mode এবং Dark Mode-এর জন্য আলাদা লোগো (PostImage URL) অথবা সরাসরি ফোন থেকে ভিডিও আপলোড করুন। একটি থিম বন্ধ থাকলে অন্য থিমের মিডিয়া সেখানে দেখাবে না।','Configure separate logos (PostImage URL) or direct uploaded videos for Light and Dark modes. Disabled themes stay hidden without leaking the opposite theme.')}</p></div>
  <div class="br-grid">${panel('light','☀',T('Light Mode ব্র্যান্ডিং','Light Mode Branding'),'dark','Dark')}${panel('dark','🌙',T('Dark Mode ব্র্যান্ডিং','Dark Mode Branding'),'light','Light')}</div>
- <div class="card" style="margin-top:14px"><div class="bmg2"><button id="br_save_btn" class="btn" ${canSave?'':'disabled'} onclick="saveBranding()">💾 ${BRANDING?T('Light ও Dark সেভ করুন','Save Light & Dark Branding'):T('সেভ করুন','Save Branding')}</button>${BRANDING?`<button class="btn r" onclick="removeBranding()">${T('সম্পূর্ণ মুছে ফেলুন','Remove All')}</button>`:''}</div></div>`},
+ <div class="card" style="margin-top:14px"><div class="bmg2"><button id="br_save_btn" class="btn" ${canSave&&!vuHasActiveUpload('brand_')?'':'disabled'} onclick="saveBranding()">💾 ${BRANDING?T('Light ও Dark সেভ করুন','Save Light & Dark Branding'):T('সেভ করুন','Save Branding')}</button>${BRANDING?`<button class="btn r" onclick="removeBranding()">${T('সম্পূর্ণ মুছে ফেলুন','Remove All')}</button>`:''}</div></div>`},
 games(){
  const stats=aggregateGameStatsFromUsers(USERS);
  const enCnt=GAMES.filter(g=>g.enabled).length,disCnt=GAMES.length-enCnt;
@@ -1532,27 +2155,28 @@ const two=(id,lb,v,ve,ta,rows)=>`<label>${lb} — বাংলা</label>${ta?`<
 const brL=BRANDING?.light?.enabled,brD=BRANDING?.dark?.enabled,brSummary=(brL||brD)?`☀ ${brL?'ON':'OFF'} · 🌙 ${brD?'ON':'OFF'}`:(BRANDING?.enabled?T('চালু (লিগ্যাসি)','Active (legacy)'):T('বন্ধ / কনফিগার করা হয়নি','Disabled / Not configured'));
 return`<h2>${T('কনটেন্ট কাস্টমাইজ','Customise content')}</h2>
 <div class="card"><div class="row" style="padding:0;border:0"><div><b>POWERED BY Branding (Light / Dark)</b><br><small class="mu">${brSummary}</small></div><button class="btn s" onclick="go('branding')">${T('ম্যানেজ করুন','Configure')}</button></div></div>
-<div class="card"><h3>${T('হিরো ক্যারোসেল (ছবি + Cloudinary ভিডিও)','Hero Carousel (Images + Cloudinary Video)')}</h3>
-<p class="mu" style="font-size:13px;margin-bottom:10px">${T('একই স্লাইডারে ছবি, সরাসরি ভিডিও (.mp4/.webm) এবং Cloudinary player embed URL মিক্স করুন। উপরে-নিচে সাজান; ইমেজ স্লাইডগুলো স্বয়ংক্রিয়ভাবে legacy slides-এ সিঙ্ক হবে।','Mix direct images, direct videos (.mp4/.webm), and Cloudinary player embed URLs. Reorder items anytime; image URLs stay synced to legacy slides automatically.')}</p>
-${D.carouselItems.map((it,i)=>`<div class="ci-card">
+<div class="card"><h3>${T('হিরো ক্যারোসেল (ছবি + ডিরেক্ট ভিডিও আপলোড)','Hero Carousel (Images + Direct Video Upload)')}</h3>
+<p class="mu" style="font-size:13px;margin-bottom:10px">${T('ছবির জন্য PostImage URL ব্যবহার করুন এবং ভিডিও সরাসরি ফোন গ্যালারি বা ফাইল থেকে আপলোড করুন। পুরোনো সেভ করা ভিডিও URL ও Embed লিংকও স্বাভাবিকভাবে চলবে।','Use PostImage direct URLs for images, and upload videos straight from your phone gallery or files. Previously saved video URLs and Cloudinary embeds stay fully supported.')}</p>
+${D.carouselItems.map((it,i)=>{const slotKey='carousel_'+it.id;const isVid=it.type==='video_direct'||it.type==='video_embed';return`<div class="ci-card">
  <div class="ci-bar">
   <span class="ci-idx">#${i+1}</span>
   <select style="flex:1;min-width:150px;padding:6px 10px" onchange="ciSet(${i},'type',this.value)">
-   <option value="image" ${it.type==='image'?'selected':''}>🖼 ${T('ইমেজ (Image)','Direct Image')}</option>
-   <option value="video_direct" ${it.type==='video_direct'?'selected':''}>🎬 ${T('ডিরেক্ট ভিডিও (.mp4/.webm)','Direct Video (.mp4/.webm)')}</option>
-   <option value="video_embed" ${it.type==='video_embed'?'selected':''}>▶ ${T('Cloudinary Embed লিংক','Cloudinary Player Embed')}</option>
+   <option value="image" ${it.type==='image'?'selected':''}>🖼 ${T('ইমেজ (PostImage URL)','Image (PostImage URL)')}</option>
+   <option value="video_direct" ${it.type==='video_direct'?'selected':''}>🎬 ${T('ভিডিও (ডিরেক্ট আপলোড)','Video (Direct Upload)')}</option>
+   ${it.type==='video_embed'?`<option value="video_embed" selected>▶ ${T('পুরোনো Cloudinary Embed','Legacy Cloudinary Embed')}</option>`:''}
   </select>
   <button type="button" class="btn s o" ${i===0?'disabled':''} onclick="ciMove(${i},-1)" title="Move up">↑</button>
   <button type="button" class="btn s o" ${i===D.carouselItems.length-1?'disabled':''} onclick="ciMove(${i},1)" title="Move down">↓</button>
   <button type="button" class="btn s r" onclick="ciDel(${i})" title="Remove">✕</button>
  </div>
- <input value="${esc(it.url)}" placeholder="${it.type==='video_embed'?'https://player.cloudinary.com/embed/?cloud_name=...&public_id=... (or paste iframe)':it.type==='video_direct'?'https://res.cloudinary.com/.../video/upload/.../hero.mp4':'https://i.postimg.cc/.../hero.jpg'}" oninput="ciUrl(${i},this.value)">
- <div id="ci_prev_${i}" style="margin-top:6px">${ciPreviewHtml(it)}</div>
-</div>`).join('')||`<p class="mu" style="margin-bottom:10px">${T('কোনো ক্যারোসেল আইটেম নেই','No carousel items yet')}</p>`}
+ ${isVid
+  ?`<div id="ci_vu_${i}">${renderVideoUploadWidget({slotKey,url:it.url,videoMeta:it.videoMeta,legacyEmbed:it.type==='video_embed',saved:!!it._saved})}</div>`
+  :`<input type="url" value="${esc(it.url)}" placeholder="https://i.postimg.cc/.../hero.jpg" oninput="ciUrl(${i},this.value)">
+    <div id="ci_prev_${i}" style="margin-top:6px">${ciPreviewHtml(it)}</div>`}
+</div>`}).join('')||`<p class="mu" style="margin-bottom:10px">${T('কোনো ক্যারোসেল আইটেম নেই','No carousel items yet')}</p>`}
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
- <button type="button" class="btn o s" onclick="ciAdd('image')">+ 🖼 ${T('ছবি যোগ','Add Image')}</button>
- <button type="button" class="btn o s" onclick="ciAdd('video_direct')">+ 🎬 ${T('ডিরেক্ট ভিডিও','Add Direct Video')}</button>
- <button type="button" class="btn o s" onclick="ciAdd('video_embed')">+ ▶ ${T('Cloudinary Embed','Add Embed Video')}</button>
+ <button type="button" class="btn o s" onclick="ciAdd('image')">+ 🖼 ${T('ছবি যোগ (URL)','Add Image (URL)')}</button>
+ <button type="button" class="btn s" onclick="ciAdd('video_direct')">+ 🎬 ${T('ভিডিও আপলোড','Upload Video')}</button>
 </div></div>
 <div class="card"><h3>${T('হোম পেজের লেখা (বাংলা + English)','Home page text (Bangla + English)')}</h3>${two('t_h1',T('হেডলাইন','Headline'),t.h1,t.h1e||'',0)}${two('t_hp',T('সাব টেক্সট','Sub text'),t.hp,t.hpe||'',1,3)}${two('t_feat',T('হাইলাইট (৪টি, প্রতি লাইনে একটা)','Highlights (4, one per line)'),t.feat.join('\n'),(t.feate||[]).join('\n'),1,4)}${two('t_fac',T('সুবিধাসমূহ (৮টি, প্রতি লাইনে একটা)','Facilities (8, one per line)'),t.fac.join('\n'),(t.face||[]).join('\n'),1,8)}</div>
 <div class="card"><h3>${T('যোগাযোগ ও লোগো','Contact & logo')}</h3><label>Logo</label><input id="c_logo" value="${esc(s.logo||DEMO.logo)}"><label>${T('ফোন','Phone')}</label><input id="c_tel" value="${esc(s.tel||DEMO.tel)}"><label>${T('ফুটারের যোগাযোগ নম্বর (প্রতি লাইনে একটা, ফাঁকা = উপরের ফোন)','Footer contact numbers (one per line, empty = phone above)')}</label><textarea id="c_ftn" rows="3">${esc((s.ftn||[]).join('\n'))}</textarea><label>WhatsApp (880...)</label><input id="c_wa" value="${esc(s.wa||DEMO.wa)}"><label>${T('ঠিকানা (ম্যাপ)','Address (map)')}</label><input id="c_map" value="${esc(s.map||DEMO.map)}"></div>
@@ -1661,10 +2285,25 @@ window.lv=(k,v)=>{lvd()[k]=v;if(k==='on'||k==='st')draw()};
 window.saveLive=async()=>{const L=lvd();if(!+L.st)return toast(T('শুরুর সময় দিন','Set the start time'));if(!L.cA&&!L.cB)return toast(T('ক্লাবের নাম দিন','Enter club names'));if(await ok(setDoc(doc(db,'config','site'),{live:{...L,on:L.on?1:0,st:+L.st,du:+L.du||90,fin:+L.fin||0}},{merge:true})))LVD=null};
 window.clearLive=async()=>{if(!confirm(T('লাইভ ম্যাচ মুছবেন?','Clear the live match?')))return;if(await ok(setDoc(doc(db,'config','site'),{live:deleteField()},{merge:true})))LVD=null};
 window.sd=(i,v)=>{const a=dr().slides;DRD=1;if(i===-1)a.push('');else if(v!==undefined)a[i]=v;else a.splice(i,1);if(i===-1||v===undefined)draw()};
-window.ciAdd=type=>{const a=dr().carouselItems;DRD=1;a.push({id:'c_'+Date.now()+'_'+a.length,type:normalizeCarouselType(type),url:''});draw()};
-window.ciDel=i=>{const a=dr().carouselItems;DRD=1;a.splice(i,1);draw()};
+window.ciAdd=type=>{const a=dr().carouselItems;DRD=1;const id='c_'+Date.now()+'_'+a.length;a.push({id,type:normalizeCarouselType(type),url:''});draw()};
+window.ciDel=i=>{const a=dr().carouselItems;if(a[i])vuCancel('carousel_'+a[i].id,true);DRD=1;a.splice(i,1);draw()};
 window.ciMove=(i,dir)=>{const a=dr().carouselItems,j=i+dir;if(j<0||j>=a.length)return;DRD=1;[a[i],a[j]]=[a[j],a[i]];draw()};
-window.ciSet=(i,k,v)=>{const a=dr().carouselItems;if(!a[i])return;DRD=1;a[i][k]=k==='type'?normalizeCarouselType(v):v;draw()};
+window.ciSet=(i,k,v)=>{
+ const a=dr().carouselItems;if(!a[i])return;
+ DRD=1;
+ if(k==='type'){
+  const nextType=normalizeCarouselType(v);
+  if(a[i].type!==nextType){
+   vuCancel('carousel_'+a[i].id,true);
+   const cur=extractIframeSrc(a[i].url);
+   if(cur&&!validateCarouselMediaUrl(nextType,cur).ok){a[i].url='';delete a[i].videoMeta;delete a[i]._saved}
+  }
+  a[i].type=nextType;
+ }else{
+  a[i][k]=v;
+ }
+ draw();
+};
 window.ciUrl=(i,v)=>{const a=dr().carouselItems;if(!a[i])return;DRD=1;a[i].url=extractIframeSrc(v);const p=$('#ci_prev_'+i);if(p)p.innerHTML=ciPreviewHtml(a[i])};
 window.so=(i,k,v)=>{const a=dr().soc;DRD=1;if(i===-1)a.push({t:'facebook',u:''});else if(k)a[i][k]=v;else a.splice(i,1);if(i===-1||!k)draw()};
 
@@ -1803,6 +2442,7 @@ if(!n)return toast(T('কোনো পরিবর্তন নেই','Nothing 
 if(await ok(w.commit()))smClose()};
 const ln=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
 window.saveContent=async()=>{
+ if(vuHasActiveUpload('carousel_')){toast(T('ভিডিও আপলোড শেষ হওয়া পর্যন্ত অপেক্ষা করুন','Wait for the video upload to finish'));return}
  const D=dr(),g=i=>$('#'+i).value;
  for(let i=0;i<D.carouselItems.length;i++){
   const it=D.carouselItems[i],clean=extractIframeSrc(it.url);
@@ -2387,6 +3027,6 @@ window.draw=draw;window.$=$;Object.defineProperty(window,'FT',{get:()=>FT,set:v=
 Object.defineProperty(window,'BK_Q',{get:()=>BK_Q,set:v=>BK_Q=v});Object.defineProperty(window,'BK_SP',{get:()=>BK_SP,set:v=>BK_SP=v});Object.defineProperty(window,'BK_DT',{get:()=>BK_DT,set:v=>BK_DT=v});Object.defineProperty(window,'BK_ARCH',{get:()=>BK_ARCH,set:v=>BK_ARCH=v});
 Object.defineProperty(window,'TR_Q',{get:()=>TR_Q,set:v=>TR_Q=v});Object.defineProperty(window,'TR_ST',{get:()=>TR_ST,set:v=>TR_ST=v});Object.defineProperty(window,'TR_DT',{get:()=>TR_DT,set:v=>TR_DT=v});Object.defineProperty(window,'TR_ARCH',{get:()=>TR_ARCH,set:v=>TR_ARCH=v});
 Object.defineProperty(window,'MR_Q',{get:()=>MR_Q,set:v=>MR_Q=v});Object.defineProperty(window,'MR_ST',{get:()=>MR_ST,set:v=>MR_ST=v});Object.defineProperty(window,'MR_DT',{get:()=>MR_DT,set:v=>MR_DT=v});Object.defineProperty(window,'MR_ARCH',{get:()=>MR_ARCH,set:v=>MR_ARCH=v});
-window.__gtAdminHelpers={isMemReqActive,effectiveMemApproval,canApproveReg,computeMembershipDates,computeRegKpis,filterRegList,detectNewRegEvents,normalizeBrandingMediaType,validateBrandingMediaUrl,validateThemeVariant,buildBrandingPayload,extractIframeSrc,normalizeCarouselType,validateCarouselMediaUrl,normalizeCarouselItems,buildAuditEntry,buildBookingAuditEntry,filterRecordsByArchiveAndQuery,parseBookingHoursInput,filterBookingsList,filterUsersForNotification,resolveNotificationRoute,buildNotificationPayload,normalizeGameOrientation,isPrivateOrLocalHost,validateGameUrl,slugifyGameId,parseGamesConfigDoc,validateGameEntry,reorderGamesList,buildGamesConfigPayload,aggregateGameStatsFromUsers,filterAdminGames,formatAdminPlaytime};
+window.__gtAdminHelpers={isMemReqActive,effectiveMemApproval,canApproveReg,computeMembershipDates,computeRegKpis,filterRegList,detectNewRegEvents,normalizeBrandingMediaType,validateBrandingMediaUrl,normalizeVideoMeta,validateThemeVariant,buildBrandingPayload,CLD_CLOUD_NAME,CLD_VIDEO_PRESET,CLD_VIDEO_FOLDER,CLD_VIDEO_ENDPOINT,CLD_VIDEO_MAX_BYTES,CLD_VIDEO_ALLOWED_MIMES,CLD_VIDEO_ALLOWED_EXTS,formatVideoBytes,formatVideoDuration,describeVideoOrientation,validateVideoUploadFile,shouldRetryVideoUploadWithoutFolder,buildCloudinaryVideoFormData,parseCloudinaryVideoResponse,friendlyCloudinaryVideoError,uploadVideoToCloudinary,computeVideoFileKey,vidCacheGet,vidCacheSet,extractIframeSrc,normalizeCarouselType,validateCarouselMediaUrl,normalizeCarouselItems,buildAuditEntry,buildBookingAuditEntry,filterRecordsByArchiveAndQuery,parseBookingHoursInput,filterBookingsList,filterUsersForNotification,resolveNotificationRoute,buildNotificationPayload,normalizeGameOrientation,isPrivateOrLocalHost,validateGameUrl,slugifyGameId,parseGamesConfigDoc,validateGameEntry,reorderGamesList,buildGamesConfigPayload,aggregateGameStatsFromUsers,filterAdminGames,formatAdminPlaytime};
 applyTheme();nav();
 </script></body></html>
