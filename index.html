@@ -148,13 +148,120 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;str
 @media(min-width:700px){#rm{align-items:center}}
 
 /* ===== powered by branding ===== */
-.br-box{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 16px;border-radius:16px;border:1px solid var(--ln);background:var(--bg);text-align:center}
-.br-lbl{display:flex;align-items:center;gap:8px;font:600 10px/1 'Space Grotesk',Oswald,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--mu)}
-.br-lbl i{display:inline-block;width:20px;height:1px;background:var(--ln)}
-.br-prev{display:grid;place-items:center;max-width:236px;max-height:82px;min-width:110px;min-height:44px;padding:6px 10px;border-radius:14px;border:1px solid var(--ln);background:var(--sf2);overflow:hidden}
-.br-prev video,.br-prev img{max-width:210px;max-height:66px;width:auto;height:auto;object-fit:contain;border-radius:10px;display:block}
+.br-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:820px){.br-grid{grid-template-columns:1fr 1fr}}
+.br-card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--ln)}
+.br-box{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 14px;border-radius:16px;border:1px solid var(--ln);text-align:center}
+.br-box.br-light{background:#f2f7f2;color:#0b2012;border-color:#c8dacb}
+.br-box.br-dark{background:#07110b;color:#eef6ef;border-color:#1f3526}
+.br-inline{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;max-width:100%;padding:4px 2px}
+.br-inline-lbl{font:600 10.5px/1 'Space Grotesk',Oswald,sans-serif;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;opacity:.72}
+.br-inline video,.br-inline img{max-width:130px;max-height:36px;width:auto;height:auto;object-fit:contain;display:block;background:transparent}
+.br-splash{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:12px 10px;border-radius:12px;border:1px dashed rgba(127,127,127,.28)}
+.br-splash b{font:700 14px/1 Oswald,sans-serif;letter-spacing:.12em}
+.br-splash b span{color:#2f9e4f}
+.br-dark .br-splash b span{color:#b6f23a}
 .br-err{color:var(--rd);font-size:12.5px;margin-top:6px}
 .br-hint{color:var(--mu);font-size:12.5px;margin-top:6px;line-height:1.45}
+
+/* ===== mixed hero carousel manager ===== */
+.ci-card{border:1px solid var(--ln);background:var(--sf2);border-radius:14px;padding:12px;margin-bottom:10px}
+.ci-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.ci-idx{font:700 12px Oswald,sans-serif;background:var(--g);color:var(--ink);padding:2px 8px;border-radius:99px}
+.ci-prev{width:100%;height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--ln);margin-top:8px;background:#000;display:block}
+.ci-iframe{width:100%;height:150px;border-radius:10px;border:1px solid var(--ln);margin-top:8px;background:#000;display:block}
+
+/* ===== archive tags, audit log & edit panels ===== */
+.tag.archived{color:#94a3b8;border-color:#64748b;background:color-mix(in srgb,#64748b 14%,transparent)}
+.tag.revoked,.tag.removed{color:var(--rd);border-color:var(--rd)}
+.arch-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.arch-bar .seg{min-width:220px;max-width:340px}
+.edit-box{border:1px solid var(--ln);background:var(--sf2);border-radius:14px;padding:12px;margin-top:8px}
+.edit-grid{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+@media(max-width:520px){.edit-grid{grid-template-columns:1fr}}
+.audit-list{display:flex;flex-direction:column;gap:6px;margin-top:6px;max-height:190px;overflow:auto;padding-right:2px}
+.audit-item{border-left:2px solid var(--g);padding:6px 10px;background:var(--sf2);border-radius:0 10px 10px 0;font-size:12.5px}
+.audit-item small{color:var(--mu);display:block;font-size:11px;margin-top:2px}
+.note-snip{display:inline-block;margin-top:4px;font-size:12px;color:var(--mu);font-style:italic}
+
+/* ===== custom notification designer ===== */
+.nt-layout{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:860px){.nt-layout{grid-template-columns:1.25fr .95fr;align-items:start}}
+.nt-prev-shell{border:1px solid var(--ln);border-radius:20px;padding:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--g) 9%,var(--bg)),var(--bg))}
+.nt-android{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:13px 14px;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.nt-android-hd{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mu);margin-bottom:6px}
+.nt-android-ic{width:20px;height:20px;border-radius:6px;background:var(--g);color:var(--ink);display:grid;place-items:center;font:700 11px Oswald,sans-serif;flex:none}
+.nt-android-t{font-weight:700;font-size:14.5px;line-height:1.3;margin-bottom:3px;word-break:break-word}
+.nt-android-b{font-size:13px;color:var(--mu);line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.nt-android-img{width:100%;max-height:140px;object-fit:cover;border-radius:10px;margin-top:8px;border:1px solid var(--ln);display:block}
+.nt-ulist{max-height:210px;overflow:auto;border:1px solid var(--ln);border-radius:12px;background:var(--bg);margin-top:6px;padding:4px}
+.nt-uitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:10px;transition:background .15s}
+.nt-uitem:hover,.nt-uitem.on{background:var(--sf2)}
+.nt-uitem.on{outline:1.5px solid var(--g)}
+.nt-uav{width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--g) 22%,var(--sf2));color:var(--g);display:grid;place-items:center;font:700 13px Oswald,sans-serif;flex:none;overflow:hidden}
+.nt-uav img{width:100%;height:100%;object-fit:cover}
+.nt-uchip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--g);background:color-mix(in srgb,var(--g) 12%,var(--sf2));margin-top:6px}
+.nt-cnt{float:right;font-size:11px;color:var(--mu)}
+.nt-info{font-size:12px;color:var(--mu);background:var(--sf2);border:1px dashed var(--ln);border-radius:10px;padding:8px 10px;margin-bottom:10px}
+.nt-hist-item{padding:10px 0;border-bottom:1px solid var(--ln);display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.nt-hist-item:last-child{border:0}
+#cm{position:fixed;inset:0;z-index:115;display:grid;place-items:center;padding:16px;background:#000b;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:.2s}
+#cm.on{opacity:1;visibility:visible}
+.cmc{width:100%;max-width:440px;background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+
+/* ===== game zone manager ===== */
+.gz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.gz-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.gz-row:last-child{border:0}
+.gz-icon{width:54px;height:54px;border-radius:14px;background:var(--sf2);border:1px solid var(--ln);object-fit:cover;flex:none;display:grid;place-items:center;font:700 18px Oswald,sans-serif;color:var(--g);overflow:hidden}
+.gz-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.gz-cov{width:88px;height:54px;border-radius:11px;background:var(--sf2);border:1px solid var(--ln);object-fit:cover;flex:none;display:none}
+@media(min-width:640px){.gz-cov{display:block}}
+.gz-meta{flex:1;min-width:200px}
+.gz-meta b{font-size:15px}
+.gz-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.gz-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.gz-ed-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:940px){.gz-ed-grid{grid-template-columns:1.25fr .88fr;align-items:start}}
+.gz-2col{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:540px){.gz-2col{grid-template-columns:1fr 1fr}}
+.gz-3col{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:540px){.gz-3col{grid-template-columns:1fr 1fr 1fr}}
+.gz-shot-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--ln);background:var(--sf2);border-radius:10px;margin-top:6px}
+.gz-shot-item img{width:56px;height:34px;border-radius:6px;object-fit:cover;background:#000;flex:none}
+.gz-shot-item small{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)}
+.gz-prev-sticky{position:sticky;top:14px}
+.gz-phone{border-radius:26px;overflow:hidden;border:1px solid var(--ln);box-shadow:0 16px 38px rgba(0,0,0,.3);max-width:360px;margin:0 auto}
+.gz-phone.gz-dark{background:#07110b;color:#eef6ef;border-color:#1f3526;--gp-card:#102218;--gp-card2:#162d20;--gp-ln:#23402f;--gp-mu:#9db7a6;--gp-ac:#b6f23a;--gp-ac-ink:#07140c}
+.gz-phone.gz-light{background:#f2f7f2;color:#0b2012;border-color:#c8dacb;--gp-card:#ffffff;--gp-card2:#e7f1e8;--gp-ln:#cfe0d2;--gp-mu:#4c6855;--gp-ac:#1f8a42;--gp-ac-ink:#ffffff}
+.gz-hero{position:relative;height:172px;background:linear-gradient(135deg,#173724,#08150d);overflow:hidden;border-radius:0 0 24px 24px}
+.gz-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.gz-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.48) 0%,rgba(0,0,0,.08) 45%,rgba(0,0,0,.78) 100%)}
+.gz-hero-top{position:absolute;top:10px;left:10px;right:10px;z-index:2;display:flex;justify-content:space-between;align-items:center}
+.gz-fbtn{width:30px;height:30px;border-radius:50%;background:rgba(10,20,14,.62);border:1px solid rgba(255,255,255,.22);color:#fff;display:grid;place-items:center;font-size:13px;backdrop-filter:blur(6px)}
+.gz-det-head{display:flex;align-items:flex-end;gap:11px;padding:0 14px;margin-top:-32px;position:relative;z-index:3}
+.gz-det-ic{width:64px;height:64px;border-radius:17px;background:var(--gp-card);border:2px solid var(--gp-card);box-shadow:0 6px 18px rgba(0,0,0,.35);overflow:hidden;display:grid;place-items:center;font:700 22px Oswald,sans-serif;color:var(--gp-ac);flex:none}
+.gz-det-ic img{width:100%;height:100%;object-fit:cover;display:block}
+.gz-det-body{padding:10px 14px 16px}
+.gz-play-btn{width:100%;padding:11px 14px;border-radius:14px;background:var(--gp-ac);color:var(--gp-ac-ink);font:700 13px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center;margin:10px 0}
+.gz-stat-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:6px;padding:10px 8px;border-radius:14px;background:var(--gp-card);border:1px solid var(--gp-ln);text-align:center;margin:10px 0}
+.gz-stat-box b{display:block;font:700 13px/1.2 Oswald,sans-serif}
+.gz-stat-box small{display:block;font-size:9.5px;color:var(--gp-mu);margin-top:2px}
+.gz-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:600;background:var(--gp-card2);border:1px solid var(--gp-ln);color:var(--gp-mu)}
+.gz-gal{display:flex;gap:8px;overflow:auto;padding-bottom:4px;margin-top:8px}
+.gz-gal img{width:128px;height:74px;border-radius:10px;object-fit:cover;border:1px solid var(--gp-ln);flex:none}
+.gz-hub-card{margin:14px;border-radius:18px;overflow:hidden;background:var(--gp-card);border:1px solid var(--gp-ln)}
+.gz-hub-cov{position:relative;height:122px;background:linear-gradient(135deg,#173724,#08150d)}
+.gz-hub-cov img{width:100%;height:100%;object-fit:cover;display:block}
+.gz-hub-in{padding:11px 12px 12px}
+#gz_pv_modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:14px;background:rgba(0,0,0,.84);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.2s}
+#gz_pv_modal.on{opacity:1;visibility:visible}
+.gz-pv-box{width:100%;max-width:960px;max-height:92vh;display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--ln);border-radius:20px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.55)}
+.gz-pv-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.gz-pv-stage{flex:1;min-height:360px;background:#050a07;display:grid;place-items:center;padding:12px;overflow:auto}
+.gz-pv-frame{border:1px solid #264030;border-radius:14px;background:#000;display:block;width:100%;height:62vh}
+.gz-pv-frame.port{width:340px;max-width:100%;height:600px;max-height:68vh}
+.gz-pv-frame.land{width:100%;max-width:860px;aspect-ratio:16/9;height:auto;max-height:68vh}
 </style></head><body>
 <div id="login"><div class="lg" id="lgc">
 <div class="lgb"><img src="https://i.postimg.cc/wvPVf1NX/24986-removebg-preview-(1).png" alt=""><h1>GREEN <span>TURF</span><br>ADMIN</h1><p data-t="আপনার টার্ফ ব্যবসার সম্পূর্ণ কন্ট্রোল|Full control of your turf business"></p><ul><li data-t="রিয়েল-টাইম বুকিং কন্ট্রোল|Real-time booking control" style="animation-delay:.2s"></li><li data-t="স্লট ও দাম ম্যানেজ|Manage slots and pricing" style="animation-delay:.3s"></li><li data-t="আয়-ব্যয় ও অ্যানালিটিক্স|Income, expense and analytics" style="animation-delay:.4s"></li></ul></div>
@@ -248,12 +355,16 @@ plans:[{n:'সিলভার',ne:'Silver',p:499,off:5,f:['মিনারেল
 events:[{n:'ফুটবল ম্যাচ',ne:'Football match',sp:'football',date:'',hr:19,fee:2000,spots:6},{n:'ক্রিকেট ম্যাচ',ne:'Cricket match',sp:'cricket',date:'',hr:16,fee:1500,spots:4},{n:'ব্যাডমিন্টন ম্যাচ',ne:'Badminton match',sp:'badminton',date:'',hr:18,fee:400,spots:9}],
 texts:{h1:'নোয়াখালীর নতুন স্পোর্টস ডেস্টিনেশন',h1e:'Noakhali’s new sports destination',hp:'দিন-রাত খেলার ফ্লাডলাইট টার্ফ। খেলা আর সময় বেছে নিন, ৩০ সেকেন্ডে বুকিং কনফার্ম।',hpe:'Floodlit turfs for day and night play. Pick a sport and a time, and confirm in 30 seconds.',feat:['উন্নতমানের ফুটবল টার্ফ','দিন-রাত খেলার সুবিধা','ফ্রেন্ডলি ম্যাচ টুর্নামেন্ট','নিরাপদ পার্কিং সুবিধা'],feate:['Premium football turf','Play day and night','Friendly match tournaments','Safe parking'],fac:['অনলাইন স্লট বুকিং','অনলাইন পেমেন্ট','দিন-রাত খেলার সুবিধা','নিরাপদ পার্কিং সুবিধা','ফ্রেন্ডলি ম্যাচ টুর্নামেন্ট','জার্সি','হ্যান্ড গ্লাভস','মিনারেল ওয়াটার'],face:['Online slot booking','Online payment','Play day and night','Safe parking','Friendly match tournaments','Jersey','Hand gloves','Mineral water']},
 slides:['https://i.postimg.cc/zBMyT816/FB-IMG-1793015031191.jpg','https://i.postimg.cc/rsrKJ3Vz/Screenshot-20261026-174402-Facebook.jpg'],logo:'https://i.postimg.cc/wvPVf1NX/24986-removebg-preview-(1).png',tel:'01700000000',wa:'8801700000000',map:'Miar Pole, Sonaimuri, Noakhali, Bangladesh'};
-const I={chat:'M21 12a8 8 0 01-11.8 7L3 21l2-5.2A8 8 0 1121 12z',dash:'M3 12l9-9 9 9M5 10v10h14V10',book:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4',slot:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',fin:'M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',cup:'M7 4h10v5a5 5 0 01-10 0zM5 5H3v2a3 3 0 003 3M19 5h2v2a3 3 0 01-3 3M12 14v4M8 20h8',pay:'M3 6h18v12H3zM3 10h18',out:'M9 4H5v16h4M16 8l4 4-4 4M20 12H9',ana:'M4 20V10M10 20V4M16 20v-7M22 20H2',set:'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12l2-1-2-4-2 .6-1.5-1L15 4h-4l-.5 2.6-1.5 1L7 7l-2 4 2 1v2l-2 1 2 4 2-.6 1.5 1L11 20h4l.5-2.6 1.5-1 2 .6 2-4-2-1z'};
+const I={chat:'M21 12a8 8 0 01-11.8 7L3 21l2-5.2A8 8 0 1121 12z',dash:'M3 12l9-9 9 9M5 10v10h14V10',book:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4',slot:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',fin:'M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',cup:'M7 4h10v5a5 5 0 01-10 0zM5 5H3v2a3 3 0 003 3M19 5h2v2a3 3 0 01-3 3M12 14v4M8 20h8',pay:'M3 6h18v12H3zM3 10h18',out:'M9 4H5v16h4M16 8l4 4-4 4M20 12H9',ana:'M4 20V10M10 20V4M16 20v-7M22 20H2',set:'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12l2-1-2-4-2 .6-1.5-1L15 4h-4l-.5 2.6-1.5 1L7 7l-2 4 2 1v2l-2 1 2 4 2-.6 1.5 1L11 20h4l.5-2.6 1.5-1 2 .6 2-4-2-1z',game:'M6 9h12a4 4 0 013.9 4.8l-.6 3A2.5 2.5 0 0118.9 19c-.8 0-1.6-.4-2.1-1l-1.3-1.5h-7L7.2 18c-.5.6-1.3 1-2.1 1a2.5 2.5 0 01-2.4-2.2l-.6-3A4 4 0 016 9zM8 12v4M6 14h4M15.5 13h.01M17.5 15h.01'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
 const NAV=[['dash','ড্যাশবোর্ড','Dashboard','dash'],['book','বুকিং','Bookings','book'],['slot','স্লট','Slots','slot'],['ana','অ্যানালিটিক্স','Analytics','ana'],['edit','কনটেন্ট','Content','edit']];
-const MORE=[['branding','Powered By ব্র্যান্ডিং','Powered By Branding','star'],['tournReqs','টুর্নামেন্ট রিকোয়েস্ট','Tournament Reqs','cup'],['memReqs','মেম্বারশিপ রিকোয়েস্ট','Membership Reqs','star'],['fin','হিসাব','Finance','fin'],['plans','মেম্বারশিপ','Membership','star'],['support','সাপোর্ট চ্যাট','Support chat','chat'],['live','লাইভ ম্যাচ','Live match','cup'],['events','টুর্নামেন্ট','Tournaments','cup'],['pay','পেমেন্ট নম্বর','Payment numbers','pay'],['notify','নোটিফিকেশন','Notifications','chat'],['set','সেটিংস','Settings','set'],['out','লগআউট','Logout','out']];
-let CHATS=[],SMSG=[],SUPID='',SUPD='',SMU=null,LVD=null,R='dash',SITE={},BRANDING=null,BR_DRAFT=null,PLANS=[],EVS=[],BK=[],SLOTS=[],FIN=[],USERS=[],LOGINS=[],TOURN_REGS=[],MEM_REQS=[],DR=null,DRD=0,DRM={plans:{},events:{}},PAY={},SP='football',DAY=dk(new Date()),FT='all',un=[];
-let TRI=0,MRI=0,KNOWN_TR=new Set(),KNOWN_MR=new Set(),TR_Q='',TR_ST='all',TR_DT='all',MR_Q='',MR_ST='all',MR_DT='all',RM=null,RMS='';
+const MORE=[['branding','Powered By ব্র্যান্ডিং','Powered By Branding','star'],['tournReqs','টুর্নামেন্ট রিকোয়েস্ট','Tournament Reqs','cup'],['memReqs','মেম্বারশিপ রিকোয়েস্ট','Membership Reqs','star'],['fin','হিসাব','Finance','fin'],['plans','মেম্বারশিপ','Membership','star'],['games','গেম জোন','Game Zone','game'],['support','সাপোর্ট চ্যাট','Support chat','chat'],['live','লাইভ ম্যাচ','Live match','cup'],['events','টুর্নামেন্ট','Tournaments','cup'],['pay','পেমেন্ট নম্বর','Payment numbers','pay'],['notify','নোটিফিকেশন','Notifications','chat'],['set','সেটিংস','Settings','set'],['out','লগআউট','Logout','out']];
+let CHATS=[],SMSG=[],SUPID='',SUPD='',SMU=null,LVD=null,R='dash',SITE={},BRANDING=null,BR_DRAFT=null,GAMES=[],GAMES_META={updatedAt:0,updatedBy:''},PLANS=[],EVS=[],BK=[],SLOTS=[],FIN=[],USERS=[],LOGINS=[],TOURN_REGS=[],MEM_REQS=[],DR=null,DRD=0,DRM={plans:{},events:{}},PAY={},SP='football',DAY=dk(new Date()),FT='all',un=[];
+let TRI=0,MRI=0,KNOWN_TR=new Set(),KNOWN_MR=new Set(),TR_Q='',TR_ST='all',TR_DT='all',TR_ARCH='active',MR_Q='',MR_ST='all',MR_DT='all',MR_ARCH='active',BK_Q='',BK_SP='all',BK_DT='all',BK_ARCH='active',RM=null,RMS='';
+let GZ_UI={q:'',status:'all',cat:'all',editingId:null,draft:null,previewTheme:'dark',previewTab:'details',shotInput:'',saving:false};
+const GZ_CATEGORIES=['Sports','Arcade','Action','Puzzle','Racing','Strategy','Board','Casual'];
+const NT_HIST_KEY='ga_nt_hist';
+let NT_STATE={target:'all',uid:'',userQuery:'',category:'announcement',route:'auto',title:'',body:'',imageUrl:''},NT_SENDING=false,NT_LAST_STATUS='',CM_CB=null;
 function dk(d){return d.toDateString()}
 const slotId=(s,ds,h)=>s+'_'+String(ds).replace(/\s+/g,'-')+'_'+h;
 const toast=m=>{const t=$('#ts');t.textContent=m;t.className='toast on';clearTimeout(t._);t._=setTimeout(()=>t.className='toast',2200)};
@@ -390,7 +501,7 @@ function notifyAdminNewReg(kind,r){
   try{new Notification(kind==='tournament'?'New Tournament Registration':'New Membership Request',{body:msg})}catch(e){}
  }
 }
-/* ===== Powered By Branding validation & helpers ===== */
+/* ===== Powered By Branding validation & dual Light/Dark helpers ===== */
 function normalizeBrandingMediaType(v){return String(v||'').trim().toLowerCase()==='video'?'video':'image'}
 function validateBrandingMediaUrl(type,urlInput){
  const raw=String(urlInput||'').trim(),mode=normalizeBrandingMediaType(type);
@@ -415,41 +526,83 @@ function validateBrandingMediaUrl(type,urlInput){
   if(isCldVideo||vidExt)return{ok:true,mode,url:raw,reason:''};
   return{ok:false,mode,url:raw,reason:T('সঠিক সরাসরি ভিডিও ফাইল (.mp4/.webm/.m3u8 বা Cloudinary /video/upload/) দিন','Provide a valid direct video file (.mp4/.webm/.m3u8 or Cloudinary /video/upload/)')};
  }else{
-  if(host==='postimg.cc')return{ok:false,mode,url:raw,reason:T('postimg.cc পেজ নয়, সরাসরি ইমেজ লিংক (i.postimg.cc/...) দিন','Use the direct image link (i.postimg.cc/...), not the HTML page URL')};
+  if(host==='postimg.cc'||host==='www.postimg.cc')return{ok:false,mode,url:raw,reason:T('postimg.cc পেজ নয়, সরাসরি ইমেজ লিংক (i.postimg.cc/...) দিন','Use the direct image link (i.postimg.cc/...), not the HTML page URL')};
   if(isCldVideo||(vidExt&&!imgExt))
    return{ok:false,mode,url:raw,reason:T('এটি একটি ভিডিও URL। Media Type "Cloudinary Video" বাছুন অথবা ইমেজ লিংক দিন','This looks like a video URL. Switch Media Type to Cloudinary Video or provide an image URL')};
   if(isCldImage||imgExt||isKnownImgHost)return{ok:true,mode,url:raw,reason:''};
   return{ok:false,mode,url:raw,reason:T('সঠিক সরাসরি ইমেজ URL (.png/.jpg/.webp বা direct CDN লিংক) দিন','Provide a valid direct image URL (.png/.jpg/.webp or direct CDN URL)')};
  }
 }
-function buildBrandingPayload(draft,adminEmail,nowMs=Date.now()){
- const enabled=!!draft?.enabled;
- const mediaType=normalizeBrandingMediaType(draft?.mediaType);
- const rawUrl=String(draft?.mediaUrl||'').trim();
+function validateThemeVariant(variant,label){
+ const enabled=!!variant?.enabled;
+ const mediaType=normalizeBrandingMediaType(variant?.mediaType||'image');
+ const rawUrl=String(variant?.mediaUrl||'').trim();
  if(enabled){
   const v=validateBrandingMediaUrl(mediaType,rawUrl);
-  if(!v.ok)throw new Error(v.reason);
-  return{enabled:true,mediaType:v.mode,mediaUrl:v.url,updatedAt:nowMs,updatedBy:String(adminEmail||'admin')};
+  if(!v.ok)throw new Error((label?label+': ':'')+v.reason);
+  return{enabled:true,mediaType:v.mode,mediaUrl:v.url};
  }
  if(rawUrl){
   const v=validateBrandingMediaUrl(mediaType,rawUrl);
-  if(!v.ok)throw new Error(v.reason);
-  return{enabled:false,mediaType:v.mode,mediaUrl:v.url,updatedAt:nowMs,updatedBy:String(adminEmail||'admin')};
+  if(!v.ok)throw new Error((label?label+': ':'')+v.reason);
+  return{enabled:false,mediaType:v.mode,mediaUrl:v.url};
  }
- return{enabled:false,mediaType,mediaUrl:'',updatedAt:nowMs,updatedBy:String(adminEmail||'admin')};
+ return{enabled:false,mediaType,mediaUrl:''};
 }
-const brState=()=>BR_DRAFT||(BR_DRAFT={enabled:!!BRANDING?.enabled,mediaType:normalizeBrandingMediaType(BRANDING?.mediaType||'video'),mediaUrl:String(BRANDING?.mediaUrl||'')});
-function brPreviewHtml(b){
- const v=validateBrandingMediaUrl(b.mediaType,b.mediaUrl);
- if(!v.url)return`<p class="mu" style="font-size:13px">${T('প্রিভিউ দেখতে একটি মিডিয়া URL দিন','Enter a media URL to preview')}</p>`;
- if(!v.ok)return`<div class="br-err">⚠ ${esc(v.reason)}</div>`;
- const media=v.mode==='video'
-  ?`<video src="${esc(v.url)}" autoplay loop muted playsinline controlslist="nodownload" onerror="const e=this.closest('.br-box')?.nextElementSibling;if(e)e.textContent='${T('ভিডিও লোড হয়নি — URL ও ফরম্যাট চেক করুন','Could not load video — check URL and format')}'"></video>`
-  :`<img src="${esc(v.url)}" alt="Powered By preview" onerror="const e=this.closest('.br-box')?.nextElementSibling;if(e)e.textContent='${T('ইমেজ লোড হয়নি — সরাসরি ইমেজ লিংক দিন','Could not load image — use a direct image link')}'">`;
- return`<div class="br-box" style="opacity:${b.enabled?1:.6}"><div class="br-lbl"><i></i><span>POWERED BY</span><i></i></div><div class="br-prev">${media}</div><small class="mu">${b.enabled?T('হোম ফুটার ও ইন্ট্রো স্ক্রিনে দেখাবে','Visible on Home Footer & Intro Screen'):T('বর্তমানে বন্ধ আছে (ড্রাফট প্রিভিউ)','Currently disabled (draft preview)')}</small></div><div class="br-err" id="br_load_err"></div>`;
+function buildBrandingPayload(draft,adminEmail,nowMs=Date.now()){
+ const by=String(adminEmail||'admin');
+ if(draft&&typeof draft==='object'&&(draft.light!==undefined||draft.dark!==undefined)){
+  const light=validateThemeVariant(draft.light||{enabled:false,mediaType:'image',mediaUrl:''},'Light Mode');
+  const dark=validateThemeVariant(draft.dark||{enabled:false,mediaType:'image',mediaUrl:''},'Dark Mode');
+  const primary=dark.enabled?dark:(light.enabled?light:null);
+  const topEnabled=!!primary;
+  const topType=primary?primary.mediaType:(dark.mediaUrl?dark.mediaType:(light.mediaUrl?light.mediaType:'image'));
+  const topUrl=primary?primary.mediaUrl:(dark.mediaUrl||light.mediaUrl||'');
+  return{enabled:topEnabled,mediaType:topType,mediaUrl:topUrl,light,dark,updatedAt:nowMs,updatedBy:by};
+ }
+ const single=validateThemeVariant(draft||{enabled:false,mediaType:'image',mediaUrl:''},'');
+ return{enabled:single.enabled,mediaType:single.mediaType,mediaUrl:single.mediaUrl,updatedAt:nowMs,updatedBy:by};
 }
-window.brSet=(k,v)=>{const b=brState();b[k]=k==='enabled'?!!v:v;draw()};
-window.brUrlInput=val=>{const b=brState();b.mediaUrl=val;const el=$('#br_prev_wrap');if(el)el.innerHTML=brPreviewHtml(b);const btn=$('#br_save_btn');if(btn){const v=b.enabled?validateBrandingMediaUrl(b.mediaType,b.mediaUrl):(!b.mediaUrl.trim()?{ok:true}:validateBrandingMediaUrl(b.mediaType,b.mediaUrl));btn.disabled=!v.ok}};
+function brState(){
+ if(BR_DRAFT)return BR_DRAFT;
+ const hasSplit=!!(BRANDING&&(BRANDING.light||BRANDING.dark));
+ const mk=(raw,fb)=>({enabled:!!(raw?.enabled??fb?.enabled),mediaType:normalizeBrandingMediaType(raw?.mediaType??fb?.mediaType??'image'),mediaUrl:String(raw?.mediaUrl??fb?.mediaUrl??'')});
+ if(hasSplit){
+  BR_DRAFT={
+   light:BRANDING.light?mk(BRANDING.light):{enabled:false,mediaType:'image',mediaUrl:''},
+   dark:BRANDING.dark?mk(BRANDING.dark):{enabled:false,mediaType:'image',mediaUrl:''}
+  };
+ }else{
+  const legacy=BRANDING?mk(BRANDING):{enabled:false,mediaType:'image',mediaUrl:''};
+  BR_DRAFT={light:{...legacy},dark:{...legacy}};
+ }
+ return BR_DRAFT;
+}
+function brThemeValid(v){
+ const raw=String(v?.mediaUrl||'').trim();
+ if(!raw)return{ok:!v?.enabled,url:'',mode:normalizeBrandingMediaType(v?.mediaType),reason:v?.enabled?T('মিডিয়া URL দিন','Enter a media URL'):''};
+ return validateBrandingMediaUrl(v.mediaType,raw);
+}
+function brCanSaveAll(st){return brThemeValid(st.light).ok&&brThemeValid(st.dark).ok}
+function brPreviewHtml(modeKey,v){
+ const isDark=modeKey==='dark',cls=isDark?'br-dark':'br-light';
+ const res=validateBrandingMediaUrl(v.mediaType,v.mediaUrl);
+ if(!res.url)return`<div class="br-box ${cls}" style="opacity:.75"><small style="opacity:.75">${T('কোনো মিডিয়া কনফিগার করা হয়নি — এই থিমে লুকানো থাকবে','No media configured — hidden in this theme')}</small></div>`;
+ if(!res.ok)return`<div class="br-err">⚠ ${esc(res.reason)}</div>`;
+ const media=res.mode==='video'
+  ?`<video src="${esc(res.url)}" autoplay loop muted playsinline controlslist="nodownload" onerror="const e=this.closest('.br-box')?.nextElementSibling;if(e)e.textContent='${T('ভিডিও লোড হয়নি — URL ও ফরম্যাট চেক করুন','Could not load video — check URL and format')}'"></video>`
+  :`<img src="${esc(res.url)}" alt="Powered By ${modeKey} preview" onerror="const e=this.closest('.br-box')?.nextElementSibling;if(e)e.textContent='${T('ইমেজ লোড হয়নি — সরাসরি ইমেজ লিংক দিন','Could not load image — use a direct image link')}'">`;
+ return`<div class="br-box ${cls}" style="opacity:${v.enabled?1:.58}">
+  <small style="font-size:10.5px;opacity:.65;letter-spacing:.08em;text-transform:uppercase">${T('হোম ফুটার (এক লাইন, ফ্রেমলেস)','Home Footer (single-line, frameless)')}</small>
+  <div class="br-inline"><span class="br-inline-lbl">POWERED BY</span>${media}</div>
+  <div class="br-splash"><b>GREEN <span>TURF</span></b><small style="font-size:9px;opacity:.6;letter-spacing:.18em">SPORTS ARENA</small><div class="br-inline" style="margin-top:4px;transform:scale(.9)"><span class="br-inline-lbl">POWERED BY</span>${media}</div></div>
+  <small style="font-size:11px;opacity:.68">${v.enabled?(isDark?T('ডার্ক মোডে দেখাবে','Visible in Dark Mode'):T('লাইট মোডে দেখাবে','Visible in Light Mode')):T('বন্ধ আছে (ড্রাফট প্রিভিউ)','Disabled (draft preview)')}</small>
+ </div><div class="br-err"></div>`;
+}
+window.brSet=(theme,k,val)=>{const s=brState();if(!s[theme])return;s[theme][k]=k==='enabled'?!!val:val;draw()};
+window.brUrlInput=(theme,val)=>{const s=brState();if(!s[theme])return;s[theme].mediaUrl=val;const el=$('#br_prev_'+theme);if(el)el.innerHTML=brPreviewHtml(theme,s[theme]);const btn=$('#br_save_btn');if(btn)btn.disabled=!brCanSaveAll(s)};
+window.brCopyTheme=(from,to)=>{const s=brState();s[to]={...s[from]};toast(T('কপি করা হয়েছে — সেভ করুন','Copied — remember to save'));draw()};
+window.brClearTheme=theme=>{const s=brState();s[theme]={enabled:false,mediaType:'image',mediaUrl:''};toast(T('রিসেট হয়েছে — সেভ করুন','Reset — remember to save'));draw()};
 window.saveBranding=async()=>{
  try{
   const payload=buildBrandingPayload(brState(),auth.currentUser?.email||'admin',Date.now());
@@ -457,11 +610,629 @@ window.saveBranding=async()=>{
  }catch(e){toast(e.message||String(e))}
 };
 window.removeBranding=async()=>{
- if(!confirm(T('Powered By ব্র্যান্ডিং মুছে ফেলবেন?','Remove Powered By branding from the app?')))return;
+ if(!confirm(T('Light ও Dark উভয় Powered By ব্র্যান্ডিং মুছে ফেলবেন?','Remove both Light and Dark Powered By branding from the app?')))return;
  if(await ok(deleteDoc(doc(db,'config','branding')))){BRANDING=null;BR_DRAFT=null;draw()}
 };
+
+/* ===== Game Zone helpers & manager ===== */
+function normalizeGameOrientation(raw){
+ const v=String(raw||'').trim().toLowerCase();
+ if(v==='portrait'||v==='vertical'||v==='port')return'portrait';
+ if(v==='landscape'||v==='horizontal'||v==='land')return'landscape';
+ return'auto';
+}
+function isPrivateOrLocalHost(host){
+ const h=String(host||'').trim().toLowerCase().replace(/^\[|\]$/g,'');
+ if(!h)return true;
+ if(h==='localhost'||h.endsWith('.localhost')||h.endsWith('.local')||h.endsWith('.internal'))return true;
+ if(h==='::1'||h==='0:0:0:0:0:0:0:1'||h.startsWith('fe80:')||h.startsWith('fc')||h.startsWith('fd'))return true;
+ if(/^\d{1,3}(\.\d{1,3}){3}$/.test(h)){
+  const p=h.split('.').map(Number);
+  if(p.some(n=>n>255))return true;
+  if(p[0]===0||p[0]===10||p[0]===127)return true;
+  if(p[0]===169&&p[1]===254)return true;
+  if(p[0]===192&&p[1]===168)return true;
+  if(p[0]===172&&p[1]>=16&&p[1]<=31)return true;
+  if(p[0]===100&&p[1]>=64&&p[1]<=127)return true;
+ }
+ return false;
+}
+function validateGameUrl(rawUrl){
+ const raw=String(rawUrl||'').trim();
+ if(!raw)return{ok:false,url:'',host:'',reason:T('গেম URL দিন','Enter a game URL')};
+ if(/[\s\u0000-\u001f\u007f<>]/.test(raw))return{ok:false,url:raw,host:'',reason:T('URL-এ স্পেস বা অবৈধ অক্ষর থাকা যাবে না','URL must not contain spaces or invalid characters')};
+ const lower=raw.toLowerCase();
+ if(/^(javascript|data|file|content|intent|vbscript|blob|about|tel|sms|mailto):/.test(lower))return{ok:false,url:raw,host:'',reason:T('অনিরাপদ URL স্কিম অনুমোদিত নয় — শুধুমাত্র HTTPS দিন','Unsafe URL scheme blocked — only HTTPS URLs are allowed')};
+ let u;
+ try{u=new URL(raw)}catch(e){return{ok:false,url:raw,host:'',reason:T('সঠিক HTTPS গেম URL দিন','Enter a valid HTTPS game URL')}}
+ if(u.protocol!=='https:')return{ok:false,url:raw,host:'',reason:T('নিরাপত্তার জন্য শুধুমাত্র HTTPS URL অনুমোদিত','Only HTTPS URLs are allowed for security')};
+ if(u.username||u.password)return{ok:false,url:raw,host:'',reason:T('URL-এ ইউজারনেম বা পাসওয়ার্ড রাখা যাবে না','URL must not contain embedded credentials')};
+ const host=(u.hostname||'').toLowerCase();
+ if(!host||!host.includes('.')||host.startsWith('.')||host.endsWith('.')||isPrivateOrLocalHost(host))return{ok:false,url:raw,host,reason:T('লোকালহোস্ট বা প্রাইভেট IP অনুমোদিত নয় — পাবলিক ডোমেইন দিন','Localhost, private IPs, and invalid hosts are not allowed')};
+ return{ok:true,url:raw,host,reason:''};
+}
+function slugifyGameId(name,existingIds=new Set(),nowMs=Date.now()){
+ const base=String(name||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,28)||('game_'+String(nowMs).slice(-6));
+ let id=base,n=2;
+ while(existingIds.has(id)){id=`${base}_${n++}`}
+ return id;
+}
+function parseGamesConfigDoc(data){
+ const raw=Array.isArray(data?.games)?data.games:[];
+ const seen=new Set();
+ return raw.map((g,idx)=>{
+  if(!g||typeof g!=='object')return null;
+  const id=String(g.id||'').trim()||('game_'+idx);
+  if(seen.has(id))return null;
+  seen.add(id);
+  const shots=Array.isArray(g.screenshots)?[...new Set(g.screenshots.map(s=>String(s||'').trim()).filter(Boolean))].slice(0,12):[];
+  return{
+   id,
+   name:String(g.name||'').trim(),
+   shortDescription:String(g.shortDescription||'').trim(),
+   fullDescription:String(g.fullDescription||'').trim(),
+   iconUrl:String(g.iconUrl||'').trim(),
+   coverUrl:String(g.coverUrl||'').trim(),
+   bannerUrl:String(g.bannerUrl||'').trim(),
+   screenshots:shots,
+   gameUrl:String(g.gameUrl||'').trim(),
+   orientation:normalizeGameOrientation(g.orientation),
+   category:String(g.category||'Arcade').trim()||'Arcade',
+   version:String(g.version||'').trim(),
+   size:String(g.size||'').trim(),
+   enabled:g.enabled!==false,
+   order:Number.isFinite(+g.order)?Math.max(0,Math.floor(+g.order)):idx,
+   syncedPlays:Number.isFinite(+g.syncedPlays)?Math.max(0,Math.floor(+g.syncedPlays)):0,
+   createdAt:ms(g.createdAt)||0,
+   updatedAt:ms(g.updatedAt)||0
+  };
+ }).filter(Boolean).sort((a,b)=>(a.order-b.order)||(a.createdAt-b.createdAt));
+}
+function validateGameEntry(draft,nowMs=Date.now()){
+ if(!draft||typeof draft!=='object')throw new Error(T('গেম ডেটা পাওয়া যায়নি','Missing game data'));
+ const name=String(draft.name||'').trim();
+ if(!name)throw new Error(T('গেমের নাম দিন','Enter a game name'));
+ if(name.length>80)throw new Error(T('গেমের নাম ৮০ অক্ষরের মধ্যে রাখুন','Game name must be 80 characters or fewer'));
+ const shortDescription=String(draft.shortDescription||'').trim();
+ if(!shortDescription)throw new Error(T('সংক্ষিপ্ত বিবরণ (Short Description) দিন','Enter a short description'));
+ if(shortDescription.length>180)throw new Error(T('সংক্ষিপ্ত বিবরণ ১৮০ অক্ষরের মধ্যে রাখুন','Short description must be 180 characters or fewer'));
+ const fullDescription=String(draft.fullDescription||'').trim().slice(0,3000);
+ const gv=validateGameUrl(draft.gameUrl);
+ if(!gv.ok)throw new Error(T('গেম URL: ','Game URL: ')+gv.reason);
+ const checkImg=(raw,label)=>{
+  const s=String(raw||'').trim();
+  if(!s)return'';
+  const v=validateBrandingMediaUrl('image',s);
+  if(!v.ok)throw new Error(label+': '+v.reason);
+  return v.url;
+ };
+ const iconUrl=checkImg(draft.iconUrl,T('আইকন URL','Icon URL'));
+ const coverUrl=checkImg(draft.coverUrl,T('কভার ইমেজ URL','Cover Image URL'));
+ const bannerUrl=checkImg(draft.bannerUrl,T('ব্যানার ইমেজ URL','Banner Image URL'));
+ const rawShots=Array.isArray(draft.screenshots)?draft.screenshots:[];
+ const screenshots=[];
+ for(let i=0;i<rawShots.length&&screenshots.length<12;i++){
+  const s=String(rawShots[i]||'').trim();
+  if(!s)continue;
+  const v=validateBrandingMediaUrl('image',s);
+  if(!v.ok)throw new Error(`${T('স্ক্রিনশট','Screenshot')} #${i+1}: ${v.reason}`);
+  if(!screenshots.includes(v.url))screenshots.push(v.url);
+ }
+ const category=(String(draft.category||'Arcade').trim()||'Arcade').slice(0,40);
+ const version=String(draft.version||'').trim().slice(0,24);
+ const size=String(draft.size||'').trim().slice(0,24);
+ const id=String(draft.id||'').trim().replace(/[^a-zA-Z0-9_-]/g,'').slice(0,48)||slugifyGameId(name,new Set(),nowMs);
+ return{
+  id,name,shortDescription,fullDescription,iconUrl,coverUrl,bannerUrl,screenshots,
+  gameUrl:gv.url,
+  orientation:normalizeGameOrientation(draft.orientation),
+  category,version,size,
+  enabled:draft.enabled!==false,
+  order:Number.isFinite(+draft.order)?Math.max(0,Math.floor(+draft.order)):0,
+  syncedPlays:Number.isFinite(+draft.syncedPlays)?Math.max(0,Math.floor(+draft.syncedPlays)):0,
+  createdAt:ms(draft.createdAt)||nowMs,
+  updatedAt:nowMs
+ };
+}
+function reorderGamesList(list,index,delta){
+ const arr=Array.isArray(list)?list.map(x=>({...x})):[];
+ const to=index+delta;
+ if(index<0||index>=arr.length||to<0||to>=arr.length||index===to)return arr.map((g,i)=>({...g,order:i}));
+ const tmp=arr[index];arr[index]=arr[to];arr[to]=tmp;
+ return arr.map((g,i)=>({...g,order:i}));
+}
+function buildGamesConfigPayload(gamesList,adminEmail,nowMs=Date.now()){
+ const arr=Array.isArray(gamesList)?gamesList:[];
+ const used=new Set();
+ const games=arr.map((g,i)=>{
+  const clean=validateGameEntry({...g,order:i},nowMs);
+  if(used.has(clean.id))clean.id=slugifyGameId(clean.name||clean.id,used,nowMs);
+  used.add(clean.id);
+  return{...clean,order:i,updatedAt:ms(g.updatedAt)||nowMs};
+ });
+ return{games,updatedAt:nowMs,updatedBy:String(adminEmail||'admin')};
+}
+function aggregateGameStatsFromUsers(users){
+ const byGame={};
+ const ensure=id=>(byGame[id]||(byGame[id]={plays:0,players:0,playtimeSec:0,bookmarks:0,lastPlayedAt:0}));
+ let totalPlays=0,totalPlaytimeSec=0,totalBookmarks=0;
+ (Array.isArray(users)?users:[]).forEach(u=>{
+  if(!u||typeof u!=='object')return;
+  const favs=Array.isArray(u.favoriteGameIds)?new Set(u.favoriteGameIds.map(x=>String(x||'').trim()).filter(Boolean)):new Set();
+  favs.forEach(gid=>{ensure(gid).bookmarks++;totalBookmarks++});
+  const hist=u.gameHistory&&typeof u.gameHistory==='object'?u.gameHistory:{};
+  Object.entries(hist).forEach(([k,rec])=>{
+   if(!rec||typeof rec!=='object')return;
+   const gid=String(rec.gameId||k||'').trim();
+   if(!gid)return;
+   const s=Math.max(0,Math.floor(+rec.sessions||0));
+   const pt=Math.max(0,Math.floor(+rec.totalPlaytimeSec||0));
+   const lp=ms(rec.lastPlayedAt)||0;
+   if(s===0&&pt===0&&lp===0)return;
+   const row=ensure(gid);
+   row.plays+=s;row.playtimeSec+=pt;row.players+=1;
+   if(lp>row.lastPlayedAt)row.lastPlayedAt=lp;
+   totalPlays+=s;totalPlaytimeSec+=pt;
+  });
+ });
+ return{totalPlays,totalPlaytimeSec,totalBookmarks,byGame};
+}
+function filterAdminGames(list,{q='',status='all',cat='all'}={}){
+ const query=String(q||'').trim().toLowerCase();
+ return(Array.isArray(list)?list:[]).filter(g=>{
+  if(status==='enabled'&&!g.enabled)return false;
+  if(status==='disabled'&&g.enabled)return false;
+  if(cat&&cat!=='all'&&String(g.category||'').toLowerCase()!==String(cat).toLowerCase())return false;
+  if(!query)return true;
+  const hay=[g.id,g.name,g.shortDescription,g.category,g.gameUrl,g.version,g.orientation].join(' ').toLowerCase();
+  return hay.includes(query);
+ });
+}
+function formatAdminPlaytime(sec){
+ const s=Math.max(0,Math.floor(+sec||0));
+ if(s===0)return'0m';
+ if(s<60)return`${s}s`;
+ const m=Math.floor(s/60);
+ if(m<60)return`${m}m`;
+ const h=Math.floor(m/60),rm=m%60;
+ return rm?`${h}h ${rm}m`:`${h}h`;
+}
+function gzOrientLabel(o){
+ const v=normalizeGameOrientation(o);
+ return v==='portrait'?T('পোর্ট্রেট','Portrait'):v==='landscape'?T('ল্যান্ডস্কেপ','Landscape'):T('অটো','Auto');
+}
+function gzDraftErrors(d){
+ const errs=[];
+ if(!d)return errs;
+ if(!String(d.name||'').trim())errs.push(T('গেমের নাম প্রয়োজন','Game name is required'));
+ if(!String(d.shortDescription||'').trim())errs.push(T('সংক্ষিপ্ত বিবরণ প্রয়োজন','Short description is required'));
+ const gv=validateGameUrl(d.gameUrl);
+ if(!gv.ok)errs.push(T('গেম URL: ','Game URL: ')+gv.reason);
+ [['iconUrl',T('আইকন URL','Icon URL')],['coverUrl',T('কভার URL','Cover URL')],['bannerUrl',T('ব্যানার URL','Banner URL')]].forEach(([k,lb])=>{
+  const s=String(d[k]||'').trim();
+  if(s){const v=validateBrandingMediaUrl('image',s);if(!v.ok)errs.push(`${lb}: ${v.reason}`)}
+ });
+ return errs;
+}
+function gzPreviewHtml(d){
+ if(!d)return'';
+ const th=GZ_UI.previewTheme==='light'?'gz-light':'gz-dark';
+ const tab=GZ_UI.previewTab==='hub'?'hub':'details';
+ const name=String(d.name||'').trim()||T('গেমের নাম','Game Name');
+ const sdesc=String(d.shortDescription||'').trim()||T('সংক্ষিপ্ত বিবরণ এখানে দেখাবে','Short description preview appears here');
+ const fdesc=String(d.fullDescription||'').trim()||sdesc;
+ const cat=String(d.category||'Arcade').trim()||'Arcade';
+ const ori=gzOrientLabel(d.orientation);
+ const ver=String(d.version||'').trim();
+ const sz=String(d.size||'').trim();
+ const safeImg=u=>{const s=String(u||'').trim();if(!s)return'';const v=validateBrandingMediaUrl('image',s);return v.ok?v.url:''};
+ const icon=safeImg(d.iconUrl),cover=safeImg(d.coverUrl)||safeImg(d.bannerUrl)||icon;
+ const shots=(Array.isArray(d.screenshots)?d.screenshots:[]).map(safeImg).filter(Boolean);
+ const gv=validateGameUrl(d.gameUrl);
+ const init=esc(name.charAt(0).toUpperCase());
+ const st=d.id?aggregateGameStatsFromUsers(USERS).byGame[d.id]:null;
+ const playsCount=Math.max(st?.plays||0,+d.syncedPlays||0);
+ const ptLabel=formatAdminPlaytime(st?.playtimeSec||0);
+ let body='';
+ if(tab==='hub'){
+  body=`<div class="gz-hub-card">
+   <div class="gz-hub-cov">${cover?`<img src="${esc(cover)}" alt="">`:''}
+    <div style="position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center">
+     <span class="gz-pill" style="background:rgba(8,18,12,.72);color:#fff;border-color:rgba(255,255,255,.22)">${esc(cat)}</span>
+     <span class="gz-fbtn" style="width:26px;height:26px;font-size:11px">♡</span>
+    </div>
+   </div>
+   <div class="gz-hub-in">
+    <div style="display:flex;align-items:center;gap:10px">
+     <div class="gz-det-ic" style="width:44px;height:44px;border-radius:12px;font-size:16px">${icon?`<img src="${esc(icon)}" alt="">`:init}</div>
+     <div style="flex:1;min-width:0"><b style="display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</b><small style="display:block;font-size:11px;color:var(--gp-mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(sdesc)}</small></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px">
+     <small style="font-size:10.5px;color:var(--gp-mu)">${playsCount?playsCount+' '+T('বার খেলা','plays'):ori}${ver?' · v'+esc(ver):''}</small>
+     <span style="padding:5px 14px;border-radius:99px;background:var(--gp-ac);color:var(--gp-ac-ink);font:700 11px Oswald,sans-serif;letter-spacing:.08em">${gv.ok?'PLAY':'INVALID URL'}</span>
+    </div>
+   </div>
+  </div>`;
+ }else{
+  const statCells=[`<div><b>${playsCount}</b><small>${T('প্লে','Plays')}</small></div>`,`<div><b>${esc(ptLabel)}</b><small>${T('সময়','Playtime')}</small></div>`];
+  if(sz)statCells.push(`<div><b>${esc(sz)}</b><small>${T('সাইজ','Size')}</small></div>`);
+  if(ver)statCells.push(`<div><b>${esc(ver)}</b><small>${T('ভার্সন','Version')}</small></div>`);
+  body=`<div class="gz-hero">${cover?`<img src="${esc(cover)}" alt="">`:''}
+   <div class="gz-hero-top"><span class="gz-fbtn">←</span><div style="display:flex;gap:6px"><span class="gz-fbtn">♡</span><span class="gz-fbtn">↗</span></div></div>
+  </div>
+  <div class="gz-det-head">
+   <div class="gz-det-ic">${icon?`<img src="${esc(icon)}" alt="">`:init}</div>
+   <div style="min-width:0;padding-bottom:2px"><b style="display:block;font:700 16px/1.15 Oswald,sans-serif;word-break:break-word">${esc(name)}</b><small style="font-size:11px;color:var(--gp-mu)">${esc(cat)} · ${esc(ori)}</small></div>
+  </div>
+  <div class="gz-det-body">
+   <p style="font-size:11.5px;color:var(--gp-mu);margin:4px 0 8px;line-height:1.35">${esc(sdesc)}</p>
+   <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px"><span class="gz-pill">${esc(cat)}</span><span class="gz-pill">${esc(ori)}</span>${ver?`<span class="gz-pill">v${esc(ver)}</span>`:''}${!d.enabled?`<span class="gz-pill" style="color:#ef4444;border-color:#ef4444">${T('বন্ধ','Disabled')}</span>`:''}</div>
+   <div class="gz-play-btn" style="${gv.ok?'':'opacity:.55;background:#ef4444;color:#fff'}">${gv.ok?('▶ '+T('খেলুন','PLAY')):('⚠ '+T('সঠিক HTTPS গেম URL দিন','INVALID GAME URL'))}</div>
+   <div class="gz-stat-box">${statCells.join('')}</div>
+   <div style="margin-top:8px"><b style="font-size:11.5px;letter-spacing:.04em;text-transform:uppercase">${T('বিবরণ','About this game')}</b><p style="font-size:11px;color:var(--gp-mu);line-height:1.45;margin:4px 0 0;white-space:pre-wrap;word-break:break-word">${esc(fdesc.length>190?fdesc.slice(0,190)+'…':fdesc)}</p>${fdesc.length>190?`<small style="color:var(--gp-ac);font-weight:600;font-size:10.5px">${T('আরো পড়ুন','Read more')}</small>`:''}</div>
+   ${shots.length?`<div style="margin-top:10px"><b style="font-size:11.5px;letter-spacing:.04em;text-transform:uppercase">${T('স্ক্রিনশট','Screenshots')} (${shots.length})</b><div class="gz-gal">${shots.map(u=>`<img src="${esc(u)}" alt="">`).join('')}</div></div>`:''}
+  </div>`;
+ }
+ return`<div class="gz-phone ${th}">${body}</div>`;
+}
+function gzShotsHtml(d){
+ const shots=Array.isArray(d?.screenshots)?d.screenshots:[];
+ if(!shots.length)return`<small class="mu" style="display:block;margin-top:6px">${T('কোনো স্ক্রিনশট যোগ করা হয়নি — খালি থাকলে Android অ্যাপে গ্যালারি সেকশন লুকানো থাকবে।','No screenshots added — gallery section stays hidden cleanly in the Android app.')}</small>`;
+ return shots.map((u,i)=>`<div class="gz-shot-item">
+  <img src="${esc(u)}" alt="shot ${i+1}">
+  <small title="${esc(u)}">${esc(u)}</small>
+  <button type="button" class="btn s o" ${i===0?'disabled':''} onclick="gzMoveShot(${i},-1)" aria-label="Move screenshot up">↑</button>
+  <button type="button" class="btn s o" ${i===shots.length-1?'disabled':''} onclick="gzMoveShot(${i},1)" aria-label="Move screenshot down">↓</button>
+  <button type="button" class="btn s r" onclick="gzRemoveShot(${i})" aria-label="Remove screenshot">✕</button>
+ </div>`).join('');
+}
+function gzListHtml(){
+ const stats=aggregateGameStatsFromUsers(USERS);
+ const list=filterAdminGames(GAMES,GZ_UI);
+ if(!GAMES.length)return`<div style="text-align:center;padding:24px 10px"><p class="mu" style="margin-bottom:10px">${T('এখনো কোনো গেম যোগ করা হয়নি। "+ নতুন গেম" বাটনে ক্লিক করে প্রথম গেম প্রকাশ করুন।','No games configured yet. Click "+ Add New Game" to publish your first game.')}</p><button class="btn" onclick="gzNew()">+ ${T('নতুন গেম যোগ করুন','Add New Game')}</button></div>`;
+ if(!list.length)return`<p class="mu" style="padding:14px 4px;font-size:13px">${T('ফিল্টারের সাথে কোনো গেম মেলেনি।','No games match your current search or filters.')}</p>`;
+ return list.map(g=>{
+  const idx=GAMES.findIndex(x=>x.id===g.id);
+  const st=stats.byGame[g.id]||{plays:0,players:0,playtimeSec:0,bookmarks:0,lastPlayedAt:0};
+  const validUrl=validateGameUrl(g.gameUrl).ok;
+  const init=esc((g.name||'G').charAt(0).toUpperCase());
+  const cov=g.coverUrl||g.bannerUrl||'';
+  return`<div class="gz-row">
+   <span class="ci-idx">#${idx+1}</span>
+   <div class="gz-icon">${g.iconUrl?`<img src="${esc(g.iconUrl)}" alt="${esc(g.name)}">`:init}</div>
+   ${cov?`<img class="gz-cov" src="${esc(cov)}" alt="">`:''}
+   <div class="gz-meta">
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+     <b>${esc(g.name||g.id)}</b>
+     <span class="tag ${g.enabled?'approved':'rejected'}">${g.enabled?T('চালু','Enabled'):T('বন্ধ','Disabled')}</span>
+     ${!validUrl?`<span class="tag rejected">⚠ URL</span>`:''}
+    </div>
+    <small class="mu" style="display:block;margin-top:2px">${esc(g.shortDescription||'')}</small>
+    <div class="gz-badges">
+     <span class="chip">${esc(g.category||'Arcade')}</span>
+     <span class="chip">${esc(gzOrientLabel(g.orientation))}</span>
+     ${g.version?`<span class="chip">v${esc(g.version)}</span>`:''}
+     ${g.size?`<span class="chip">${esc(g.size)}</span>`:''}
+     <span class="chip">▶ ${st.plays} ${T('সেশন','sessions')} (${st.players} ${T('খেলোয়াড়','players')})</span>
+     <span class="chip">⏱ ${esc(formatAdminPlaytime(st.playtimeSec))}</span>
+     <span class="chip">♡ ${st.bookmarks}</span>
+     ${g.screenshots.length?`<span class="chip">🖼 ${g.screenshots.length}</span>`:''}
+    </div>
+   </div>
+   <div class="gz-acts">
+    <button type="button" class="btn s o" ${idx<=0?'disabled':''} onclick="gzMove('${esc(g.id)}',-1)" title="${T('উপরে নিন','Move up')}">↑</button>
+    <button type="button" class="btn s o" ${idx<0||idx>=GAMES.length-1?'disabled':''} onclick="gzMove('${esc(g.id)}',1)" title="${T('নিচে নিন','Move down')}">↓</button>
+    <button type="button" class="btn s o" onclick="gzToggle('${esc(g.id)}')">${g.enabled?T('বন্ধ করুন','Disable'):T('চালু করুন','Enable')}</button>
+    <button type="button" class="btn s o" ${validUrl?'':'disabled'} onclick="gzOpenPreview('${esc(g.gameUrl)}','${esc(g.name)}','${esc(g.orientation)}')">▶ ${T('টেস্ট','Test')}</button>
+    <button type="button" class="btn s" onclick="gzEdit('${esc(g.id)}')">${T('এডিট','Edit')}</button>
+    <button type="button" class="btn s r" onclick="gzDelete('${esc(g.id)}')">${T('ডিলিট','Delete')}</button>
+   </div>
+  </div>`;
+ }).join('');
+}
+async function gzPersist(nextList){
+ const payload=buildGamesConfigPayload(nextList,auth.currentUser?.email||'admin',Date.now());
+ GZ_UI.saving=true;
+ const btn=$('#gz_save_btn');if(btn)btn.disabled=true;
+ try{
+  const res=await ok(setDoc(doc(db,'config','games'),payload));
+  if(res){GAMES=payload.games;GAMES_META={updatedAt:payload.updatedAt,updatedBy:payload.updatedBy}}
+  return !!res;
+ }finally{
+  GZ_UI.saving=false;
+ }
+}
+window.gzSearch=val=>{GZ_UI.q=val;const el=$('#gz_list');if(el)el.innerHTML=gzListHtml()};
+window.gzFilter=(k,val)=>{GZ_UI[k]=val;draw()};
+window.gzNew=()=>{
+ GZ_UI.editingId='__new__';
+ GZ_UI.shotInput='';
+ GZ_UI.draft={id:'',name:'',shortDescription:'',fullDescription:'',iconUrl:'',coverUrl:'',bannerUrl:'',screenshots:[],gameUrl:'',orientation:'auto',category:'Arcade',version:'',size:'',enabled:true,order:GAMES.length,syncedPlays:0,createdAt:0,updatedAt:0};
+ draw();
+ setTimeout(()=>$('#gz_editor')?.scrollIntoView({behavior:'smooth',block:'start'}),40);
+};
+window.gzEdit=id=>{
+ const g=GAMES.find(x=>x.id===id);if(!g)return;
+ GZ_UI.editingId=g.id;
+ GZ_UI.shotInput='';
+ GZ_UI.draft={...g,screenshots:[...(g.screenshots||[])]};
+ draw();
+ setTimeout(()=>$('#gz_editor')?.scrollIntoView({behavior:'smooth',block:'start'}),40);
+};
+window.gzCancel=()=>{GZ_UI.editingId=null;GZ_UI.draft=null;GZ_UI.shotInput='';draw()};
+window.gzSet=(k,val)=>{
+ if(!GZ_UI.draft)return;
+ GZ_UI.draft[k]=k==='enabled'?!!val:val;
+ const pv=$('#gz_preview_wrap');if(pv)pv.innerHTML=gzPreviewHtml(GZ_UI.draft);
+ const errs=gzDraftErrors(GZ_UI.draft);
+ const errEl=$('#gz_val_msg');if(errEl)errEl.innerHTML=errs.length?`<div class="br-err">⚠ ${errs.map(esc).join(' · ')}</div>`:'';
+ const sb=$('#gz_save_btn');if(sb)sb.disabled=errs.length>0||GZ_UI.saving;
+ const tb=$('#gz_test_btn');if(tb)tb.disabled=!validateGameUrl(GZ_UI.draft.gameUrl).ok;
+ if(k==='enabled'||k==='orientation')draw();
+};
+window.gzSetPrev=(k,val)=>{GZ_UI[k]=val;draw()};
+window.gzAddShot=()=>{
+ if(!GZ_UI.draft)return;
+ const inp=$('#gz_shot_in');
+ const raw=(inp?inp.value:GZ_UI.shotInput||'').trim();
+ if(!raw){toast(T('স্ক্রিনশট ইমেজ URL দিন','Enter a screenshot image URL'));return}
+ if((GZ_UI.draft.screenshots||[]).length>=12){toast(T('সর্বোচ্চ ১২টি স্ক্রিনশট যোগ করা যাবে','Maximum 12 screenshots allowed'));return}
+ const v=validateBrandingMediaUrl('image',raw);
+ if(!v.ok){toast(v.reason);return}
+ if(!GZ_UI.draft.screenshots.includes(v.url))GZ_UI.draft.screenshots.push(v.url);
+ GZ_UI.shotInput='';if(inp)inp.value='';
+ const listEl=$('#gz_shots_list');if(listEl)listEl.innerHTML=gzShotsHtml(GZ_UI.draft);
+ const pv=$('#gz_preview_wrap');if(pv)pv.innerHTML=gzPreviewHtml(GZ_UI.draft);
+};
+window.gzRemoveShot=idx=>{
+ if(!GZ_UI.draft)return;
+ GZ_UI.draft.screenshots.splice(idx,1);
+ const listEl=$('#gz_shots_list');if(listEl)listEl.innerHTML=gzShotsHtml(GZ_UI.draft);
+ const pv=$('#gz_preview_wrap');if(pv)pv.innerHTML=gzPreviewHtml(GZ_UI.draft);
+};
+window.gzMoveShot=(idx,delta)=>{
+ if(!GZ_UI.draft)return;
+ const s=GZ_UI.draft.screenshots,to=idx+delta;
+ if(to<0||to>=s.length)return;
+ [s[idx],s[to]]=[s[to],s[idx]];
+ const listEl=$('#gz_shots_list');if(listEl)listEl.innerHTML=gzShotsHtml(GZ_UI.draft);
+ const pv=$('#gz_preview_wrap');if(pv)pv.innerHTML=gzPreviewHtml(GZ_UI.draft);
+};
+window.gzSaveDraft=async()=>{
+ if(!GZ_UI.draft)return;
+ try{
+  const now=Date.now();
+  const isNew=GZ_UI.editingId==='__new__';
+  const existingIds=new Set(GAMES.filter(x=>x.id!==GZ_UI.editingId).map(x=>x.id));
+  const candidate={...GZ_UI.draft};
+  if(isNew||!candidate.id)candidate.id=slugifyGameId(candidate.name,existingIds,now);
+  const clean=validateGameEntry(candidate,now);
+  const next=isNew?[...GAMES,{...clean,order:GAMES.length}]:GAMES.map(g=>g.id===GZ_UI.editingId?{...clean,order:g.order,createdAt:g.createdAt||now,syncedPlays:g.syncedPlays||0}:g);
+  if(await gzPersist(next)){GZ_UI.editingId=null;GZ_UI.draft=null;GZ_UI.shotInput='';draw()}
+ }catch(e){toast(e.message||String(e))}
+};
+window.gzToggle=async id=>{
+ const next=GAMES.map(g=>g.id===id?{...g,enabled:!g.enabled,updatedAt:Date.now()}:g);
+ try{if(await gzPersist(next))draw()}catch(e){toast(e.message||String(e))}
+};
+window.gzMove=async(id,delta)=>{
+ const idx=GAMES.findIndex(g=>g.id===id);if(idx<0)return;
+ const next=reorderGamesList(GAMES,idx,delta);
+ try{if(await gzPersist(next))draw()}catch(e){toast(e.message||String(e))}
+};
+window.gzDelete=id=>{
+ const g=GAMES.find(x=>x.id===id);if(!g)return;
+ openConfirmModal({
+  title:T('গেম মুছে ফেলবেন?','Delete Game?'),
+  danger:true,
+  confirmText:T('হ্যাঁ, মুছে ফেলুন','Yes, delete'),
+  html:`<p style="margin:0">${T('আপনি কি নিশ্চিতভাবে','Are you sure you want to remove')} <b>${esc(g.name||g.id)}</b> ${T('Game Zone থেকে মুছে ফেলতে চান? ইউজারদের অ্যাপ থেকে গেমটি সাথে সাথে সরে যাবে।','from Game Zone? It will immediately disappear from the Android app.')}</p>`,
+  onConfirm:async()=>{
+   const next=GAMES.filter(x=>x.id!==id).map((x,i)=>({...x,order:i}));
+   try{
+    if(await gzPersist(next)){
+     if(GZ_UI.editingId===id){GZ_UI.editingId=null;GZ_UI.draft=null}
+     draw();
+    }
+   }catch(e){toast(e.message||String(e))}
+  }
+ });
+};
+window.gzSyncPlays=()=>{
+ if(!GAMES.length){toast(T('কোনো গেম নেই','No games to sync'));return}
+ const stats=aggregateGameStatsFromUsers(USERS);
+ openConfirmModal({
+  title:T('রিয়েল প্লে কাউন্ট সিঙ্ক করুন','Sync Real Play Counts'),
+  confirmText:T('সিঙ্ক ও সেভ করুন','Sync & Save'),
+  html:`<p style="margin:0">${T('সকল ইউজারের বাস্তব খেলার সেশন (users কালেকশন থেকে) গণনা করে config/games-এ syncedPlays হিসেবে সেভ করা হবে। কোনো ভুয়া সংখ্যা যোগ করা হবে না।','Aggregates real recorded play sessions from the users collection and writes them to config/games (syncedPlays). No fake numbers are added.')}</p><div class="row" style="margin-top:10px"><span class="mu">${T('মোট বাস্তব সেশন','Total real sessions')}</span><b>${stats.totalPlays}</b></div><div class="row"><span class="mu">${T('মোট খেলার সময়','Total real playtime')}</span><b>${esc(formatAdminPlaytime(stats.totalPlaytimeSec))}</b></div>`,
+  onConfirm:async()=>{
+   const now=Date.now();
+   const next=GAMES.map(g=>({...g,syncedPlays:stats.byGame[g.id]?.plays||0,updatedAt:now}));
+   try{if(await gzPersist(next))draw()}catch(e){toast(e.message||String(e))}
+  }
+ });
+};
+window.gzOpenPreview=(rawUrl,title,orient='auto')=>{
+ const v=validateGameUrl(rawUrl);
+ if(!v.ok){toast(v.reason);return}
+ let m=$('#gz_pv_modal');
+ if(!m){m=document.createElement('div');m.id='gz_pv_modal';m.onclick=ev=>{if(ev.target===m)gzClosePreview()};document.body.appendChild(m)}
+ const mode=normalizeGameOrientation(orient);
+ const fcls=mode==='portrait'?'port':mode==='landscape'?'land':'';
+ m.innerHTML=`<div class="gz-pv-box">
+  <div class="gz-pv-bar">
+   <div><b>🎮 ${esc(title||T('গেম প্রিভিউ','Game Preview'))}</b><br><small class="mu">${esc(v.host)}</small></div>
+   <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+    <button type="button" class="btn s o" onclick="gzPvMode('')">Auto</button>
+    <button type="button" class="btn s o" onclick="gzPvMode('port')">Portrait</button>
+    <button type="button" class="btn s o" onclick="gzPvMode('land')">Landscape</button>
+    <a class="btn s o" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">↗ ${T('নতুন ট্যাব','New Tab')}</a>
+    <button type="button" class="smx" onclick="gzClosePreview()" aria-label="close">✕</button>
+   </div>
+  </div>
+  <div class="gz-pv-stage"><iframe id="gz_pv_iframe" class="gz-pv-frame ${fcls}" src="${esc(v.url)}" sandbox="allow-scripts allow-same-origin allow-pointer-lock" referrerpolicy="no-referrer" allow="fullscreen; autoplay"></iframe></div>
+  <div style="padding:8px 14px;border-top:1px solid var(--ln);font-size:12px;color:var(--mu)">${T('দ্রষ্টব্য: কিছু গেম হোস্ট iframe এম্বেডিং ব্লক (X-Frame-Options/CSP) করে। ফাঁকা দেখালে "নতুন ট্যাব" দিয়ে যাচাই করুন; Android অ্যাপের WebView-তে গেমটি সরাসরি লোড হয়।','Note: Some game hosts block iframe previews via X-Frame-Options/CSP. If blank, use "New Tab" to verify; the Android app WebView loads the URL directly.')}</div>
+ </div>`;
+ requestAnimationFrame(()=>m.classList.add('on'));
+};
+window.gzPvMode=cls=>{const f=$('#gz_pv_iframe');if(f)f.className='gz-pv-frame '+(cls||'')};
+window.gzClosePreview=()=>{const m=$('#gz_pv_modal');if(m){m.classList.remove('on');m.innerHTML=''}};
+
+/* ===== Mixed Hero Carousel helpers ===== */
+function extractIframeSrc(raw){
+ const s=String(raw||'').trim();
+ if(!s)return'';
+ if(s.startsWith('<')){
+  const m=s.match(/src\s*=\s*["']([^"']+)["']/i);
+  if(m&&m[1])return m[1].trim();
+ }
+ return s;
+}
+function normalizeCarouselType(raw){
+ const v=String(raw||'').trim().toLowerCase();
+ if(v==='video_direct'||v==='video')return'video_direct';
+ if(v==='video_embed'||v==='embed'||v==='cloudinary_embed')return'video_embed';
+ return'image';
+}
+function validateCarouselMediaUrl(type,rawUrl){
+ const mode=normalizeCarouselType(type);
+ const clean=extractIframeSrc(rawUrl);
+ if(!clean)return{ok:false,mode,url:'',reason:T('মিডিয়া URL দিন','Enter a media URL')};
+ if(mode==='image'){const r=validateBrandingMediaUrl('image',clean);return{...r,mode:'image'}}
+ if(mode==='video_direct'){const r=validateBrandingMediaUrl('video',clean);return{...r,mode:'video_direct'}}
+ if(/\s|[<>]/.test(clean))return{ok:false,mode:'video_embed',url:clean,reason:T('সঠিক Cloudinary embed URL দিন','Enter a valid Cloudinary embed URL')};
+ let u;
+ try{u=new URL(clean)}catch(e){return{ok:false,mode:'video_embed',url:clean,reason:T('সঠিক HTTPS URL দিন','Enter a valid HTTPS URL')}}
+ if(u.protocol!=='https:')return{ok:false,mode:'video_embed',url:clean,reason:T('শুধুমাত্র HTTPS লিংক ব্যবহার করুন','Only HTTPS URLs are allowed')};
+ const host=u.hostname.toLowerCase(),path=u.pathname.toLowerCase(),q=u.search.toLowerCase();
+ const validHost=host==='player.cloudinary.com',validPath=path.startsWith('/embed'),hasParams=(q.includes('cloud_name=')&&q.includes('public_id='))||path.length>'/embed/'.length;
+ if(!validHost||!validPath||!hasParams)return{ok:false,mode:'video_embed',url:clean,reason:T('Cloudinary player embed লিংক দিন (https://player.cloudinary.com/embed/?cloud_name=...&public_id=...)','Use a Cloudinary player embed URL (https://player.cloudinary.com/embed/?cloud_name=...&public_id=...)')};
+ return{ok:true,mode:'video_embed',url:clean,reason:''};
+}
+function normalizeCarouselItems(items,fallbackSlides){
+ const src=Array.isArray(items)&&items.length?items:(Array.isArray(fallbackSlides)?fallbackSlides.map((u,i)=>({id:'slide_'+i,type:'image',url:String(u||'')})):[]);
+ const normalized=[];
+ src.forEach((it,i)=>{
+  if(!it)return;
+  const url=extractIframeSrc(typeof it==='string'?it:it.url);
+  if(!url)return;
+  const type=normalizeCarouselType(typeof it==='string'?'image':it.type);
+  const id=String((typeof it==='object'&&it.id)||('c_'+i)).trim()||('c_'+i);
+  normalized.push({id,type,url});
+ });
+ const slides=normalized.filter(x=>x.type==='image').map(x=>x.url);
+ return{carouselItems:normalized,slides};
+}
+function ciPreviewHtml(it){
+ const clean=extractIframeSrc(it.url);
+ if(!clean)return`<small class="mu">${T('প্রিভিউ দেখতে URL বসান','Paste a URL to preview')}</small>`;
+ const v=validateCarouselMediaUrl(it.type,clean);
+ if(!v.ok)return`<div class="br-err">⚠ ${esc(v.reason)}</div>`;
+ if(v.mode==='image')return`<img class="ci-prev" src="${esc(v.url)}" alt="Carousel image preview">`;
+ if(v.mode==='video_direct')return`<video class="ci-prev" src="${esc(v.url)}" autoplay loop muted playsinline controls></video>`;
+ const sep=v.url.includes('?')?'&':'?';
+ const previewSrc=v.url+(v.url.includes('muted=')?'':sep+'autoplay=true&loop=true&muted=true&controls=false');
+ return`<iframe class="ci-iframe" src="${esc(previewSrc)}" allow="autoplay; encrypted-media" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="no-referrer"></iframe><small class="mu" style="font-size:11px">${T('অ্যাপে মিউট, অটো-প্লে ও সোয়াইপ-সাপোর্টসহ চলবে','Plays muted & looping inside the app with swipe pass-through')}</small>`;
+}
+
+/* ===== Archive, Audit Log, Search & Notification pure helpers ===== */
+function buildAuditEntry(action,summary,adminEmail,nowMs=Date.now()){
+ return{ts:+nowMs||Date.now(),by:String(adminEmail||'admin'),action:String(action||'update'),summary:String(summary||'').slice(0,260)};
+}
+function buildBookingAuditEntry(action,summary,adminEmail,nowMs=Date.now()){
+ return buildAuditEntry(action,summary,adminEmail,nowMs);
+}
+function auditTimelineHtml(list){
+ const arr=Array.isArray(list)?[...list].sort((a,b)=>(+b.ts||0)-(+a.ts||0)):[];
+ if(!arr.length)return`<p class="mu" style="font-size:12.5px">${T('কোনো অডিট লগ নেই','No admin changes recorded yet')}</p>`;
+ return`<div class="audit-list">${arr.map(x=>`<div class="audit-item"><b>${esc(x.action||'update')}</b> — ${esc(x.summary||'')}<small>${fd(ms(x.ts))}${x.by?' · '+esc(x.by):''}</small></div>`).join('')}</div>`;
+}
+function filterRecordsByArchiveAndQuery(list,archiveMode,query,fieldsFn){
+ const mode=archiveMode==='archived'?'archived':(archiveMode==='all'?'all':'active');
+ const tok=String(query||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+ return(list||[]).filter(item=>{
+  const isArch=!!item?.archived;
+  if(mode==='active'&&isArch)return false;
+  if(mode==='archived'&&!isArch)return false;
+  if(tok.length){
+   const hay=String(fieldsFn?fieldsFn(item):'').toLowerCase();
+   if(!tok.every(t=>hay.includes(t)))return false;
+  }
+  return true;
+ });
+}
+function parseBookingHoursInput(raw){
+ const parts=String(raw||'').split(/[,\s]+/).map(s=>s.trim()).filter(Boolean);
+ const hrs=[...new Set(parts.map(Number))].filter(h=>Number.isInteger(h)&&h>=0&&h<=23).sort((a,b)=>a-b);
+ return hrs;
+}
+function filterBookingsList(list,{archiveMode='active',statusTab='all',sport='all',dateRange='all',query='',nowMs=Date.now()}={}){
+ const startToday=new Date(nowMs);startToday.setHours(0,0,0,0);
+ const cutoff=dateRange==='today'?startToday.getTime():dateRange==='7d'?(nowMs-7*86400000):dateRange==='30d'?(nowMs-30*86400000):0;
+ const base=filterRecordsByArchiveAndQuery(list,archiveMode,query,b=>[b.id,b.uid,nm(b),b.u,b.email,b.phone,b.sp,sn(b.sp),b.ds,b.status,stl(b),b.pm,b.txid,b.notes,b.adminNotes].filter(Boolean).join(' '));
+ return base.filter(b=>{
+  if(sport&&sport!=='all'&&b.sp!==sport)return false;
+  if(statusTab&&statusTab!=='all'){
+   if(statusTab==='pending'&&!isPend(b))return false;
+   else if(statusTab==='adv'&&!(isP(b)&&dueOf(b)>0))return false;
+   else if(statusTab==='paid'&&!(isP(b)&&dueOf(b)===0))return false;
+   else if(statusTab==='cancel'&&!(b.status==='cancelled'||b.status==='expired'))return false;
+   else if(!['pending','adv','paid','cancel'].includes(statusTab)&&b.status!==statusTab)return false;
+  }
+  const ts=ms(b.c)||new Date(b.ds).getTime()||0;
+  if(cutoff>0&&ts>0&&ts<cutoff)return false;
+  return true;
+ });
+}
+function filterUsersForNotification(users,query){
+ const tok=String(query||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const arr=Array.isArray(users)?users:[];
+ if(!tok.length)return arr;
+ return arr.filter(u=>{
+  const hay=[u.id,u.name,u.email,u.phone,u.username,u.plan].filter(Boolean).join(' ').toLowerCase();
+  return tok.every(t=>hay.includes(t));
+ });
+}
+function resolveNotificationRoute(category,explicitRoute){
+ const ex=String(explicitRoute||'').trim().toLowerCase();
+ if(ex&&ex!=='auto')return ex;
+ return pushRoute(category);
+}
+function buildNotificationPayload(st,nowMs=Date.now()){
+ const target=st.target==='user'?'user':(st.target==='announcements'?'announcements':'all');
+ const title=String(st.title||'').trim();
+ const body=String(st.body||'').trim();
+ const category=String(st.category||'announcement').trim().toLowerCase();
+ const route=resolveNotificationRoute(category,st.route);
+ const imageUrl=String(st.imageUrl||'').trim();
+ if(!title||!body)throw new Error(T('শিরোনাম ও মেসেজ লিখুন','Enter title and message'));
+ if(imageUrl){
+  const v=validateBrandingMediaUrl('image',imageUrl);
+  if(!v.ok)throw new Error(T('ইমেজ URL সঠিক নয়: ','Invalid image URL: ')+v.reason);
+ }
+ const bucket=Math.floor(nowMs/15000);
+ if(target==='user'){
+  const uid=String(st.uid||'').trim();
+  if(!realUid(uid))throw new Error(T('একজন বৈধ ইউজার নির্বাচন করুন','Select a valid user'));
+  return{endpoint:'/send',payload:cleanObj({target:'user',uid,targetUid:uid,title,body,category,route,imageUrl:imageUrl||undefined,openSupportChat:category==='support'?true:undefined,dedupKey:`manual:${uid}:${category}:${title}:${body}:${bucket}`})};
+ }
+ return{endpoint:'/send-all',payload:cleanObj({target,title,body,category,route,imageUrl:imageUrl||undefined,dedupKey:`manual:all:${target}:${category}:${title}:${body}:${bucket}`})};
+}
+function loadNtHistory(){try{const raw=localStorage.getItem(NT_HIST_KEY);const arr=raw?JSON.parse(raw):[];return Array.isArray(arr)?arr:[]}catch(e){return[]}}
+function saveNtHistory(entry){const arr=[entry,...loadNtHistory()].slice(0,50);ss(NT_HIST_KEY,JSON.stringify(arr));return arr}
+function openConfirmModal({title,html,confirmText,danger=false,onConfirm}){
+ let e=$('#cm');
+ if(!e){e=document.createElement('div');e.id='cm';e.onclick=ev=>{if(ev.target===e)closeConfirmModal()};document.body.appendChild(e)}
+ CM_CB=onConfirm;
+ e.innerHTML=`<div class="cmc"><div class="bmh"><h3 style="margin:0">${esc(title)}</h3><button class="smx" onclick="closeConfirmModal()" aria-label="close">✕</button></div><div style="margin:10px 0 16px;font-size:13.5px;line-height:1.5">${html}</div><div class="bmg2"><button class="btn o" onclick="closeConfirmModal()">${T('বাতিল','Cancel')}</button><button class="btn ${danger?'r':''}" id="cm_ok" onclick="runConfirmModal()">${esc(confirmText||T('কনফার্ম','Confirm'))}</button></div></div>`;
+ requestAnimationFrame(()=>e.classList.add('on'));
+}
+window.closeConfirmModal=()=>{const e=$('#cm');if(e)e.classList.remove('on');CM_CB=null};
+window.runConfirmModal=async()=>{const fn=CM_CB;closeConfirmModal();if(typeof fn==='function')await fn()};
+const toDateInputVal=t=>{if(!t)return'';const d=new Date(+t);if(Number.isNaN(d.getTime()))return'';const p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
+const fromDateInputVal=(s,endOfDay=false)=>{if(!s)return 0;const parts=String(s).split('-').map(Number);if(parts.length!==3)return 0;const d=new Date(parts[0],parts[1]-1,parts[2],endOfDay?23:0,endOfDay?59:0,endOfDay?59:0,0);return d.getTime()};
 function start(){const w=(r,f)=>un.push(onSnapshot(r,s=>{f(s);draw()},e=>toast('Permission: '+e.code)));
-w(doc(db,'config','site'),s=>{SITE=s.data()||{};if(!DRD)DR=null});w(doc(db,'config','branding'),s=>{BRANDING=s.exists()?(s.data()||null):null;if(!BR_DRAFT)BR_DRAFT=null});w(doc(db,'config','payment'),s=>PAY=s.data()||{});
+w(doc(db,'config','site'),s=>{SITE=s.data()||{};if(!DRD)DR=null});w(doc(db,'config','branding'),s=>{BRANDING=s.exists()?(s.data()||null):null;if(!BR_DRAFT)BR_DRAFT=null});w(doc(db,'config','games'),s=>{const d=s.exists()?(s.data()||{}):{};GAMES_META={updatedAt:ms(d.updatedAt),updatedBy:String(d.updatedBy||'')};GAMES=parseGamesConfigDoc(d)});w(doc(db,'config','payment'),s=>PAY=s.data()||{});
 w(collection(db,'plans'),s=>PLANS=s.docs.map(d=>({id:d.id,...d.data()})));w(collection(db,'events'),s=>EVS=s.docs.map(d=>({id:d.id,...d.data()})));
 w(collectionGroup(db,'bookings'),s=>{
  const o=bq(),first=!BKI;BKI=1;
@@ -487,7 +1258,7 @@ w(collection(db,'membership_requests'),s=>{
 });
 un.push(onSnapshot(collection(db,'support'),s=>{const o=UNR();CHATS=s.docs.map(d=>({id:d.id,...d.data()}));if(UNR()>o&&R!=='support')toast('💬 '+T('নতুন সাপোর্ট মেসেজ','New support message'));draw();supRefresh()},e=>toast('Support: '+e.code)));
 w(collection(db,'slots'),s=>SLOTS=s.docs.map(d=>({id:d.id,...d.data()})));
-w(collection(db,'users'),s=>USERS=s.docs.map(d=>{const x=d.data();return{id:d.id,name:x.name||x.displayName||'',email:x.email||'',cr:ms(x.createdAt),ll:ms(x.lastLogin),plan:x.plan||'',planStatus:x.planStatus||'',membershipExpiryDate:ms(x.membershipExpiryDate),rg:Array.isArray(x.rg)?x.rg:[],rgStatus:x.rgStatus&&typeof x.rgStatus==='object'?x.rgStatus:{}}}));
+w(collection(db,'users'),s=>USERS=s.docs.map(d=>{const x=d.data();return{id:d.id,name:x.name||x.displayName||'',email:x.email||'',phone:x.phone||'',username:x.username||'',photoUrl:x.photoUrl||'',cr:ms(x.createdAt),ll:ms(x.lastLogin),plan:x.plan||'',planStatus:x.planStatus||'',membershipExpiryDate:ms(x.membershipExpiryDate),rg:Array.isArray(x.rg)?x.rg:[],rgStatus:x.rgStatus&&typeof x.rgStatus==='object'?x.rgStatus:{},favoriteGameIds:Array.isArray(x.favoriteGameIds)?x.favoriteGameIds.map(String):[],gameHistory:x.gameHistory&&typeof x.gameHistory==='object'?x.gameHistory:{}}}));
 w(collection(db,'logins'),s=>LOGINS=s.docs.map(d=>d.data()));
 w(collection(db,'finance'),s=>FIN=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts))}
 const btn=(k,n,i,cls)=>`<button class="nv ${R===k?'on':''}" onclick="${k==='out'?'logout()':`go('${k}')`}">${ic(i)}<span>${n}</span></button>`;
@@ -498,24 +1269,108 @@ function nav(){
  const f=a=>a.map(([k,b,e,i])=>btn(k,T(b,e)+(k==='support'&&UNR()?' ('+UNR()+')':k==='tournReqs'&&trP?' ('+trP+')':k==='memReqs'&&mrP?' ('+mrP+')':''),i)).join('');
  $('#bn').innerHTML=f(NAV);$('#sn').innerHTML='<div style="margin-bottom:12px;font:700 16px Oswald">MENU</div>'+f(MORE);$('#dn').innerHTML=f(NAV)+f(MORE);
 }
-window.sendNativeNotification=async()=>{
- const status=$('#nt_status'),target=$('#nt_target')?.value,title=$('#nt_title')?.value.trim(),body=$('#nt_body')?.value.trim(),category=$('#nt_category')?.value;
- if(!title||!body){toast(T('শিরোনাম ও মেসেজ লিখুন','Enter title and message'));return}
- const uid=target==='user'?$('#nt_uid')?.value:'';
- if(target==='user'&&!uid){toast(T('একজন ইউজার নির্বাচন করুন','Select a user'));return}
- const user=auth.currentUser;if(!user){toast(T('আবার লগইন করুন','Please sign in again'));return}
- const button=status?.previousElementSibling; if(button){button.disabled=true;button.textContent=T('পাঠানো হচ্ছে...','Sending...')}
- if(status)status.textContent=T('নোটিফিকেশন পাঠানো হচ্ছে...','Sending notification...');
+function ntPreviewHtml(){
+ const s=NT_STATE,cat=s.category||'announcement',rt=resolveNotificationRoute(cat,s.route);
+ const selU=s.target==='user'?USERS.find(u=>u.id===s.uid):null;
+ const audLabel=s.target==='user'?(selU?(selU.name||selU.email||selU.id):T('ইউজার বাছাই করুন','Pick a user')):(s.target==='announcements'?T('Announcement সাবস্ক্রাইবার','Announcement subscribers'):T('সব অ্যাপ ইউজার','All app users'));
+ const imgV=s.imageUrl.trim()?validateBrandingMediaUrl('image',s.imageUrl.trim()):null;
+ return`<div class="nt-prev-shell">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:6px;flex-wrap:wrap">
+   <small class="mu" style="font-weight:600;letter-spacing:.06em;text-transform:uppercase">${T('লাইভ Android প্রিভিউ','Live Android Preview')}</small>
+   <span class="tag approved">${esc(cat)}</span>
+  </div>
+  <div class="nt-android">
+   <div class="nt-android-hd"><div class="nt-android-ic">GT</div><b>Green Turf</b><span>· ${esc(cat)} · ${T('এইমাত্র','now')}</span></div>
+   <div class="nt-android-t">${esc(s.title.trim()||T('নোটিফিকেশনের শিরোনাম এখানে দেখাবে','Notification title will appear here'))}</div>
+   <div class="nt-android-b">${esc(s.body.trim()||T('আপনার মেসেজ এখানে প্রিভিউ হবে...','Your message preview will appear here...'))}</div>
+   ${imgV&&imgV.ok?`<img class="nt-android-img" src="${esc(imgV.url)}" alt="Notification banner">`:''}
+  </div>
+  ${imgV&&!imgV.ok?`<div class="br-err">⚠ ${esc(imgV.reason)}</div>`:''}
+  <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+   <span class="chip">${T('প্রাপক','Target')}: ${esc(audLabel)}</span>
+   <span class="chip">${T('রুট','Opens')}: /${esc(rt)}${cat==='support'?' (Chat)':''}</span>
+  </div>
+ </div>`;
+}
+function ntUserResultsHtml(){
+ const list=filterUsersForNotification(USERS,NT_STATE.userQuery);
+ const shown=list.slice(0,40);
+ return`<small class="mu" style="display:block;margin-top:4px">${T('দেখানো হচ্ছে','Showing')} ${shown.length} / ${list.length} ${T('ইউজার','user(s)')}${USERS.length!==list.length?' ('+T('মোট','total')+' '+USERS.length+')':''}</small>
+ <div class="nt-ulist">${shown.map(u=>{
+  const on=NT_STATE.uid===u.id;
+  const init=esc((u.name||u.email||u.id||'?').trim().charAt(0).toUpperCase());
+  const av=u.photoUrl?`<img src="${esc(u.photoUrl)}" alt="">`:init;
+  return`<button type="button" class="nt-uitem ${on?'on':''}" onclick="ntPickUser('${esc(u.id)}')">
+   <div class="nt-uav">${av}</div>
+   <div style="flex:1;min-width:0"><b style="display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.name||u.email||u.id)}</b><small class="mu" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc([u.email,u.phone,u.username?'@'+u.username:'',u.id.slice(0,10)+'…'].filter(Boolean).join(' · '))}</small></div>
+   ${u.planStatus==='approved'?`<span class="tag approved" style="flex:none">Member</span>`:''}
+  </button>`;
+ }).join('')||`<p class="mu" style="padding:12px;font-size:13px">${T('কোনো ইউজার পাওয়া যায়নি','No matching users found')}</p>`}</div>`;
+}
+function ntHistoryHtml(){
+ const hist=loadNtHistory();
+ if(!hist.length)return`<p class="mu" style="font-size:13px">${T('এখনো এই ব্রাউজার থেকে কোনো কাস্টম নোটিফিকেশন পাঠানো হয়নি।','No custom notifications sent from this browser yet.')}</p>`;
+ return hist.map((h,idx)=>`<div class="nt-hist-item">
+  <div style="flex:1;min-width:200px">
+   <b>${esc(h.title)}</b> <span class="tag ${h.ok?'approved':'rejected'}">${h.ok?T('পাঠানো হয়েছে','Sent'):T('ব্যর্থ','Failed')}</span> <span class="tag">${esc(h.category||'announcement')}</span>
+   <div style="font-size:13px;color:var(--mu);margin-top:2px;white-space:pre-wrap;word-break:break-word">${esc(h.body)}</div>
+   <small class="mu">${fd(h.ts)} · ${esc(h.recipientLabel||h.target)} · /${esc(h.route||'home')}${h.ok?(' · '+T('ডেলিভারি','Sent')+': '+(h.sent??0)+(h.failed?' · '+T('ব্যর্থ','Failed')+': '+h.failed:'')):(h.error?' · '+esc(h.error):'')}</small>
+  </div>
+  <button class="btn s o" onclick="ntReuseHistory(${idx})">${T('পুনরায় ব্যবহার','Reuse')}</button>
+ </div>`).join('');
+}
+window.ntSet=(k,v)=>{NT_STATE[k]=v;if(k==='target'){draw();return}const p=$('#nt_preview_wrap');if(p)p.innerHTML=ntPreviewHtml();if(k==='title'){const c=$('#nt_tc');if(c)c.textContent=v.length+'/90'}if(k==='body'){const c=$('#nt_bc');if(c)c.textContent=v.length+'/500'}};
+window.ntUserSearch=val=>{NT_STATE.userQuery=val;const el=$('#nt_user_results');if(el)el.innerHTML=ntUserResultsHtml()};
+window.ntPickUser=uid=>{NT_STATE.uid=uid;draw()};
+window.ntClearUser=()=>{NT_STATE.uid='';draw()};
+window.ntReuseHistory=idx=>{const h=loadNtHistory()[idx];if(!h)return;NT_STATE={target:h.target||'all',uid:h.uid||'',userQuery:'',category:h.category||'announcement',route:h.route||'auto',title:h.title||'',body:h.body||'',imageUrl:h.imageUrl||''};toast(T('ফর্মে লোড করা হয়েছে','Loaded into composer'));draw()};
+window.ntClearHistory=()=>{if(!confirm(T('এই ব্রাউজারের নোটিফিকেশন হিস্ট্রি মুছবেন?','Clear local notification history in this browser?')))return;ss(NT_HIST_KEY,'[]');draw()};
+window.requestSendNotification=()=>{
+ let built;
+ try{built=buildNotificationPayload(NT_STATE,Date.now())}catch(e){toast(e.message||String(e));return}
+ if(!auth.currentUser){toast(T('আবার লগইন করুন','Please sign in again'));return}
+ const u=NT_STATE.target==='user'?USERS.find(x=>x.id===NT_STATE.uid):null;
+ const recLabel=NT_STATE.target==='user'?(u?`${u.name||u.email||u.id} (${u.id.slice(0,10)}…)`:NT_STATE.uid):(NT_STATE.target==='announcements'?T('Announcement সাবস্ক্রাইবার','Announcement subscribers'):T('সব সাবস্ক্রাইবড অ্যাপ ইউজার','All subscribed app users'));
+ openConfirmModal({
+  title:T('নোটিফিকেশন পাঠানোর কনফার্মেশন','Confirm Push Notification'),
+  confirmText:T('হ্যাঁ, এখনই পাঠান','Yes, send now'),
+  html:`<div class="row" style="padding-top:0"><span class="mu">${T('প্রাপক','Audience')}</span><b>${esc(recLabel)}</b></div>
+   <div class="row"><span class="mu">${T('ক্যাটাগরি / রুট','Category / Route')}</span><b>${esc(built.payload.category)} · /${esc(built.payload.route)}</b></div>
+   <div class="row"><span class="mu">${T('শিরোনাম','Title')}</span><b>${esc(built.payload.title)}</b></div>
+   <div style="margin-top:8px;padding:10px;border-radius:10px;background:var(--sf2);border:1px solid var(--ln);white-space:pre-wrap;word-break:break-word">${esc(built.payload.body)}</div>
+   ${built.payload.imageUrl?`<small class="mu" style="display:block;margin-top:6px">🖼 ${esc(built.payload.imageUrl)}</small>`:''}`,
+  onConfirm:()=>window.sendNativeNotification(built,recLabel)
+ });
+};
+window.sendNativeNotification=async(preBuilt,recLabelOverride)=>{
+ if(NT_SENDING)return;
+ let built=preBuilt;
+ if(!built){
+  try{built=buildNotificationPayload(NT_STATE,Date.now())}catch(e){toast(e.message||String(e));return}
+ }
+ if(!auth.currentUser){toast(T('আবার লগইন করুন','Please sign in again'));return}
+ const u=NT_STATE.target==='user'?USERS.find(x=>x.id===NT_STATE.uid):null;
+ const recipientLabel=recLabelOverride||(NT_STATE.target==='user'?(u?(u.name||u.email||u.id):NT_STATE.uid):(NT_STATE.target==='announcements'?'Announcements':'All App Users'));
+ NT_SENDING=true;
+ NT_LAST_STATUS=T('Cloudflare Worker এর মাধ্যমে পাঠানো হচ্ছে...','Dispatching via Cloudflare Worker...');
+ const status=$('#nt_status'),btnEl=$('#nt_send_btn');
+ if(btnEl){btnEl.disabled=true;btnEl.textContent=T('পাঠানো হচ্ছে...','Sending...')}
+ if(status)status.textContent=NT_LAST_STATUS;
  try{
-  const endpoint=target==='user'?'/send':'/send-all';
-  const payload=target==='user'
-   ?{target:'user',uid,targetUid:uid,title,body,category,route:pushRoute(category),openSupportChat:category==='support',dedupKey:'manual:'+uid+':'+category+':'+title+':'+body+':'+Math.floor(Date.now()/15000)}
-   :{target,title,body,category,route:pushRoute(category),dedupKey:'manual:all:'+target+':'+category+':'+title+':'+body+':'+Math.floor(Date.now()/15000)};
-  const data=await pushCall(endpoint,payload,{throwOnError:true});
-  if(status)status.textContent=T('সফল! পাঠানো হয়েছে: ','Success! Sent: ')+(data.sent??0)+T('টি ডিভাইস',' device(s)')+(data.failed?(' · '+T('ব্যর্থ: ','Failed: ')+data.failed):'');
+  const data=await pushCall(built.endpoint,built.payload,{throwOnError:true});
+  const sent=data.sent??data.recipients??0,failed=data.failed??0,nid=data.id||data.notificationId||'';
+  NT_LAST_STATUS=T('সফল! পাঠানো হয়েছে: ','Success! Sent: ')+sent+T('টি ডিভাইস',' device(s)')+(failed?(' · '+T('ব্যর্থ: ','Failed: ')+failed):'')+(data.deduplicated?' ('+T('ডুপ্লিকেট এড়ানো হয়েছে','deduplicated')+')':'')+(nid?(' · ID: '+nid):'');
+  saveNtHistory({ts:Date.now(),target:built.payload.target,uid:built.payload.uid||'',recipientLabel,category:built.payload.category,route:built.payload.route,title:built.payload.title,body:built.payload.body,imageUrl:built.payload.imageUrl||'',ok:true,sent,failed,id:nid});
   toast(T('নোটিফিকেশন পাঠানো হয়েছে','Notification sent'));
- }catch(e){if(status)status.textContent=T('পাঠানো যায়নি: ','Could not send: ')+(e.message||e);toast(T('নোটিফিকেশন পাঠানো যায়নি','Notification failed'))}
- finally{if(button){button.disabled=false;button.textContent='🔔 '+T('Android অ্যাপে পাঠান','Send to Android app')}}
+ }catch(e){
+  const msg=e?.message||String(e);
+  NT_LAST_STATUS=T('পাঠানো যায়নি: ','Could not send: ')+msg;
+  saveNtHistory({ts:Date.now(),target:built.payload.target,uid:built.payload.uid||'',recipientLabel,category:built.payload.category,route:built.payload.route,title:built.payload.title,body:built.payload.body,imageUrl:built.payload.imageUrl||'',ok:false,sent:0,failed:1,error:msg});
+  toast(T('নোটিফিকেশন পাঠানো যায়নি','Notification failed'));
+ }finally{
+  NT_SENDING=false;
+  draw();
+ }
 };
 window.logout=()=>{side(0);signOut(auth)};window.go=k=>{R=k;side(0);scrollTo({top:0,behavior:'smooth'});draw()};
 const bookInc=()=>BK.flatMap(b=>pays(b).map((p,i)=>({id:'b'+b.id+'_'+i,type:p.a<0?'out':'in',amt:Math.abs(+p.a||0),sp:b.sp,ds:b.ds,hrs:b.hrs,note:nm(b)+' '+T('বুকিং','booking')+' · '+T(...(KL[p.k]||['পেমেন্ট','Payment']))+(p.m?' · '+p.m:''),ts:p.ts||b.c||0})));
@@ -545,19 +1400,16 @@ return`<h2>${T('অ্যানালিটিক্স ও রিপোর্�
 <div class="card"><h3>${T('খেলা অনুযায়ী বুকিং','Bookings by sport')}</h3>${SPORTS().map(s=>`<div class="row"><span>${sn(s.k)}</span><b>${bc.filter(b=>b.sp===s.k).length}</b></div>`).join('')}</div>
 <div class="card"><h3>${T('সেরা কাস্টমার','Top customers')}</h3>${Object.values(cu).sort((a,b)=>b.s-a.s).slice(0,8).map(c=>`<div class="row"><span>${esc(c.n)}</span><span><small>${c.c}x</small> <b class="in">৳${c.s}</b></span></div>`).join('')||`<p class="mu">${T('ডেটা নেই','No data')}</p>`}</div>
 <div class="card"><h3>${T('সব ইউজার','All users')} (${USERS.length})</h3>${[...USERS].sort((a,b)=>(b.cr||b.ll)-(a.cr||a.ll)).slice(0,60).map(u=>`<div class="row"><div><b>${esc(u.name||u.email)}</b><br><small>${esc(u.email)}</small></div><small style="text-align:end">${T('সাইন আপ','Joined')}: ${fd(u.cr)}<br>${T('শেষ লগইন','Last login')}: ${fd(u.ll)}</small></div>`).join('')}</div>`},
-book(){const tabs=[['all','সব','All'],['pending','যাচাই/হোল্ড','To verify'],['adv','বাকি আছে','Due'],['paid','পেইড','Paid'],['cancel','বাতিল','Cancelled'],['rejected','রিজেক্ট','Rejected']],ft=tabs.some(x=>x[0]===FT)?FT:'all';
-const f=b=>ft==='all'||(ft==='pending'?isPend(b):ft==='adv'?(isP(b)&&dueOf(b)>0):ft==='paid'?(isP(b)&&dueOf(b)===0):ft==='cancel'?(b.status==='cancelled'||b.status==='expired'):b.status===ft);
-const L=BK.filter(f),pc=BK.filter(isPend).length;
-return`<h2>${T('বুকিং','Bookings')}</h2><div class="tabs">${tabs.map(x=>`<button class="${ft===x[0]?'on':''}" onclick="FT='${x[0]}';draw()">${T(x[1],x[2])}${x[0]==='pending'&&pc?' ('+pc+')':''}</button>`).join('')}</div><div class="card">${L.map(b=>{const net=paidNet(b),due=dueOf(b),ci=cxInfo(b),u=`'${b.uid}','${b.id}'`;let ch='';
-if(b.status==='cancelled'){ch=ci.amt?`<span class="chip ${ci.rf?'dn':'bd'}">${ci.done?(ci.kept?T('রাখা হয়েছে ৳','Kept ৳'):T('রিফান্ড দেওয়া ৳','Refunded ৳'))+ci.amt:ci.rf?T('রিফান্ড বাকি ৳','Refund due ৳')+ci.amt:T('রিফান্ড নেই (দেরিতে) ৳','No refund (late) ৳')+ci.amt}</span>`:''}
-else if(b.status==='hold')ch=`<span class="chip dn">${T('হোল্ড শেষ ','Hold ends ')}${fd(b.hx)}</span>`;
-else if(live(b)){if(net)ch+=`<span class="chip in">${T('জমা ৳','Received ৳')}${net}</span>`;if(b.status==='pending'&&b.pa)ch+=`<span class="chip dn">${T('ইউজার বলছে পাঠিয়েছে ৳','User says sent ৳')}${b.pa}</span>`;else if(due)ch+=`<span class="chip dn">${T('বাকি ৳','Due ৳')}${due}</span>`}
-let q='';
-if(b.status==='pending')q+=`<button class="btn s" onclick="bkPay(${u},${b.pa||amt(b)},'${(b.pa||amt(b))>=amt(b)?'full':'adv'}','${esc(b.pm||'')}')">${T('অ্যাপ্রুভ ৳','Approve ৳')}${b.pa||amt(b)}</button>`;
-if(b.status==='hold')q+=`<button class="btn s" onclick="bkHold(${u})">${T('কনফার্ম','Confirm')}</button>`;
-if((b.status==='adv'||b.status==='free')&&due>0)q+=`<button class="btn s" onclick="bkPay(${u},${due},'due','Cash')">${T('বাকি নিন ৳','Collect ৳')}${due}</button>`;
-if(b.status==='cancelled'&&ci.amt&&!ci.done&&ci.rf)q+=`<button class="btn s" onclick="bkRefund(${u},${ci.amt})">${T('রিফান্ড দিলাম','Refunded')}</button>`;
-return`<div class="row"><div><b>${esc(nm(b))}</b> ${esc(b.phone||'')}<br><small>${sn(b.sp)} · ${esc(b.ds)} · ${(b.hrs||[]).map(hh).join(', ')} · ৳${amt(b)}${b.pm?' · '+esc(b.pm):''}${b.txid?' · '+esc(b.txid):''}</small><div>${ch}</div></div><div class="bka"><span class="tag ${b.status||'pending'}">${stl(b)}</span> ${q} <button class="btn s o" onclick="bmOpen(${u})">${T('ম্যানেজ','Manage')}</button></div></div>`}).join('')||`<p class="mu">${T('কোনো বুকিং নেই','No bookings')}</p>`}</div>`},
+book(){
+ const tabs=[['all','সব','All'],['pending','যাচাই/হোল্ড','To verify'],['adv','বাকি আছে','Due'],['paid','পেইড','Paid'],['cancel','বাতিল','Cancelled'],['rejected','রিজেক্ট','Rejected']],ft=tabs.some(x=>x[0]===FT)?FT:'all';
+ const actCnt=BK.filter(b=>!b.archived).length,archCnt=BK.filter(b=>!!b.archived).length;
+ const scoped=BK.filter(b=>BK_ARCH==='archived'?!!b.archived:!b.archived);
+ const pc=scoped.filter(isPend).length;
+ return`<h2>${T('বুকিং ম্যানেজমেন্ট','Booking Management')}</h2>
+ <div class="arch-bar"><div class="seg"><button class="${BK_ARCH==='active'?'on':''}" onclick="BK_ARCH='active';draw()">${T('সক্রিয়','Active')} (${actCnt})</button><button class="${BK_ARCH==='archived'?'on':''}" onclick="BK_ARCH='archived';draw()">${T('আর্কাইভড','Archived')} (${archCnt})</button></div><small class="mu">${T('আইডি, নাম, ফোন, খেলা, তারিখ, স্ট্যাটাস বা নোট দিয়ে খুঁজুন','Search by ID, customer, phone, sport, date, status, or notes')}</small></div>
+ <div class="flt"><input id="bk_q" placeholder="${T('বুকিং খুঁজুন...','Search booking ID, name, phone, TXID, notes...')}" value="${esc(BK_Q)}" oninput="bkSearch(this.value)"><select onchange="BK_SP=this.value;draw()"><option value="all" ${BK_SP==='all'?'selected':''}>${T('সব খেলা','All sports')}</option>${SPORTS().map(s=>`<option value="${esc(s.k)}" ${BK_SP===s.k?'selected':''}>${esc(sn(s.k))}</option>`).join('')}</select><select onchange="BK_DT=this.value;draw()"><option value="all" ${BK_DT==='all'?'selected':''}>${T('সব সময়','All time')}</option><option value="today" ${BK_DT==='today'?'selected':''}>${T('আজ','Today')}</option><option value="7d" ${BK_DT==='7d'?'selected':''}>${T('গত ৭ দিন','Last 7 days')}</option><option value="30d" ${BK_DT==='30d'?'selected':''}>${T('গত ৩০ দিন','Last 30 days')}</option></select></div>
+ <div class="tabs">${tabs.map(x=>`<button class="${ft===x[0]?'on':''}" onclick="FT='${x[0]}';draw()">${T(x[1],x[2])}${x[0]==='pending'&&pc?' ('+pc+')':''}</button>`).join('')}</div>
+ <div class="card" id="bk_list">${bkRowsHtml(ft)}</div>`},
 slot(){const ds=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d}),hs=[...Array(17)].map((_,i)=>i+6);if(!SPORTS().find(s=>s.k===SP))SP=SPORTS()[0]?.k;
 return`<h2>${T('স্লট কন্ট্রোল','Slot control')}</h2><div class="tabs">${SPORTS().map(s=>`<button class="${SP===s.k?'on':''}" onclick="SP='${s.k}';draw()">${sn(s.k)}</button>`).join('')}</div><div class="tabs">${ds.map(d=>{const k=dk(d);return`<button class="${DAY===k?'on':''}" onclick="DAY='${k}';draw()">${d.toLocaleDateString(lang()==='bn'?'bn-BD':'en',{weekday:'short',day:'numeric'})}</button>`}).join('')}</div>
 <p class="mu" style="font-size:13px;margin-bottom:10px">${T('ঘণ্টায় ক্লিক করুন। সবুজ = বুকড, লাল = বন্ধ/ব্যস্ত।','Tap an hour. Green = booked, red = busy/closed.')}</p><div class="hrs">${hs.map(h=>{const past=DAY===dk(new Date())&&h<=new Date().getHours(),id=slotId(SP,DAY,h),s=SLOTS.find(x=>x.id===id),bk=BK.find(b=>b.sp===SP&&b.ds===DAY&&(b.hrs||[]).includes(h)&&live(b)),c=past?'fin':s?.status==='busy'||s?.status==='closed'?'x':(bk||s)?'b':'';return`<button class="sl ${c}" ${past?'disabled':`onclick="slotMenu(${h})"`}><b>${hh(h)}</b><small>৳${price(SP,h)}</small><small>${past?T('সময় শেষ','Finished'):bk?esc(nm(bk)):s?.status==='busy'?T('ব্যস্ত','Busy'):s?.status==='closed'?T('বন্ধ','Closed'):T('খালি','Free')}</small>${past&&bk?`<small>${esc(nm(bk))}</small>`:''}</button>`}).join('')}</div>`},
@@ -568,25 +1420,140 @@ ${side('cA','iA',T('ক্লাব A (বাম পাশ)','Club A (left)'))}$
 <div class="row" style="border:0"><button class="btn" style="flex:2;padding:14px" onclick="saveLive()">💾 ${T('সেভ ও লাইভ করুন','Save & go live')}</button><button class="btn o r" style="flex:1;padding:14px" onclick="clearLive()">${T('মুছে ফেলুন','Clear')}</button></div><p class="mu" style="font-size:13px">${T('সময় দিয়ে সেভ করলেই ইউজার সাইটে কাউন্টডাউন শুরু হবে। কাউন্টডাউন শেষ হলে অটো LIVE, তারপর ম্যাচ শেষ, তারপর ফলব্যাক বক্স।','Save with a time and the countdown starts on the user site. When it ends: LIVE → finished → fallback box, automatically.')}</p>`},
 support(){const cur=CHATS.find(c=>c.id===SUPID);
 return`<h2>${T('সাপোর্ট চ্যাট','Support chat')}</h2><div class="sup ${cur?'has':''}"><div class="supl" id="supl">${supList()}</div><div class="supm">${cur?`<div class="suph"><button class="btn o s bk" onclick="supOpen('')">←</button><div class="sav">${esc((cur.n||cur.e||'?').trim().charAt(0).toUpperCase())}</div><div><b>${esc(cur.n||cur.e||cur.id)}</b><br><small class="mu">${cur.p?`<a href="tel:${esc(cur.p)}">${esc(cur.p)}</a> · `:''}${esc(cur.e||'')}</small></div><button class="btn s r" onclick="supDel()">${T('ডিলিট','Delete')}</button></div><div class="supt" id="supt">${(SUPH=supThread())}</div><div class="supf"><textarea id="supi" rows="1" placeholder="${T('উত্তর লিখুন...','Type a reply...')}" oninput="supIn(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();supSend()}">${esc(SUPD)}</textarea><button class="btn snd" onmousedown="event.preventDefault()" onclick="supSend()" aria-label="${T('পাঠান','Send')}"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button></div>`:`<p class="mu" style="margin:auto;padding:20px;text-align:center">${T('বাম পাশ থেকে একটি চ্যাট বেছে নিন','Pick a chat from the list')}</p>`}</div></div>${(setTimeout(supScroll,30),'')}`},
-branding(){const b=brState(),val=b.mediaUrl.trim()?validateBrandingMediaUrl(b.mediaType,b.mediaUrl):{ok:!b.enabled,reason:''},canSave=b.enabled?val.ok:(!b.mediaUrl.trim()||val.ok);
-return`<h2>${T('POWERED BY ব্র্যান্ডিং','POWERED BY Branding')}</h2>
-<div class="card"><div class="row" style="padding-top:0"><div><b>${T('বর্তমান অবস্থা','Current Status')}</b><br><small class="mu">${BRANDING?.updatedAt?(T('সর্বশেষ আপডেট: ','Last updated: ')+fd(ms(BRANDING.updatedAt))+(BRANDING.updatedBy?' · '+esc(BRANDING.updatedBy):'')):T('এখনো কনফিগার করা হয়নি','Not configured yet')}</small></div><span class="tag ${BRANDING?.enabled?'approved':'rejected'}">${BRANDING?.enabled?T('চালু','Enabled'):T('বন্ধ','Disabled')}</span></div></div>
-<div class="card">
-<label>${T('অবস্থা (চালু / বন্ধ)','Status (Enable / Disable)')}</label>
-<div class="seg"><button class="${b.enabled?'on':''}" onclick="brSet('enabled',true)">${T('চালু করুন','Enabled')}</button><button class="${!b.enabled?'on':''}" onclick="brSet('enabled',false)">${T('বন্ধ রাখুন','Disabled')}</button></div>
-<label style="margin-top:14px">${T('মিডিয়ার ধরন','Media Type')}</label>
-<div class="seg"><button class="${b.mediaType==='video'?'on':''}" onclick="brSet('mediaType','video')">🎬 Cloudinary Video</button><button class="${b.mediaType==='image'?'on':''}" onclick="brSet('mediaType','image')">🖼 Post Image</button></div>
-<label style="margin-top:14px">${b.mediaType==='video'?T('Cloudinary ভিডিও ডিরেক্ট URL (.mp4 / .webm)','Cloudinary Direct Video URL (.mp4 / .webm)'):T('সরাসরি ইমেজ URL (.png / .jpg / .webp)','Direct Post Image URL (.png / .jpg / .webp)')}</label>
-<input id="br_url" type="url" value="${esc(b.mediaUrl)}" placeholder="${b.mediaType==='video'?'https://res.cloudinary.com/.../video/upload/.../brand.mp4':'https://i.postimg.cc/.../brand-logo.png'}" oninput="brUrlInput(this.value)">
-<p class="br-hint">${b.mediaType==='video'?T('Cloudinary থেকে <b>res.cloudinary.com/.../video/upload/.../*.mp4</b> সরাসরি লিংক ব্যবহার করুন। HTML বা player.cloudinary.com/embed পেজ ব্যবহার করবেন না।','Use a direct Cloudinary asset URL like <b>https://res.cloudinary.com/&lt;cloud&gt;/video/upload/.../brand.mp4</b>. Do not use player.cloudinary.com/embed HTML pages.'):T('সরাসরি ইমেজ ফাইল লিংক (.png/.jpg/.webp, যেমন i.postimg.cc বা Cloudinary /image/upload/) দিন।','Paste a direct HTTPS image file link (.png/.jpg/.webp, e.g. i.postimg.cc/... or Cloudinary /image/upload/...).')}</p>
-<div id="br_prev_wrap" style="margin-top:14px">${brPreviewHtml(b)}</div>
-<div class="bmg2" style="margin-top:16px"><button id="br_save_btn" class="btn" ${canSave?'':'disabled'} onclick="saveBranding()">💾 ${BRANDING?T('আপডেট করুন','Save & Update'):T('সেভ করুন','Save')}</button>${BRANDING?`<button class="btn r" onclick="removeBranding()">${T('মুছে ফেলুন','Remove')}</button>`:''}</div>
-</div>`},
-edit(){const s=SITE,t=TX(),sl=s.slides||DEMO.slides,D=dr(),bl=(b,e)=>T(b,e);
+branding(){
+ const st=brState(),canSave=brCanSaveAll(st);
+ const isLegacy=!!(BRANDING&&!BRANDING.light&&!BRANDING.dark&&BRANDING.mediaUrl);
+ const panel=(theme,icon,title,other,otherLabel)=>{
+  const v=st[theme];
+  return`<div class="card" style="margin-bottom:0">
+   <div class="br-card-hd"><b>${icon} ${title}</b><span class="tag ${v.enabled?'approved':'rejected'}">${v.enabled?T('চালু','Enabled'):T('বন্ধ','Disabled')}</span></div>
+   <label>${T('অবস্থা','Status')}</label>
+   <div class="seg"><button class="${v.enabled?'on':''}" onclick="brSet('${theme}','enabled',true)">${T('চালু','Enabled')}</button><button class="${!v.enabled?'on':''}" onclick="brSet('${theme}','enabled',false)">${T('বন্ধ','Disabled')}</button></div>
+   <label style="margin-top:12px">${T('মিডিয়ার ধরন','Media Type')}</label>
+   <div class="seg"><button class="${v.mediaType==='image'?'on':''}" onclick="brSet('${theme}','mediaType','image')">🖼 ${T('ইমেজ','Image')}</button><button class="${v.mediaType==='video'?'on':''}" onclick="brSet('${theme}','mediaType','video')">🎬 Cloudinary Video</button></div>
+   <label style="margin-top:12px">${v.mediaType==='video'?T('সরাসরি ভিডিও URL (.mp4 / .webm / .m3u8)','Direct Video URL (.mp4 / .webm / .m3u8)'):T('সরাসরি ইমেজ URL (.png / .jpg / .webp)','Direct Image URL (.png / .jpg / .webp)')}</label>
+   <input id="br_url_${theme}" type="url" value="${esc(v.mediaUrl)}" placeholder="${v.mediaType==='video'?'https://res.cloudinary.com/.../video/upload/.../brand.mp4':'https://i.postimg.cc/.../brand-logo.png'}" oninput="brUrlInput('${theme}',this.value)">
+   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+    <button type="button" class="btn s o" onclick="brCopyTheme('${other}','${theme}')">⇄ ${T(otherLabel+' থেকে কপি','Copy from '+otherLabel)}</button>
+    <button type="button" class="btn s o" onclick="brClearTheme('${theme}')">↺ ${T('রিসেট / মুছুন','Reset / Clear')}</button>
+   </div>
+   <div id="br_prev_${theme}" style="margin-top:12px">${brPreviewHtml(theme,v)}</div>
+  </div>`;
+ };
+ return`<h2>${T('POWERED BY ব্র্যান্ডিং (Light ও Dark)','POWERED BY Branding (Light & Dark)')}</h2>
+ <div class="card"><div class="row" style="padding:0;border:0"><div><b>${T('আলাদা থিম-ভিত্তিক ব্র্যান্ডিং','Separate Theme Branding')}</b><br><small class="mu">${BRANDING?.updatedAt?(T('সর্বশেষ আপডেট: ','Last updated: ')+fd(ms(BRANDING.updatedAt))+(BRANDING.updatedBy?' · '+esc(BRANDING.updatedBy):'')):T('এখনো কনফিগার করা হয়নি','Not configured yet')}${isLegacy?' · '+T('লিগ্যাসি কনফিগ (সেভ করলে Light/Dark আলাদা হবে)','Legacy config (will split into Light/Dark on save)'):''}</small></div><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag ${BRANDING?.light?.enabled?'approved':''}">☀ ${BRANDING?.light?.enabled?'ON':'OFF'}</span><span class="tag ${BRANDING?.dark?.enabled?'approved':''}">🌙 ${BRANDING?.dark?.enabled?'ON':'OFF'}</span></div></div>
+ <p class="br-hint">${T('Light Mode এবং Dark Mode-এর জন্য সম্পূর্ণ আলাদা লোগো বা ভিডিও দিন। একটি থিম বন্ধ থাকলে অন্য থিমের মিডিয়া সেখানে দেখাবে না। Firestore rules-এর সাথে সামঞ্জস্য রাখতে টপ-লেভেল ফিল্ড স্বয়ংক্রিয়ভাবে সেভ হয়।','Configure separate logos or videos for Light Mode and Dark Mode. Disabled themes stay hidden without leaking the opposite theme. Top-level legacy fields stay synced automatically for Firestore rules compatibility.')}</p></div>
+ <div class="br-grid">${panel('light','☀',T('Light Mode ব্র্যান্ডিং','Light Mode Branding'),'dark','Dark')}${panel('dark','🌙',T('Dark Mode ব্র্যান্ডিং','Dark Mode Branding'),'light','Light')}</div>
+ <div class="card" style="margin-top:14px"><div class="bmg2"><button id="br_save_btn" class="btn" ${canSave?'':'disabled'} onclick="saveBranding()">💾 ${BRANDING?T('Light ও Dark সেভ করুন','Save Light & Dark Branding'):T('সেভ করুন','Save Branding')}</button>${BRANDING?`<button class="btn r" onclick="removeBranding()">${T('সম্পূর্ণ মুছে ফেলুন','Remove All')}</button>`:''}</div></div>`},
+games(){
+ const stats=aggregateGameStatsFromUsers(USERS);
+ const enCnt=GAMES.filter(g=>g.enabled).length,disCnt=GAMES.length-enCnt;
+ const cats=[...new Set([...GAMES.map(g=>g.category).filter(Boolean)])].sort();
+ const d=GZ_UI.draft,errs=d?gzDraftErrors(d):[],isNew=GZ_UI.editingId==='__new__';
+ const editor=d?`<div class="card" id="gz_editor" style="border-color:var(--g)">
+  <div class="br-card-hd">
+   <b>${isNew?('🎮 '+T('নতুন গেম যোগ করুন','Add New Game')):('✏ '+T('গেম এডিট করুন: ','Edit Game: ')+esc(d.name||d.id))}</b>
+   <button type="button" class="smx" onclick="gzCancel()" aria-label="close">✕</button>
+  </div>
+  <div class="gz-ed-grid">
+   <div>
+    <div class="gz-2col">
+     <div><label>${T('গেমের নাম *','Game Name *')}</label><input id="gz_name" maxlength="80" value="${esc(d.name)}" placeholder="Penalty Shootout Pro" oninput="gzSet('name',this.value)"></div>
+     <div><label>${T('ক্যাটাগরি','Category')}</label><input id="gz_cat" list="gz_cat_list" maxlength="40" value="${esc(d.category)}" placeholder="Sports / Arcade" oninput="gzSet('category',this.value)"><datalist id="gz_cat_list">${GZ_CATEGORIES.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
+    </div>
+    <label style="margin-top:10px">${T('সংক্ষিপ্ত বিবরণ * (কার্ড ও সাবটাইটেল)','Short Description * (card & subtitle)')}</label>
+    <input id="gz_sdesc" maxlength="180" value="${esc(d.shortDescription)}" placeholder="${T('দ্রুতগতির ফুটবল পেনাল্টি চ্যালেঞ্জ','Fast-paced football penalty challenge')}" oninput="gzSet('shortDescription',this.value)">
+    <label style="margin-top:10px">${T('বিস্তারিত বিবরণ (Game Details পেজে দেখাবে)','Full Description (shown on Game Details page)')}</label>
+    <textarea id="gz_fdesc" rows="4" maxlength="3000" placeholder="${T('কন্ট্রোল, নিয়ম এবং গেমের ফিচার লিখুন...','Describe controls, gameplay, and rules...')}" oninput="gzSet('fullDescription',this.value)">${esc(d.fullDescription)}</textarea>
+    <label style="margin-top:10px">${T('গেম URL * (শুধুমাত্র নিরাপদ HTTPS)','Game URL * (strict HTTPS only)')}</label>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+     <input id="gz_url" type="url" style="flex:1;min-width:200px" value="${esc(d.gameUrl)}" placeholder="https://your-game-host.example.com/game/" oninput="gzSet('gameUrl',this.value)">
+     <button id="gz_test_btn" type="button" class="btn s o" ${validateGameUrl(d.gameUrl).ok?'':'disabled'} onclick="gzOpenPreview(GZ_UI.draft.gameUrl,GZ_UI.draft.name,GZ_UI.draft.orientation)">▶ ${T('প্রকাশের আগে টেস্ট','Preview Game')}</button>
+    </div>
+    <div class="gz-2col" style="margin-top:10px">
+     <div><label>${T('আইকন ইমেজ URL (সরাসরি HTTPS)','Game Icon URL (direct HTTPS image)')}</label><input id="gz_icon" type="url" value="${esc(d.iconUrl)}" placeholder="https://i.postimg.cc/.../icon.png" oninput="gzSet('iconUrl',this.value)"></div>
+     <div><label>${T('কভার ইমেজ URL (সরাসরি HTTPS)','Cover Image URL (direct HTTPS image)')}</label><input id="gz_cover" type="url" value="${esc(d.coverUrl)}" placeholder="https://i.postimg.cc/.../cover.jpg" oninput="gzSet('coverUrl',this.value)"></div>
+    </div>
+    <label style="margin-top:10px">${T('ব্যানার ইমেজ URL (ঐচ্ছিক, স্পটলাইট হিরো)','Banner Image URL (optional spotlight hero)')}</label>
+    <input id="gz_banner" type="url" value="${esc(d.bannerUrl)}" placeholder="https://i.postimg.cc/.../banner.jpg" oninput="gzSet('bannerUrl',this.value)">
+    <div class="gz-3col" style="margin-top:10px">
+     <div><label>${T('ওরিয়েন্টেশন','Orientation')}</label><select onchange="gzSet('orientation',this.value)"><option value="auto" ${d.orientation==='auto'?'selected':''}>${T('অটো (Auto)','Auto')}</option><option value="portrait" ${d.orientation==='portrait'?'selected':''}>${T('পোর্ট্রেট (Portrait)','Portrait')}</option><option value="landscape" ${d.orientation==='landscape'?'selected':''}>${T('ল্যান্ডস্কেপ (Landscape)','Landscape')}</option></select></div>
+     <div><label>${T('ভার্সন (ঐচ্ছিক)','Version (optional)')}</label><input id="gz_ver" maxlength="24" value="${esc(d.version)}" placeholder="1.0.0" oninput="gzSet('version',this.value)"></div>
+     <div><label>${T('সাইজ (ঐচ্ছিক)','Size (optional)')}</label><input id="gz_size" maxlength="24" value="${esc(d.size)}" placeholder="14 MB" oninput="gzSet('size',this.value)"></div>
+    </div>
+    <label style="margin-top:10px">${T('স্ট্যাটাস','Status')}</label>
+    <div class="seg" style="max-width:280px"><button type="button" class="${d.enabled?'on':''}" onclick="gzSet('enabled',true)">${T('চালু (Enabled)','Enabled')}</button><button type="button" class="${!d.enabled?'on':''}" onclick="gzSet('enabled',false)">${T('বন্ধ (Disabled)','Disabled')}</button></div>
+    <div class="edit-box" style="margin-top:12px">
+     <b style="font-size:13px">🖼 ${T('স্ক্রিনশট গ্যালারি URL (ঐচ্ছিক, সর্বোচ্চ ১২টি)','Screenshots Gallery URLs (optional, max 12)')}</b>
+     <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+      <input id="gz_shot_in" type="url" style="flex:1;min-width:190px" value="${esc(GZ_UI.shotInput)}" placeholder="https://i.postimg.cc/.../screenshot1.jpg" oninput="GZ_UI.shotInput=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();gzAddShot()}">
+      <button type="button" class="btn s o" onclick="gzAddShot()">+ ${T('যোগ করুন','Add')}</button>
+     </div>
+     <div id="gz_shots_list">${gzShotsHtml(d)}</div>
+    </div>
+    <div id="gz_val_msg" style="margin-top:8px">${errs.length?`<div class="br-err">⚠ ${errs.map(esc).join(' · ')}</div>`:''}</div>
+    <div class="bmg2" style="margin-top:14px">
+     <button type="button" class="btn o" onclick="gzCancel()">${T('বাতিল','Cancel')}</button>
+     <button id="gz_save_btn" type="button" class="btn" ${errs.length||GZ_UI.saving?'disabled':''} onclick="gzSaveDraft()">💾 ${isNew?T('গেম প্রকাশ করুন','Publish Game'):T('পরিবর্তন সেভ করুন','Save Changes')}</button>
+    </div>
+   </div>
+   <div class="gz-prev-sticky">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+     <small class="mu" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase">${T('লাইভ অ্যাপ প্রিভিউ','Live App Preview')}</small>
+     <div style="display:flex;gap:4px">
+      <button type="button" class="btn s ${GZ_UI.previewTab==='hub'?'':'o'}" onclick="gzSetPrev('previewTab','hub')">Hub</button>
+      <button type="button" class="btn s ${GZ_UI.previewTab==='details'?'':'o'}" onclick="gzSetPrev('previewTab','details')">Details</button>
+      <button type="button" class="btn s ${GZ_UI.previewTheme==='dark'?'':'o'}" onclick="gzSetPrev('previewTheme','dark')">🌙</button>
+      <button type="button" class="btn s ${GZ_UI.previewTheme==='light'?'':'o'}" onclick="gzSetPrev('previewTheme','light')">☀</button>
+     </div>
+    </div>
+    <div id="gz_preview_wrap">${gzPreviewHtml(d)}</div>
+    <small class="mu" style="display:block;text-align:center;margin-top:8px;font-size:11px">${T('কোনো ভুয়া রেটিং বা রিভিউ দেখানো হয় না। Android অ্যাপে WebView প্লেয়ারে HTTPS গেম লোড হয়।','No fake ratings or reviews. Android app loads HTTPS games inside a full-screen WebView player.')}</small>
+   </div>
+  </div>
+ </div>`:'';
+ return`<div class="gz-top"><h2 style="margin:0">🎮 ${T('গেম জোন ম্যানেজার','Game Zone Manager')}</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o s" onclick="gzSyncPlays()" ${GAMES.length?'':'disabled'}>↻ ${T('রিয়েল প্লে সিঙ্ক','Sync Real Plays')}</button><button class="btn s" onclick="gzNew()">+ ${T('নতুন গেম','Add New Game')}</button></div></div>
+ <div class="grid">
+  <div class="stat"><small>${T('মোট গেম','Total games')}</small><b>${GAMES.length}</b></div>
+  <div class="stat"><small>${T('চালু আছে','Enabled')}</small><b class="in">${enCnt}</b><small>${T('বন্ধ','Disabled')}: ${disCnt}</small></div>
+  <div class="stat"><small>${T('মোট বাস্তব সেশন','Real play sessions')}</small><b>${stats.totalPlays}</b></div>
+  <div class="stat"><small>${T('মোট খেলার সময়','Total playtime')}</small><b style="color:#38bdf8">${esc(formatAdminPlaytime(stats.totalPlaytimeSec))}</b><small>♡ ${stats.totalBookmarks} ${T('ফেভারিট','favorites')}</small></div>
+ </div>
+ <div class="card" style="margin-top:12px"><small class="mu">${T('Firestore ডকুমেন্ট:','Firestore doc:')} <code>config/games</code> · ${GAMES_META.updatedAt?(T('সর্বশেষ আপডেট: ','Last updated: ')+fd(GAMES_META.updatedAt)+(GAMES_META.updatedBy?' · '+esc(GAMES_META.updatedBy):'')):T('এখনো সেভ করা হয়নি','Not saved yet')} · ${T('প্রতিটি গেম সেভ করলেই Android অ্যাপে রিয়েল-টাইম আপডেট হবে।','Changes sync live to the Android app immediately.')}</small></div>
+ ${editor}
+ <div class="flt">
+  <input id="gz_q" placeholder="${T('গেমের নাম, ক্যাটাগরি বা URL খুঁজুন...','Search game name, category, URL, version...')}" value="${esc(GZ_UI.q)}" oninput="gzSearch(this.value)">
+  <select onchange="gzFilter('status',this.value)"><option value="all" ${GZ_UI.status==='all'?'selected':''}>${T('সব স্ট্যাটাস','All status')}</option><option value="enabled" ${GZ_UI.status==='enabled'?'selected':''}>${T('চালু','Enabled')}</option><option value="disabled" ${GZ_UI.status==='disabled'?'selected':''}>${T('বন্ধ','Disabled')}</option></select>
+  <select onchange="gzFilter('cat',this.value)"><option value="all" ${GZ_UI.cat==='all'?'selected':''}>${T('সব ক্যাটাগরি','All categories')}</option>${cats.map(c=>`<option value="${esc(c)}" ${GZ_UI.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+ </div>
+ <div class="card" id="gz_list">${gzListHtml()}</div>`},
+edit(){const s=SITE,t=TX(),D=dr();
 const two=(id,lb,v,ve,ta,rows)=>`<label>${lb} — বাংলা</label>${ta?`<textarea id="${id}" rows="${rows}">${esc(v)}</textarea>`:`<input id="${id}" value="${esc(v)}">`}<label>${lb} — English</label>${ta?`<textarea id="${id}e" rows="${rows}">${esc(ve)}</textarea>`:`<input id="${id}e" value="${esc(ve)}">`}`;
+const brL=BRANDING?.light?.enabled,brD=BRANDING?.dark?.enabled,brSummary=(brL||brD)?`☀ ${brL?'ON':'OFF'} · 🌙 ${brD?'ON':'OFF'}`:(BRANDING?.enabled?T('চালু (লিগ্যাসি)','Active (legacy)'):T('বন্ধ / কনফিগার করা হয়নি','Disabled / Not configured'));
 return`<h2>${T('কনটেন্ট কাস্টমাইজ','Customise content')}</h2>
-<div class="card"><div class="row" style="padding:0;border:0"><div><b>POWERED BY Branding</b><br><small class="mu">${BRANDING?.enabled?(T('চালু আছে · ','Active · ')+(BRANDING.mediaType==='video'?'Cloudinary Video':'Post Image')):T('বন্ধ / কনফিগার করা হয়নি','Disabled / Not configured')}</small></div><button class="btn s" onclick="go('branding')">${T('ম্যানেজ করুন','Configure')}</button></div></div>
-<div class="card"><h3>${T('স্লাইডশো ছবি (লিংক বসান)','Slideshow images (paste link)')}</h3>${D.slides.map((x,i)=>`<label>${T('ছবি','Image')} ${i+1}</label><div class="row" style="padding:0;border:0"><input style="flex:1" value="${esc(x)}" oninput="sd(${i},this.value);this.parentNode.nextElementSibling.src=this.value"><button class="btn s r" onclick="sd(${i})">✕</button></div><img class="prev" src="${esc(x)}">`).join('')}<br><button class="btn o s" onclick="sd(-1)">+ ${T('নতুন ছবি যোগ করুন','Add image')}</button><p class="mu" style="font-size:13px;margin-top:8px">${T('প্রতি ৩ সেকেন্ডে অটো বদলাবে, মোবাইলে ডানে-বামে সোয়াইপ করা যাবে।','Auto-changes every 3 seconds; swipe left/right on mobile.')}</p></div>
+<div class="card"><div class="row" style="padding:0;border:0"><div><b>POWERED BY Branding (Light / Dark)</b><br><small class="mu">${brSummary}</small></div><button class="btn s" onclick="go('branding')">${T('ম্যানেজ করুন','Configure')}</button></div></div>
+<div class="card"><h3>${T('হিরো ক্যারোসেল (ছবি + Cloudinary ভিডিও)','Hero Carousel (Images + Cloudinary Video)')}</h3>
+<p class="mu" style="font-size:13px;margin-bottom:10px">${T('একই স্লাইডারে ছবি, সরাসরি ভিডিও (.mp4/.webm) এবং Cloudinary player embed URL মিক্স করুন। উপরে-নিচে সাজান; ইমেজ স্লাইডগুলো স্বয়ংক্রিয়ভাবে legacy slides-এ সিঙ্ক হবে।','Mix direct images, direct videos (.mp4/.webm), and Cloudinary player embed URLs. Reorder items anytime; image URLs stay synced to legacy slides automatically.')}</p>
+${D.carouselItems.map((it,i)=>`<div class="ci-card">
+ <div class="ci-bar">
+  <span class="ci-idx">#${i+1}</span>
+  <select style="flex:1;min-width:150px;padding:6px 10px" onchange="ciSet(${i},'type',this.value)">
+   <option value="image" ${it.type==='image'?'selected':''}>🖼 ${T('ইমেজ (Image)','Direct Image')}</option>
+   <option value="video_direct" ${it.type==='video_direct'?'selected':''}>🎬 ${T('ডিরেক্ট ভিডিও (.mp4/.webm)','Direct Video (.mp4/.webm)')}</option>
+   <option value="video_embed" ${it.type==='video_embed'?'selected':''}>▶ ${T('Cloudinary Embed লিংক','Cloudinary Player Embed')}</option>
+  </select>
+  <button type="button" class="btn s o" ${i===0?'disabled':''} onclick="ciMove(${i},-1)" title="Move up">↑</button>
+  <button type="button" class="btn s o" ${i===D.carouselItems.length-1?'disabled':''} onclick="ciMove(${i},1)" title="Move down">↓</button>
+  <button type="button" class="btn s r" onclick="ciDel(${i})" title="Remove">✕</button>
+ </div>
+ <input value="${esc(it.url)}" placeholder="${it.type==='video_embed'?'https://player.cloudinary.com/embed/?cloud_name=...&public_id=... (or paste iframe)':it.type==='video_direct'?'https://res.cloudinary.com/.../video/upload/.../hero.mp4':'https://i.postimg.cc/.../hero.jpg'}" oninput="ciUrl(${i},this.value)">
+ <div id="ci_prev_${i}" style="margin-top:6px">${ciPreviewHtml(it)}</div>
+</div>`).join('')||`<p class="mu" style="margin-bottom:10px">${T('কোনো ক্যারোসেল আইটেম নেই','No carousel items yet')}</p>`}
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+ <button type="button" class="btn o s" onclick="ciAdd('image')">+ 🖼 ${T('ছবি যোগ','Add Image')}</button>
+ <button type="button" class="btn o s" onclick="ciAdd('video_direct')">+ 🎬 ${T('ডিরেক্ট ভিডিও','Add Direct Video')}</button>
+ <button type="button" class="btn o s" onclick="ciAdd('video_embed')">+ ▶ ${T('Cloudinary Embed','Add Embed Video')}</button>
+</div></div>
 <div class="card"><h3>${T('হোম পেজের লেখা (বাংলা + English)','Home page text (Bangla + English)')}</h3>${two('t_h1',T('হেডলাইন','Headline'),t.h1,t.h1e||'',0)}${two('t_hp',T('সাব টেক্সট','Sub text'),t.hp,t.hpe||'',1,3)}${two('t_feat',T('হাইলাইট (৪টি, প্রতি লাইনে একটা)','Highlights (4, one per line)'),t.feat.join('\n'),(t.feate||[]).join('\n'),1,4)}${two('t_fac',T('সুবিধাসমূহ (৮টি, প্রতি লাইনে একটা)','Facilities (8, one per line)'),t.fac.join('\n'),(t.face||[]).join('\n'),1,8)}</div>
 <div class="card"><h3>${T('যোগাযোগ ও লোগো','Contact & logo')}</h3><label>Logo</label><input id="c_logo" value="${esc(s.logo||DEMO.logo)}"><label>${T('ফোন','Phone')}</label><input id="c_tel" value="${esc(s.tel||DEMO.tel)}"><label>${T('ফুটারের যোগাযোগ নম্বর (প্রতি লাইনে একটা, ফাঁকা = উপরের ফোন)','Footer contact numbers (one per line, empty = phone above)')}</label><textarea id="c_ftn" rows="3">${esc((s.ftn||[]).join('\n'))}</textarea><label>WhatsApp (880...)</label><input id="c_wa" value="${esc(s.wa||DEMO.wa)}"><label>${T('ঠিকানা (ম্যাপ)','Address (map)')}</label><input id="c_map" value="${esc(s.map||DEMO.map)}"></div>
 ${lst('sports',T('খেলা ও বেস প্রাইস','Sports & base price'),D.sports)}${lst('addons',T('অ্যাড-অন (এক্সট্রা সার্ভিস)','Add-ons (extras)'),D.addons)}
@@ -603,28 +1570,22 @@ events(){const regs=USERS.flatMap(u=>(u.rg||[]).map(eid=>{const ev=EVS.find(x=>x
 const rCard=`<div class="card" style="margin-top:14px"><div class="row" style="padding-top:0"><h3>${T('টুর্নামেন্ট রেজিস্ট্রেশন রিকোয়েস্ট','Tournament registration requests')}</h3><button class="btn s" onclick="go('tournReqs')">${T('সব রিকোয়েস্ট ম্যানেজ','Manage Requests')} (${TOURN_REGS.length})</button></div>${regs.map(({u,eid,ev,st})=>{const en=ev?(lang()==='bn'?ev.n:(ev.ne||ev.n)):eid;return`<div class="row"><div><b>${esc(u.name||u.email||u.id)}</b> <span class="tag ${st==='approved'?'approved':st==='rejected'?'rejected':'pending'}">${esc(st)}</span><br><small>${esc(en)}${u.email?' · '+esc(u.email):''}</small></div><div class="bka">${st!=='approved'?`<button class="btn s" onclick="setTournamentEntry('${esc(u.id)}','${esc(eid)}','approved')">${T('অ্যাপ্রুভ','Approve')}</button>`:''}<button class="btn s r" onclick="setTournamentEntry('${esc(u.id)}','${esc(eid)}','rejected')">${T('রিজেক্ট','Reject')}</button></div></div>`}).join('')||`<p class="mu">${T('কোনো রেজিস্ট্রেশন নেই','No tournament registrations yet')}</p>`}</div>`;
 return mgr('events',T('টুর্নামেন্ট','Tournaments'),EVS,[['n',T('নাম (বাংলা)','Name (Bangla)')],['ne','Name (English)'],['sp','Sport key ('+SPORTS().map(x=>x.k).join('/')+')'],['date',T('তারিখ','Date'),'date'],['hr',T('ঘণ্টা (0-23)','Hour (0-23)'),'number'],['fee',T('ফি','Fee'),'number'],['spots',T('সিট','Spots'),'number']])+rCard},
 tournReqs(){
- const L=filterRegList(TOURN_REGS,TR_Q,TR_ST,TR_DT,Date.now(),false);
+ const actCnt=TOURN_REGS.filter(r=>!r.archived).length,archCnt=TOURN_REGS.filter(r=>!!r.archived).length;
  const tabs=[['all','সব','All'],['pending','অপেক্ষমাণ','Pending'],['submitted','পেমেন্ট জমা','Payment submitted'],['verified','ভেরিফায়েড','Verified'],['approved','অ্যাপ্রুভড','Approved'],['rejected','রিজেক্টেড','Rejected']];
- return`<h2>${T('টুর্নামেন্ট রেজিস্ট্রেশন রিকোয়েস্ট','Tournament Registration Requests')}</h2>
- <div class="flt"><input placeholder="${T('নাম, ইমেইল, দল বা TXID খুঁজুন...','Search player, email, team or TXID...')}" value="${esc(TR_Q)}" oninput="TR_Q=this.value;draw()"><select onchange="TR_DT=this.value;draw()"><option value="all" ${TR_DT==='all'?'selected':''}>${T('সব সময়','All time')}</option><option value="today" ${TR_DT==='today'?'selected':''}>${T('আজ','Today')}</option><option value="7d" ${TR_DT==='7d'?'selected':''}>${T('গত ৭ দিন','Last 7 days')}</option><option value="30d" ${TR_DT==='30d'?'selected':''}>${T('গত ৩০ দিন','Last 30 days')}</option></select></div>
+ return`<h2>${T('টুর্নামেন্ট রেজিস্ট্রেশন ম্যানেজমেন্ট','Tournament Registrations Management')}</h2>
+ <div class="arch-bar"><div class="seg"><button class="${TR_ARCH==='active'?'on':''}" onclick="TR_ARCH='active';draw()">${T('সক্রিয়','Active')} (${actCnt})</button><button class="${TR_ARCH==='archived'?'on':''}" onclick="TR_ARCH='archived';draw()">${T('আর্কাইভড','Archived')} (${archCnt})</button></div><small class="mu">${T('পেন্ডিং ও অ্যাপ্রুভড উভয় অংশগ্রহণকারী এডিট, রিমুভ ও আর্কাইভ করুন','Edit, remove, and archive both pending and approved participants')}</small></div>
+ <div class="flt"><input id="tr_q" placeholder="${T('নাম, ইমেইল, ফোন, দল বা TXID খুঁজুন...','Search player, email, phone, team or TXID...')}" value="${esc(TR_Q)}" oninput="trSearch(this.value)"><select onchange="TR_DT=this.value;draw()"><option value="all" ${TR_DT==='all'?'selected':''}>${T('সব সময়','All time')}</option><option value="today" ${TR_DT==='today'?'selected':''}>${T('আজ','Today')}</option><option value="7d" ${TR_DT==='7d'?'selected':''}>${T('গত ৭ দিন','Last 7 days')}</option><option value="30d" ${TR_DT==='30d'?'selected':''}>${T('গত ৩০ দিন','Last 30 days')}</option></select></div>
  <div class="tabs">${tabs.map(([k,b,e])=>`<button class="${TR_ST===k?'on':''}" onclick="TR_ST='${k}';draw()">${T(b,e)}</button>`).join('')}</div>
- <div class="card">${L.map(r=>{
-  const ap=r.approvalStatus||'pending',ps=r.paymentStatus||'unpaid',canApp=canApproveReg(r);
-  const idq=`'tournament','${esc(r.id)}'`;
-  return`<div class="row"><div><b>${esc(r.userName||r.userEmail||r.uid)}</b> · <span class="in">${esc(r.tournamentName||r.tournamentId)}</span><br><small>${esc(r.teamName||'—')} (${+r.playerCount||1}) · ${esc(r.userPhone||'—')} · ${(+r.amount||0)>0?'৳'+r.amount:T('ফ্রি','Free')}${r.paymentMethod?' · '+esc(r.paymentMethod):''}${r.transactionId?' · TXID: '+esc(r.transactionId):''}</small><br><small class="mu">#${esc(r.id)} · ${fd(ms(r.createdAt))}</small>${r.rejectionReason?`<br><small class="out">${T('কারণ','Reason')}: ${esc(r.rejectionReason)}</small>`:''}</div><div class="bka"><span class="tag ${ap}">${esc(ap)}</span>${(+r.amount||0)>0?`<span class="tag ${ps}">${esc(ps)}</span>`:''}${ap==='pending'&&(+r.amount||0)>0&&ps!=='verified'?`<button class="btn s" onclick="verifyRegPayment(${idq},'verified')">${T('পেমেন্ট ভেরিফাই','Verify Pay')}</button>`:''}${ap==='pending'?`<button class="btn s" ${canApp?'':'disabled'} onclick="approveRegistration(${idq})">${T('অ্যাপ্রুভ','Approve')}</button><button class="btn s r" onclick="openRegModal(${idq})">${T('রিজেক্ট','Reject')}</button>`:''}<button class="btn s o" onclick="openRegModal(${idq})">${T('বিস্তারিত','Details')}</button></div></div>`;
- }).join('')||`<p class="mu">${T('কোনো রিকোয়েস্ট পাওয়া যায়নি','No tournament requests found')}</p>`}</div>`;
+ <div class="card" id="tr_list">${trRowsHtml()}</div>`;
 },
 memReqs(){
- const now=Date.now(),L=filterRegList(MEM_REQS,MR_Q,MR_ST,MR_DT,now,true);
+ const actCnt=MEM_REQS.filter(r=>!r.archived).length,archCnt=MEM_REQS.filter(r=>!!r.archived).length;
  const tabs=[['all','সব','All'],['pending','অপেক্ষমাণ','Pending'],['submitted','পেমেন্ট জমা','Payment submitted'],['verified','ভেরিফায়েড','Verified'],['approved','সক্রিয়','Active'],['expired','মেয়াদ শেষ','Expired'],['rejected','রিজেক্টেড','Rejected']];
- return`<h2>${T('মেম্বারশিপ রিকোয়েস্ট','Membership Requests')}</h2>
- <div class="flt"><input placeholder="${T('নাম, ইমেইল, প্ল্যান বা TXID খুঁজুন...','Search user, email, plan or TXID...')}" value="${esc(MR_Q)}" oninput="MR_Q=this.value;draw()"><select onchange="MR_DT=this.value;draw()"><option value="all" ${MR_DT==='all'?'selected':''}>${T('সব সময়','All time')}</option><option value="today" ${MR_DT==='today'?'selected':''}>${T('আজ','Today')}</option><option value="7d" ${MR_DT==='7d'?'selected':''}>${T('গত ৭ দিন','Last 7 days')}</option><option value="30d" ${MR_DT==='30d'?'selected':''}>${T('গত ৩০ দিন','Last 30 days')}</option></select></div>
+ return`<h2>${T('মেম্বারশিপ ম্যানেজমেন্ট','Membership Management')}</h2>
+ <div class="arch-bar"><div class="seg"><button class="${MR_ARCH==='active'?'on':''}" onclick="MR_ARCH='active';draw()">${T('সক্রিয়','Active')} (${actCnt})</button><button class="${MR_ARCH==='archived'?'on':''}" onclick="MR_ARCH='archived';draw()">${T('আর্কাইভড','Archived')} (${archCnt})</button></div><small class="mu">${T('পেন্ডিং ও অ্যাপ্রুভড মেম্বারশিপ এডিট, মেয়াদ বাড়ানো, বাতিল ও আর্কাইভ করুন','Edit, extend expiry, revoke, and archive pending and approved memberships')}</small></div>
+ <div class="flt"><input id="mr_q" placeholder="${T('নাম, ইমেইল, ফোন, প্ল্যান বা TXID খুঁজুন...','Search user, email, phone, plan or TXID...')}" value="${esc(MR_Q)}" oninput="mrSearch(this.value)"><select onchange="MR_DT=this.value;draw()"><option value="all" ${MR_DT==='all'?'selected':''}>${T('সব সময়','All time')}</option><option value="today" ${MR_DT==='today'?'selected':''}>${T('আজ','Today')}</option><option value="7d" ${MR_DT==='7d'?'selected':''}>${T('গত ৭ দিন','Last 7 days')}</option><option value="30d" ${MR_DT==='30d'?'selected':''}>${T('গত ৩০ দিন','Last 30 days')}</option></select></div>
  <div class="tabs">${tabs.map(([k,b,e])=>`<button class="${MR_ST===k?'on':''}" onclick="MR_ST='${k}';draw()">${T(b,e)}</button>`).join('')}</div>
- <div class="card">${L.map(r=>{
-  const ap=effectiveMemApproval(r,now),ps=r.paymentStatus||'unpaid',canApp=canApproveReg(r);
-  const idq=`'membership','${esc(r.id)}'`;
-  return`<div class="row"><div><b>${esc(r.userName||r.userEmail||r.uid)}</b> · <span class="in">${esc(r.planName||r.planId)}</span> (${+r.discountPct||0}% off)<br><small>${esc(r.userPhone||'—')} · ৳${+r.amount||0} · ${+r.durationDays||30}d${r.paymentMethod?' · '+esc(r.paymentMethod):''}${r.transactionId?' · TXID: '+esc(r.transactionId):''}</small><br><small class="mu">#${esc(r.id)} · ${fd(ms(r.createdAt))}${ms(r.membershipExpiryDate)?' · '+T('মেয়াদ শেষ','Expires')+': '+fd(ms(r.membershipExpiryDate)):''}</small>${r.rejectionReason?`<br><small class="out">${T('কারণ','Reason')}: ${esc(r.rejectionReason)}</small>`:''}</div><div class="bka"><span class="tag ${ap==='expired'?'rejected':ap}">${esc(ap)}</span>${(+r.amount||0)>0?`<span class="tag ${ps}">${esc(ps)}</span>`:''}${r.approvalStatus==='pending'&&(+r.amount||0)>0&&ps!=='verified'?`<button class="btn s" onclick="verifyRegPayment(${idq},'verified')">${T('পেমেন্ট ভেরিফাই','Verify Pay')}</button>`:''}${r.approvalStatus==='pending'?`<button class="btn s" ${canApp?'':'disabled'} onclick="approveRegistration(${idq})">${T('অ্যাপ্রুভ','Approve')}</button><button class="btn s r" onclick="openRegModal(${idq})">${T('রিজেক্ট','Reject')}</button>`:''}<button class="btn s o" onclick="openRegModal(${idq})">${T('বিস্তারিত','Details')}</button></div></div>`;
- }).join('')||`<p class="mu">${T('কোনো রিকোয়েস্ট পাওয়া যায়নি','No membership requests found')}</p>`}</div>`;
+ <div class="card" id="mr_list">${mrRowsHtml()}</div>`;
 },
 pay(){const P=PPd(),sel=(id,v)=>`<select id="${id}"><option value="1" ${v?'selected':''}>${T('চালু','On')}</option><option value="0" ${v?'':'selected'}>${T('বন্ধ','Off')}</option></select>`;
 return`<h2>${T('পেমেন্ট নম্বর','Payment numbers')}</h2><div class="card">${['bkash','nagad','upay','rocket'].map(k=>`<label>${k}</label><input id="p_${k}" value="${esc(PAY[k]||'01892002275')}">`).join('')}<br><br><button class="btn" onclick="savePay()">${T('সেভ','Save')}</button></div>
@@ -637,20 +1598,60 @@ ${SPORTS().map(s=>`<label>${sn(s.k)}</label><input id="pp_sp_${s.k}" type="numbe
 <label>${T('হোল্ডের সময় (মিনিট)','Hold time (minutes)')}</label><input id="pp_holdMin" type="number" min="1" value="${P.holdMin}">
 <label>${T('রিফান্ডযোগ্য বাতিলের সময় (খেলার কত ঘণ্টা আগে)','Refundable cancel window (hours before game)')}</label><input id="pp_refundHrs" type="number" min="0" value="${P.refundHrs}">
 <p class="mu" style="font-size:13px;margin:10px 0 0">${T('এর কম সময় আগে বাতিল করলে জমা টাকা ফেরত হবে না।','Cancelling later than this means the deposit is not refunded.')}</p><br><button class="btn" onclick="savePolicy()">${T('সেভ','Save')}</button></div>`},
-notify(){const opts=USERS.map(u=>`<option value="${esc(u.id)}">${esc(u.name||u.email||u.id)}${u.email?' · '+esc(u.email):''}</option>`).join('');
-return `<h2>${T('অ্যাপ নোটিফিকেশন','App notifications')}</h2>
-<div class="card"><p class="mu" style="margin-bottom:12px">${T('এখান থেকে Android অ্যাপে সরাসরি OneSignal push notification পাঠাতে পারবেন।','Send native OneSignal push notifications directly to the Android app from here.')}</p>
-<label>${T('কাকে পাঠাবেন','Send to')}</label><select id="nt_target" onchange="document.getElementById('nt_user_wrap').style.display=this.value==='user'?'block':'none'"><option value="all">${T('সব অ্যাপ ইউজার','All app users')}</option><option value="announcements">${T('শুধু announcement subscriber','Announcement subscribers only')}</option><option value="user">${T('একজন নির্দিষ্ট ইউজার','One specific user')}</option></select>
-<div id="nt_user_wrap" style="display:none"><label>${T('ইউজার নির্বাচন','Select user')}</label><select id="nt_uid"><option value="">${T('ইউজার বাছাই করুন','Choose a user')}</option>${opts}</select></div>
-<label>${T('নোটিফিকেশনের ধরন','Notification category')}</label><select id="nt_category"><option value="announcement">Announcement</option><option value="booking">Booking</option><option value="payment">Payment</option><option value="support">Support</option><option value="tournament">Tournament</option><option value="membership">Membership</option></select>
-<label>${T('শিরোনাম','Title')}</label><input id="nt_title" maxlength="90" placeholder="${T('Green Turf থেকে নতুন আপডেট','New update from Green Turf')}">
-<label>${T('মেসেজ','Message')}</label><textarea id="nt_body" rows="4" maxlength="500" placeholder="${T('আপনার নোটিফিকেশনের লেখা লিখুন...','Write your notification message...')}"></textarea>
-<br><button class="btn" style="width:100%;padding:14px" onclick="sendNativeNotification()">🔔 ${T('Android অ্যাপে পাঠান','Send to Android app')}</button>
-<p class="mu" id="nt_status" style="font-size:13px;margin-top:10px">${T('পাঠানোর আগে শিরোনাম ও মেসেজ লিখুন।','Enter a title and message before sending.')}</p></div>`},
+notify(){
+ const s=NT_STATE,selU=s.target==='user'?USERS.find(u=>u.id===s.uid):null;
+ const hist=loadNtHistory();
+ const cats=[['announcement','Announcement'],['booking','Booking'],['payment','Payment'],['tournament','Tournament'],['membership','Membership'],['support','Support']];
+ const routes=[['auto',T('অটো (ক্যাটাগরি অনুযায়ী)','Auto (by category)')],['home','Home (/home)'],['book','Book (/book)'],['events','Tournaments (/events)'],['plans','Memberships (/plans)'],['profile','Profile (/profile)'],['help','Help (/help)'],['settings','Settings (/settings)']];
+ return`<h2>${T('কাস্টম অ্যাপ নোটিফিকেশন','Custom Push Notifications')}</h2>
+ <div class="nt-layout">
+  <div class="card" style="margin-bottom:0">
+   <p class="mu" style="font-size:13px;margin-bottom:10px">${T('OneSignal Cloudflare Worker দিয়ে সব ইউজার বা নির্দিষ্ট একজন ইউজারকে রিয়েল-টাইম পুশ নোটিফিকেশন পাঠান।','Send real-time OneSignal push notifications to all users or a specific user via the existing Cloudflare Worker.')}</p>
+   <label>${T('প্রাপক নির্বাচন','Target Audience')}</label>
+   <div class="seg">
+    <button type="button" class="${s.target==='all'?'on':''}" onclick="ntSet('target','all')">📣 ${T('সব ইউজার','All Users')}</button>
+    <button type="button" class="${s.target==='announcements'?'on':''}" onclick="ntSet('target','announcements')">📢 ${T('অ্যানাউন্সমেন্ট','Announcements')}</button>
+    <button type="button" class="${s.target==='user'?'on':''}" onclick="ntSet('target','user')">👤 ${T('নির্দিষ্ট ইউজার','Specific User')}</button>
+   </div>
+   ${s.target==='user'?`<div style="margin-top:10px">
+    <label>${T('ইউজার খুঁজুন (নাম, ইমেইল, ফোন বা UID)','Search User (name, email, phone, or UID)')}</label>
+    ${selU?`<div class="nt-uchip"><div><b>${esc(selU.name||selU.email||selU.id)}</b><br><small class="mu">${esc([selU.email,selU.phone,selU.id].filter(Boolean).join(' · '))}</small></div><button type="button" class="btn s o" onclick="ntClearUser()">✕ ${T('বদলান','Change')}</button></div>`:''}
+    <input id="nt_user_q" style="margin-top:6px" placeholder="${T('নাম, ইমেইল, ফোন, @username বা UID লিখুন...','Type name, email, phone, @username, or UID...')}" value="${esc(s.userQuery)}" oninput="ntUserSearch(this.value)">
+    <div id="nt_user_results">${ntUserResultsHtml()}</div>
+   </div>`:''}
+   <div class="edit-grid" style="margin-top:10px">
+    <div><label>${T('ক্যাটাগরি','Category')}</label><select id="nt_category" onchange="ntSet('category',this.value)">${cats.map(([k,n])=>`<option value="${k}" ${s.category===k?'selected':''}>${n}</option>`).join('')}</select></div>
+    <div><label>${T('ট্যাপ করলে কোন পেজ খুলবে','Target Route')}</label><select id="nt_route" onchange="ntSet('route',this.value)">${routes.map(([k,n])=>`<option value="${k}" ${s.route===k?'selected':''}>${n}</option>`).join('')}</select></div>
+   </div>
+   <label>${T('শিরোনাম','Title')} <span class="nt-cnt" id="nt_tc">${s.title.length}/90</span></label>
+   <input id="nt_title" maxlength="90" value="${esc(s.title)}" placeholder="${T('Green Turf থেকে নতুন আপডেট','New update from Green Turf')}" oninput="ntSet('title',this.value)">
+   <label>${T('মেসেজ','Message')} <span class="nt-cnt" id="nt_bc">${s.body.length}/500</span></label>
+   <textarea id="nt_body" rows="4" maxlength="500" placeholder="${T('আপনার নোটিফিকেশনের লেখা লিখুন...','Write your notification message...')}" oninput="ntSet('body',this.value)">${esc(s.body)}</textarea>
+   <label>${T('ঐচ্ছিক ইমেজ URL (HTTPS direct image)','Optional Image URL (HTTPS direct image)')}</label>
+   <input id="nt_img" type="url" value="${esc(s.imageUrl)}" placeholder="https://i.postimg.cc/.../banner.jpg" oninput="ntSet('imageUrl',this.value)">
+   <button id="nt_send_btn" class="btn" style="width:100%;padding:14px;margin-top:14px" ${NT_SENDING?'disabled':''} onclick="requestSendNotification()">🔔 ${NT_SENDING?T('পাঠানো হচ্ছে...','Sending...'):T('রিভিউ ও পাঠান','Review & Send Notification')}</button>
+   <p class="mu" id="nt_status" style="font-size:13px;margin-top:10px">${esc(NT_LAST_STATUS||T('পাঠানোর আগে শিরোনাম ও মেসেজ লিখুন; কনফার্মেশন পপআপ দেখাবে।','Enter a title and message; a confirmation modal will verify before sending.'))}</p>
+  </div>
+  <div>
+   <div id="nt_preview_wrap">${ntPreviewHtml()}</div>
+   <div class="card" style="margin-top:14px">
+    <div class="row" style="padding-top:0"><h3>${T('সাম্প্রতিক ডিসপ্যাচ হিস্ট্রি','Recent Dispatch History')} (${hist.length})</h3>${hist.length?`<button type="button" class="btn s o" onclick="ntClearHistory()">${T('মুছুন','Clear')}</button>`:''}</div>
+    <div class="nt-info">ℹ ${T('এই হিস্ট্রি শুধুমাত্র এই ব্রাউজারে (localStorage) সংরক্ষিত আছে — Firestore rules-এ আলাদা /notifications কালেকশন নেই। পুশ নোটিফিকেশন লাইভ OneSignal Cloudflare Worker দিয়ে পাঠানো হয়।','History is saved locally in this browser (localStorage) because existing Firestore rules do not define a shared /notifications collection. Live delivery runs through the OneSignal Cloudflare Worker.')}</div>
+    ${ntHistoryHtml()}
+   </div>
+  </div>
+ </div>`},
 set(){const sg=(v,cur,fn,l)=>`<div class="seg">${l.map(([k,n])=>`<button class="${cur===k?'on':''}" onclick="${fn}('${k}')">${n}</button>`).join('')}</div>`;
 return`<h2>${T('সেটিংস','Settings')}</h2><div class="card"><h3>${T('থিম','Theme')}</h3>${sg(0,TH,'setTh',[['system',T('ডিভাইস অনুযায়ী','Device')],['dark',T('ডার্ক','Dark')],['light',T('লাইট','Light')]])}</div><div class="card"><h3>${T('ভাষা','Language')}</h3>${sg(0,LG,'setLg',[['system',T('ডিভাইস অনুযায়ী','Device')],['bn','বাংলা'],['en','English']])}</div>`}};
 const DEFSOC=[{t:'wa',u:''},{t:'call',u:''},{t:'dir',u:''}];
-const dr=()=>DR||(DR={slides:JSON.parse(JSON.stringify((SITE.slides&&SITE.slides.length?SITE.slides:DEMO.slides))),soc:JSON.parse(JSON.stringify(SITE.soc&&SITE.soc.length?SITE.soc:DEFSOC)),sports:JSON.parse(JSON.stringify(SPORTS())),addons:JSON.parse(JSON.stringify(ADDONS())),fields:JSON.parse(JSON.stringify(SITE.fields||[]))});
+const dr=()=>DR||(DR={
+ slides:JSON.parse(JSON.stringify((SITE.slides&&SITE.slides.length?SITE.slides:DEMO.slides))),
+ carouselItems:JSON.parse(JSON.stringify(normalizeCarouselItems(SITE.carouselItems,SITE.slides&&SITE.slides.length?SITE.slides:DEMO.slides).carouselItems)),
+ soc:JSON.parse(JSON.stringify(SITE.soc&&SITE.soc.length?SITE.soc:DEFSOC)),
+ sports:JSON.parse(JSON.stringify(SPORTS())),
+ addons:JSON.parse(JSON.stringify(ADDONS())),
+ fields:JSON.parse(JSON.stringify(SITE.fields||[]))
+});
 const lst=(key,title,arr)=>`<div class="card"><h3>${title}</h3>${arr.map((x,i)=>`<div class="row"><input style="flex:2" value="${esc(x.n)}" placeholder="বাংলা" onchange="li('${key}',${i},'n',this.value)"><input style="flex:2" value="${esc(x.e||'')}" placeholder="English" onchange="li('${key}',${i},'e',this.value)"><input style="flex:1" type="number" value="${x.p}" onchange="li('${key}',${i},'p',+this.value)"><button class="btn s r" onclick="li('${key}',${i})">✕</button></div>${key==='sports'?`<div class="row" style="padding-top:0"><input style="flex:1 1 100%" placeholder="${T('পোস্ট ইমেজ লিংক','Post image link')}" value="${esc(x.img||'')}" onchange="li('${key}',${i},'img',this.value)"><input style="flex:1" placeholder="${T('বিবরণ (বাংলা)','Description (Bangla)')}" value="${esc(x.ds||'')}" onchange="li('${key}',${i},'ds',this.value)"><input style="flex:1" placeholder="Description (English)" value="${esc(x.dse||'')}" onchange="li('${key}',${i},'dse',this.value)"><input style="flex:1" placeholder="${T('দামের নিচের লেখা (বাংলা)','Price note (Bangla)')}" value="${esc(x.nt||'')}" onchange="li('${key}',${i},'nt',this.value)"><input style="flex:1" placeholder="Price note (English)" value="${esc(x.nte||'')}" onchange="li('${key}',${i},'nte',this.value)"></div><hr style="border:0;border-top:1px dashed var(--ln);margin:4px 0 10px">`:''}`).join('')}<br><button class="btn o s" onclick="li('${key}',-1)">+ ${T('নতুন','New')}</button></div>`;
 function mgr(col,title,list,f){const D=DRM[col],all=[...list.map(x=>D[x.id]||x),...Object.values(D).filter(x=>x.id.startsWith('new'))];const seed=!all.length?`<div class="card"><p class="mu">${T('এখনো কিছু নেই। ইউজার সাইটের ডেমো ডেটা লোড করে এডিট করুন।','Nothing yet. Load the user-site demo data to edit it.')}</p><br><button class="btn" onclick="seedDemo('${col}')">${T('ডেমো ডেটা লোড করুন','Load demo data')}</button></div>`:'';
 return`<h2>${title}</h2>${seed}${all.map(x=>`<div class="card">${f.map(([k,n,t])=>`<label>${n}</label><input type="${t||'text'}" value="${esc(Array.isArray(x[k])?x[k].join(', '):x[k])}" onchange="upd('${col}','${x.id}','${k}',this.value,'${t||''}')">`).join('')}<br><br><button class="btn s r" onclick="del('${col}','${x.id}')">${T('ডিলিট','Delete')}</button></div>`).join('')}<button class="btn o" onclick="addDoc2('${col}')">+ ${T('নতুন যোগ করুন','Add new')}</button> <button class="btn" onclick="saveM('${col}')">💾 ${T('সেভ করুন','Save')}</button>`}
@@ -660,6 +1661,11 @@ window.lv=(k,v)=>{lvd()[k]=v;if(k==='on'||k==='st')draw()};
 window.saveLive=async()=>{const L=lvd();if(!+L.st)return toast(T('শুরুর সময় দিন','Set the start time'));if(!L.cA&&!L.cB)return toast(T('ক্লাবের নাম দিন','Enter club names'));if(await ok(setDoc(doc(db,'config','site'),{live:{...L,on:L.on?1:0,st:+L.st,du:+L.du||90,fin:+L.fin||0}},{merge:true})))LVD=null};
 window.clearLive=async()=>{if(!confirm(T('লাইভ ম্যাচ মুছবেন?','Clear the live match?')))return;if(await ok(setDoc(doc(db,'config','site'),{live:deleteField()},{merge:true})))LVD=null};
 window.sd=(i,v)=>{const a=dr().slides;DRD=1;if(i===-1)a.push('');else if(v!==undefined)a[i]=v;else a.splice(i,1);if(i===-1||v===undefined)draw()};
+window.ciAdd=type=>{const a=dr().carouselItems;DRD=1;a.push({id:'c_'+Date.now()+'_'+a.length,type:normalizeCarouselType(type),url:''});draw()};
+window.ciDel=i=>{const a=dr().carouselItems;DRD=1;a.splice(i,1);draw()};
+window.ciMove=(i,dir)=>{const a=dr().carouselItems,j=i+dir;if(j<0||j>=a.length)return;DRD=1;[a[i],a[j]]=[a[j],a[i]];draw()};
+window.ciSet=(i,k,v)=>{const a=dr().carouselItems;if(!a[i])return;DRD=1;a[i][k]=k==='type'?normalizeCarouselType(v):v;draw()};
+window.ciUrl=(i,v)=>{const a=dr().carouselItems;if(!a[i])return;DRD=1;a[i].url=extractIframeSrc(v);const p=$('#ci_prev_'+i);if(p)p.innerHTML=ciPreviewHtml(a[i])};
 window.so=(i,k,v)=>{const a=dr().soc;DRD=1;if(i===-1)a.push({t:'facebook',u:''});else if(k)a[i][k]=v;else a.splice(i,1);if(i===-1||!k)draw()};
 
 const supList=()=>[...CHATS].sort((x,y)=>(y.ts||0)-(x.ts||0)).map(c=>`<button class="supc ${c.id===SUPID?'on':''}" onclick="supOpen('${esc(c.id)}')"><b>${esc(c.n||c.e||c.id.slice(0,8))}${c.id.startsWith('g_')?' <span class="tag">Guest</span>':''}</b>${unr(c)?`<i class="supb">${unr(c)>99?'99+':unr(c)}</i>`:''}<small>${c.lf==='a'?T('আপনি: ','You: '):''}${esc(c.last||'')}</small><em>${fd(c.ts)}</em></button>`).join('')||`<p class="mu" style="padding:14px">${T('এখনো কোনো মেসেজ নেই','No messages yet')}</p>`;
@@ -796,16 +1802,82 @@ w.set(doc(db,'users','admin','bookings',bid),{id:bid,u:'offline',sp,ds:day,hrs:f
 if(!n)return toast(T('কোনো পরিবর্তন নেই','Nothing to change'));
 if(await ok(w.commit()))smClose()};
 const ln=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
-window.saveContent=async()=>{const D=dr(),g=i=>$('#'+i).value;const r=await ok(setDoc(doc(db,'config','site'),{slides:D.slides.map(x=>String(x).trim()).filter(Boolean),texts:{...Object.fromEntries(['secSp','secSpS','ftD','contact','locTxt','hours','cpr'].flatMap(k=>[[k,g('t_'+k)],[k+'e',g('t_'+k+'e')]])),h1:g('t_h1'),h1e:g('t_h1e'),hp:g('t_hp'),hpe:g('t_hpe'),feat:ln('#t_feat'),feate:ln('#t_feate'),fac:ln('#t_fac'),face:ln('#t_face')},logo:g('c_logo').trim(),tel:g('c_tel').trim(),ftn:ln('#c_ftn'),wa:g('c_wa').trim(),map:g('c_map').trim(),sports:D.sports,addons:D.addons,fields:D.fields.filter(f=>f.k),soc:D.soc.filter(s=>s.t)},{merge:true}));if(r){DRD=0;DR=null}};
+window.saveContent=async()=>{
+ const D=dr(),g=i=>$('#'+i).value;
+ for(let i=0;i<D.carouselItems.length;i++){
+  const it=D.carouselItems[i],clean=extractIframeSrc(it.url);
+  if(!clean)continue;
+  const v=validateCarouselMediaUrl(it.type,clean);
+  if(!v.ok){toast(`Carousel #${i+1}: ${v.reason}`);return}
+ }
+ const norm=normalizeCarouselItems(D.carouselItems,[]);
+ const syncedSlides=norm.slides.length?norm.slides:(D.carouselItems.length?[]:(SITE.slides||DEMO.slides));
+ const r=await ok(setDoc(doc(db,'config','site'),{
+  carouselItems:norm.carouselItems,
+  slides:syncedSlides,
+  texts:{...Object.fromEntries(['secSp','secSpS','ftD','contact','locTxt','hours','cpr'].flatMap(k=>[[k,g('t_'+k)],[k+'e',g('t_'+k+'e')]])),h1:g('t_h1'),h1e:g('t_h1e'),hp:g('t_hp'),hpe:g('t_hpe'),feat:ln('#t_feat'),feate:ln('#t_feate'),fac:ln('#t_fac'),face:ln('#t_face')},
+  logo:g('c_logo').trim(),tel:g('c_tel').trim(),ftn:ln('#c_ftn'),wa:g('c_wa').trim(),map:g('c_map').trim(),
+  sports:D.sports,addons:D.addons,fields:D.fields.filter(f=>f.k),soc:D.soc.filter(s=>s.t)
+ },{merge:true}));
+ if(r){DRD=0;DR=null;draw()}
+};
 window.fld=(i,k,v)=>{const f=dr().fields;DRD=1;if(i===-1)f.push({k:'',v:''});else if(k)f[i][k]=v;else f.splice(i,1);if(i===-1||!k)draw()};
 
 /* ===== advance / due / refund system ===== */
 window.savePolicy=()=>{const n=id=>{const v=$('#'+id).value.trim();return v===''?null:Math.max(0,+v||0)};const sp={};SPORTS().forEach(s=>{const v=n('pp_sp_'+s.k);if(v)sp[s.k]=v});
  return ok(setDoc(doc(db,'config','payment'),{advOn:$('#pp_advOn').value==='1',adv:n('pp_adv')??0,advSp:sp,cashOn:$('#pp_cashOn').value==='1',holdMin:n('pp_holdMin')||30,refundHrs:n('pp_refundHrs')??12},{mergeFields:['advOn','adv','advSp','cashOn','holdMin','refundHrs']}))};
+/* ===== live row renderers for search without losing focus ===== */
+function bkRowsHtml(ftOverride){
+ const tabs=['all','pending','adv','paid','cancel','rejected'];
+ const ft=ftOverride||(tabs.includes(FT)?FT:'all');
+ const L=filterBookingsList(BK,{archiveMode:BK_ARCH,statusTab:ft,sport:BK_SP,dateRange:BK_DT,query:BK_Q,nowMs:Date.now()});
+ return L.map(b=>{
+  const net=paidNet(b),due=dueOf(b),ci=cxInfo(b),u=`'${esc(b.uid)}','${esc(b.id)}'`,note=String(b.notes||b.adminNotes||'').trim();
+  let ch='';
+  if(b.status==='cancelled'){ch=ci.amt?`<span class="chip ${ci.rf?'dn':'bd'}">${ci.done?(ci.kept?T('রাখা হয়েছে ৳','Kept ৳'):T('রিফান্ড দেওয়া ৳','Refunded ৳'))+ci.amt:ci.rf?T('রিফান্ড বাকি ৳','Refund due ৳')+ci.amt:T('রিফান্ড নেই (দেরিতে) ৳','No refund (late) ৳')+ci.amt}</span>`:''}
+  else if(b.status==='hold')ch=`<span class="chip dn">${T('হোল্ড শেষ ','Hold ends ')}${fd(b.hx)}</span>`;
+  else if(live(b)){if(net)ch+=`<span class="chip in">${T('জমা ৳','Received ৳')}${net}</span>`;if(b.status==='pending'&&b.pa)ch+=`<span class="chip dn">${T('ইউজার বলছে পাঠিয়েছে ৳','User says sent ৳')}${b.pa}</span>`;else if(due)ch+=`<span class="chip dn">${T('বাকি ৳','Due ৳')}${due}</span>`}
+  let q='';
+  if(!b.archived){
+   if(b.status==='pending')q+=`<button class="btn s" onclick="bkPay(${u},${b.pa||amt(b)},'${(b.pa||amt(b))>=amt(b)?'full':'adv'}','${esc(b.pm||'')}')">${T('অ্যাপ্রুভ ৳','Approve ৳')}${b.pa||amt(b)}</button>`;
+   if(b.status==='hold')q+=`<button class="btn s" onclick="bkHold(${u})">${T('কনফার্ম','Confirm')}</button>`;
+   if((b.status==='adv'||b.status==='free')&&due>0)q+=`<button class="btn s" onclick="bkPay(${u},${due},'due','Cash')">${T('বাকি নিন ৳','Collect ৳')}${due}</button>`;
+   if(b.status==='cancelled'&&ci.amt&&!ci.done&&ci.rf)q+=`<button class="btn s" onclick="bkRefund(${u},${ci.amt})">${T('রিফান্ড দিলাম','Refunded')}</button>`;
+  }else{
+   q+=`<button class="btn s o" onclick="bkArchive(${u},false)">↺ ${T('রিস্টোর','Restore')}</button>`;
+  }
+  return`<div class="row"><div><b>${esc(nm(b))}</b> ${esc(b.phone||'')} <small class="mu">#${esc(b.id)}</small><br><small>${sn(b.sp)} · ${esc(b.ds)} · ${(b.hrs||[]).map(hh).join(', ')} · ৳${amt(b)}${b.pm?' · '+esc(b.pm):''}${b.txid?' · '+esc(b.txid):''}</small>${note?`<br><span class="note-snip">📝 ${esc(note.slice(0,90))}${note.length>90?'…':''}</span>`:''}<div>${ch}</div></div><div class="bka">${b.archived?`<span class="tag archived">${T('আর্কাইভড','Archived')}</span>`:''}<span class="tag ${b.status||'pending'}">${stl(b)}</span> ${q} <button class="btn s o" onclick="bmOpen(${u})">${T('ম্যানেজ','Manage')}</button></div></div>`;
+ }).join('')||`<p class="mu">${T('কোনো বুকিং পাওয়া যায়নি','No bookings found')}</p>`;
+}
+function trRowsHtml(){
+ const scoped=filterRecordsByArchiveAndQuery(TOURN_REGS,TR_ARCH,'',()=>'');
+ const L=filterRegList(scoped,TR_Q,TR_ST,TR_DT,Date.now(),false);
+ return L.map(r=>{
+  const ap=r.approvalStatus||'pending',ps=r.paymentStatus||'unpaid',canApp=canApproveReg(r);
+  const idq=`'tournament','${esc(r.id)}'`,note=String(r.notes||'').trim();
+  return`<div class="row"><div><b>${esc(r.userName||r.userEmail||r.uid)}</b> · <span class="in">${esc(r.tournamentName||r.tournamentId)}</span><br><small>${esc(r.teamName||'—')} (${+r.playerCount||1}) · ${esc(r.userPhone||'—')} · ${(+r.amount||0)>0?'৳'+r.amount:T('ফ্রি','Free')}${r.paymentMethod?' · '+esc(r.paymentMethod):''}${r.transactionId?' · TXID: '+esc(r.transactionId):''}</small><br><small class="mu">#${esc(r.id)} · ${fd(ms(r.createdAt))}</small>${note?`<br><span class="note-snip">📝 ${esc(note.slice(0,90))}${note.length>90?'…':''}</span>`:''}${r.rejectionReason?`<br><small class="out">${T('কারণ','Reason')}: ${esc(r.rejectionReason)}</small>`:''}</div><div class="bka">${r.archived?`<span class="tag archived">${T('আর্কাইভড','Archived')}</span>`:''}<span class="tag ${ap}">${esc(r.removedAfterApproval?T('রিমুভড','removed'):ap)}</span>${(+r.amount||0)>0?`<span class="tag ${ps}">${esc(ps)}</span>`:''}${!r.archived&&ap==='pending'&&(+r.amount||0)>0&&ps!=='verified'?`<button class="btn s" onclick="verifyRegPayment(${idq},'verified')">${T('পেমেন্ট ভেরিফাই','Verify Pay')}</button>`:''}${!r.archived&&ap==='pending'?`<button class="btn s" ${canApp?'':'disabled'} onclick="approveRegistration(${idq})">${T('অ্যাপ্রুভ','Approve')}</button><button class="btn s r" onclick="openRegModal(${idq})">${T('রিজেক্ট','Reject')}</button>`:''}${r.archived?`<button class="btn s o" onclick="archiveRegistration(${idq},false)">↺ ${T('রিস্টোর','Restore')}</button>`:''}<button class="btn s o" onclick="openRegModal(${idq})">${T('ম্যানেজ','Manage')}</button></div></div>`;
+ }).join('')||`<p class="mu">${T('কোনো রিকোয়েস্ট পাওয়া যায়নি','No tournament requests found')}</p>`;
+}
+function mrRowsHtml(){
+ const now=Date.now();
+ const scoped=filterRecordsByArchiveAndQuery(MEM_REQS,MR_ARCH,'',()=>'');
+ const L=filterRegList(scoped,MR_Q,MR_ST,MR_DT,now,true);
+ return L.map(r=>{
+  const ap=effectiveMemApproval(r,now),ps=r.paymentStatus||'unpaid',canApp=canApproveReg(r);
+  const idq=`'membership','${esc(r.id)}'`,note=String(r.notes||r.adminNotes||'').trim();
+  return`<div class="row"><div><b>${esc(r.userName||r.userEmail||r.uid)}</b> · <span class="in">${esc(r.planName||r.planId)}</span> (${+r.discountPct||0}% off)<br><small>${esc(r.userPhone||'—')} · ৳${+r.amount||0} · ${+r.durationDays||30}d${r.paymentMethod?' · '+esc(r.paymentMethod):''}${r.transactionId?' · TXID: '+esc(r.transactionId):''}</small><br><small class="mu">#${esc(r.id)} · ${fd(ms(r.createdAt))}${ms(r.membershipExpiryDate)?' · '+T('মেয়াদ শেষ','Expires')+': '+fd(ms(r.membershipExpiryDate)):''}</small>${note?`<br><span class="note-snip">📝 ${esc(note.slice(0,90))}${note.length>90?'…':''}</span>`:''}${r.rejectionReason?`<br><small class="out">${T('কারণ','Reason')}: ${esc(r.rejectionReason)}</small>`:''}</div><div class="bka">${r.archived?`<span class="tag archived">${T('আর্কাইভড','Archived')}</span>`:''}<span class="tag ${ap==='expired'?'rejected':ap}">${esc(r.revoked?T('বাতিলকৃত','revoked'):ap)}</span>${(+r.amount||0)>0?`<span class="tag ${ps}">${esc(ps)}</span>`:''}${!r.archived&&r.approvalStatus==='pending'&&(+r.amount||0)>0&&ps!=='verified'?`<button class="btn s" onclick="verifyRegPayment(${idq},'verified')">${T('পেমেন্ট ভেরিফাই','Verify Pay')}</button>`:''}${!r.archived&&r.approvalStatus==='pending'?`<button class="btn s" ${canApp?'':'disabled'} onclick="approveRegistration(${idq})">${T('অ্যাপ্রুভ','Approve')}</button><button class="btn s r" onclick="openRegModal(${idq})">${T('রিজেক্ট','Reject')}</button>`:''}${r.archived?`<button class="btn s o" onclick="archiveRegistration(${idq},false)">↺ ${T('রিস্টোর','Restore')}</button>`:''}<button class="btn s o" onclick="openRegModal(${idq})">${T('ম্যানেজ','Manage')}</button></div></div>`;
+ }).join('')||`<p class="mu">${T('কোনো রিকোয়েস্ট পাওয়া যায়নি','No membership requests found')}</p>`;
+}
+window.bkSearch=v=>{BK_Q=v;const el=$('#bk_list');if(el)el.innerHTML=bkRowsHtml()};
+window.trSearch=v=>{TR_Q=v;const el=$('#tr_list');if(el)el.innerHTML=trRowsHtml()};
+window.mrSearch=v=>{MR_Q=v;const el=$('#mr_list');if(el)el.innerHTML=mrRowsHtml()};
+
+/* ===== advance / due / refund / edit / archive booking system ===== */
 window.bkPay=async(uid,id,a,k,m)=>{const b=bget(uid,id);a=Math.round(+a);if(!b)return;if(!(a>0))return toast(T('টাকার পরিমাণ দিন','Enter an amount'));if(DEAD.includes(b.status))return;
  const prev=b.status||'pending',base=pays(b),t=amt(b),net0=base.reduce((s,p)=>s+(+p.a||0),0);if(net0+a>t&&!confirm(T('মোট টাকার চেয়ে বেশি জমা হচ্ছে, তবুও সেভ করবেন?','This is more than the booking total. Save anyway?')))return;
- const np=[...base,{a,ts:Date.now(),k:k||(net0>0?'due':(a>=t?'full':'adv')),m:m||''}],net=np.reduce((s,p)=>s+(+p.a||0),0),st=stAfter(b,net),w=writeBatch(db);
- w.update(bref(b),{pays:np,pd:net,status:st});slotSet(w,b,'paid');
+ const now=Date.now(),np=[...base,{a,ts:now,k:k||(net0>0?'due':(a>=t?'full':'adv')),m:m||''}],net=np.reduce((s,p)=>s+(+p.a||0),0),st=stAfter(b,net),w=writeBatch(db);
+ const entry=buildBookingAuditEntry('payment',`Recorded ৳${a} (${m||'—'}) · status ${prev} → ${st}`,auth.currentUser?.email,now);
+ w.update(bref(b),{pays:np,pd:net,status:st,updatedAt:now,auditLog:arrayUnion(entry)});slotSet(w,b,'paid');
  if(await ok(w.commit())){
   BMS='';
   if(realUid(uid)){
@@ -816,7 +1888,9 @@ window.bkPay=async(uid,id,a,k,m)=>{const b=bget(uid,id);a=Math.round(+a);if(!b)r
    }
   }
  }};
-window.bkHold=async(uid,id)=>{const b=bget(uid,id);if(!b)return;const prev=b.status||'',w=writeBatch(db);w.update(bref(b),{status:'free',pays:Array.isArray(b.pays)?b.pays:[],pd:Array.isArray(b.pays)?paidNet(b):0});slotSet(w,b,'paid');
+window.bkHold=async(uid,id)=>{const b=bget(uid,id);if(!b)return;const prev=b.status||'',now=Date.now(),w=writeBatch(db);
+ const entry=buildBookingAuditEntry('confirm_hold',`Confirmed hold (${prev} → free)`,auth.currentUser?.email,now);
+ w.update(bref(b),{status:'free',pays:Array.isArray(b.pays)?b.pays:[],pd:Array.isArray(b.pays)?paidNet(b):0,updatedAt:now,auditLog:arrayUnion(entry)});slotSet(w,b,'paid');
  if(await ok(w.commit())){
   BMS='';
   if(prev!=='free'&&realUid(uid)){
@@ -824,28 +1898,39 @@ window.bkHold=async(uid,id)=>{const b=bget(uid,id);if(!b)return;const prev=b.sta
   }
  }};
 window.bkRefund=async(uid,id,a)=>{const b=bget(uid,id);a=Math.round(+a);if(!b)return;if(!(a>0))return toast(T('টাকার পরিমাণ দিন','Enter an amount'));
- const base=pays(b),net0=base.reduce((s,p)=>s+(+p.a||0),0),upd={};let r=a;
- if(net0>0){r=Math.min(a,net0);const np=[...base,{a:-r,ts:Date.now(),k:'refund',m:''}],net=np.reduce((s,p)=>s+(+p.a||0),0);upd.pays=np;upd.pd=net;if(b.status!=='cancelled')upd.status=stAfter(b,net)}
+ const now=Date.now(),base=pays(b),net0=base.reduce((s,p)=>s+(+p.a||0),0),upd={updatedAt:now};let r=a;
+ if(net0>0){r=Math.min(a,net0);const np=[...base,{a:-r,ts:now,k:'refund',m:''}],net=np.reduce((s,p)=>s+(+p.a||0),0);upd.pays=np;upd.pd=net;if(b.status!=='cancelled')upd.status=stAfter(b,net)}
  else if(b.status!=='cancelled')return toast(T('ফেরত দেওয়ার মতো জমা নেই','Nothing received to refund'));
  if(b.status==='cancelled')upd.cx={...(b.cx||{}),done:true,amt:r};
+ upd.auditLog=arrayUnion(buildBookingAuditEntry('refund',`Refunded ৳${r}`,auth.currentUser?.email,now));
  if(await ok(updateDoc(bref(b),upd))){
   BMS='';
   if(realUid(uid)){
    void pushUser({uid,title:'Refund Completed',body:`Your refund of ৳${r} has been completed.`,category:'payment',route:'profile',bookingId:id,dedupKey:`bkRefund:${uid}:${id}:${r}:${net0}`});
   }
  }};
-window.bkKeep=async(uid,id)=>{const b=bget(uid,id),c=b&&cxInfo(b);if(!b||!c.amt)return;const np=[...pays(b),{a:c.amt,ts:Date.now(),k:'forfeit',m:b.pm||''}],net=np.reduce((s,p)=>s+(+p.a||0),0);
- if(await ok(updateDoc(bref(b),{pays:np,pd:net,cx:{...(b.cx||{}),done:true,kept:true,amt:c.amt}})))BMS=''};
-window.bkCancel=async(uid,id,refund)=>{const b=bget(uid,id);if(!b||!confirm(T('এই বুকিং বাতিল করবেন?','Cancel this booking?')))return;const prev=b.status||'',c=cxInfo(b),w=writeBatch(db);slotDel(w,b);
- w.update(bref(b),{status:'cancelled',cx:{ts:Date.now(),rf:!!refund&&c.amt>0,amt:c.amt,done:false,by:'admin'}});
- if(await ok(w.commit())){
-  BMS='';
-  if(prev!=='cancelled'&&realUid(uid)){
-   const msg=(refund&&c.amt>0)?'Your Green Turf slot booking was cancelled and a refund will be processed.':'Your Green Turf slot booking has been cancelled.';
-   void pushUser({uid,title:'Booking Cancelled',body:msg,category:'booking',route:'profile',bookingId:id,dedupKey:`bkCancel:${uid}:${id}`});
+window.bkKeep=async(uid,id)=>{const b=bget(uid,id),c=b&&cxInfo(b);if(!b||!c.amt)return;const now=Date.now(),np=[...pays(b),{a:c.amt,ts:now,k:'forfeit',m:b.pm||''}],net=np.reduce((s,p)=>s+(+p.a||0),0);
+ if(await ok(updateDoc(bref(b),{pays:np,pd:net,cx:{...(b.cx||{}),done:true,kept:true,amt:c.amt},updatedAt:now,auditLog:arrayUnion(buildBookingAuditEntry('forfeit',`Kept late-cancel deposit ৳${c.amt}`,auth.currentUser?.email,now))})))BMS=''};
+window.bkCancel=async(uid,id,refund)=>{const b=bget(uid,id);if(!b)return;
+ openConfirmModal({
+  title:T('বুকিং বাতিল করবেন?','Cancel this booking?'),danger:true,
+  confirmText:refund?T('বাতিল + রিফান্ড','Cancel + refund'):T('বাতিল করুন','Cancel booking'),
+  html:`<b>${esc(nm(b))}</b> · ${esc(sn(b.sp))} · ${esc(b.ds)}<br><small class="mu">${T('বুকড স্লটগুলো সাথে সাথে খালি হয়ে যাবে এবং ইউজারকে নোটিফিকেশন পাঠানো হবে।','Booked slots will be freed immediately and the user will be notified.')}</small>`,
+  onConfirm:async()=>{
+   const prev=b.status||'',now=Date.now(),c=cxInfo(b),w=writeBatch(db);slotDel(w,b);
+   w.update(bref(b),{status:'cancelled',cx:{ts:now,rf:!!refund&&c.amt>0,amt:c.amt,done:false,by:'admin'},updatedAt:now,auditLog:arrayUnion(buildBookingAuditEntry('cancel',`Cancelled (${refund?'refund eligible':'no refund'})`,auth.currentUser?.email,now))});
+   if(await ok(w.commit())){
+    BMS='';
+    if(prev!=='cancelled'&&realUid(uid)){
+     const msg=(refund&&c.amt>0)?'Your Green Turf slot booking was cancelled and a refund will be processed.':'Your Green Turf slot booking has been cancelled.';
+     void pushUser({uid,title:'Booking Cancelled',body:msg,category:'booking',route:'profile',bookingId:id,dedupKey:`bkCancel:${uid}:${id}`});
+    }
+   }
   }
- }};
-window.bkReject=async(uid,id)=>{const b=bget(uid,id);if(!b||!confirm(T('রিজেক্ট করবেন? স্লট খালি হয়ে যাবে।','Reject this booking? The slot will be freed.')))return;const prev=b.status||'',hadPay=!!(b.txid||(+b.pa||0)>0),w=writeBatch(db);slotDel(w,b);w.update(bref(b),{status:'rejected'});
+ });
+};
+window.bkReject=async(uid,id)=>{const b=bget(uid,id);if(!b||!confirm(T('রিজেক্ট করবেন? স্লট খালি হয়ে যাবে।','Reject this booking? The slot will be freed.')))return;const prev=b.status||'',now=Date.now(),hadPay=!!(b.txid||(+b.pa||0)>0),w=writeBatch(db);slotDel(w,b);
+ w.update(bref(b),{status:'rejected',updatedAt:now,auditLog:arrayUnion(buildBookingAuditEntry('reject','Booking rejected by admin',auth.currentUser?.email,now))});
  if(await ok(w.commit())){
   BMS='';
   if(prev!=='rejected'&&realUid(uid)){
@@ -856,21 +1941,94 @@ window.bkReject=async(uid,id)=>{const b=bget(uid,id);if(!b||!confirm(T('রি�
    }
   }
  }};
+window.bkSaveDetails=async(uid,id)=>{
+ const b=bget(uid,id);if(!b)return;
+ const newName=($('#bm_ed_name')?.value||'').trim();
+ const newPhone=($('#bm_ed_phone')?.value||'').trim();
+ const newSp=($('#bm_ed_sp')?.value||b.sp).trim();
+ const newDs=($('#bm_ed_ds')?.value||b.ds).trim();
+ const newHrs=parseBookingHoursInput($('#bm_ed_hrs')?.value||'');
+ const newNotes=($('#bm_ed_notes')?.value||'').trim();
+ if(!newDs)return toast(T('তারিখ দিন','Enter a booking date'));
+ if(!newHrs.length)return toast(T('সঠিক ঘণ্টা দিন (0–23, কমা দিয়ে)','Enter valid hours (0–23, comma-separated)'));
+ const oldHrs=[...(b.hrs||[])].map(Number).sort((a,x)=>a-x);
+ const slotChanged=(newSp!==b.sp||newDs!==b.ds||JSON.stringify(newHrs)!==JSON.stringify(oldHrs));
+ const isLiveBk=live(b);
+ const changes=[];
+ if(newName!==(b.name||''))changes.push(`name→"${newName}"`);
+ if(newPhone!==(b.phone||''))changes.push(`phone→"${newPhone}"`);
+ if(newSp!==b.sp)changes.push(`sport ${b.sp}→${newSp}`);
+ if(newDs!==b.ds)changes.push(`date ${b.ds}→${newDs}`);
+ if(JSON.stringify(newHrs)!==JSON.stringify(oldHrs))changes.push(`hrs [${oldHrs.join(',')}]→[${newHrs.join(',')}]`);
+ if(newNotes!==(b.notes||b.adminNotes||''))changes.push('notes updated');
+ if(!changes.length)return toast(T('কোনো পরিবর্তন নেই','No changes to save'));
+ if(slotChanged&&isLiveBk){
+  const conflicts=newHrs.filter(h=>{
+   const sl=SLOTS.find(x=>x.id===slotId(newSp,newDs,h));
+   return sl&&sl.bid!==b.id;
+  });
+  if(conflicts.length&&!confirm(T('সতর্কতা: এই ঘণ্টাগুলো অন্য বুকিং/বন্ধ আছে: ','Warning: these hours already have slot entries: ')+conflicts.map(hh).join(', ')+'. '+T('তবুও আপডেট করবেন?','Update anyway?')))return;
+ }
+ const notifyUser=!!$('#bm_ed_notify')?.checked;
+ const now=Date.now(),w=writeBatch(db);
+ // Never overwrite verified pays, pd, or tot
+ const upd={name:newName,phone:newPhone,sp:newSp,ds:newDs,hrs:newHrs,notes:newNotes,adminNotes:newNotes,updatedAt:now,auditLog:arrayUnion(buildBookingAuditEntry('edit_details',changes.join('; '),auth.currentUser?.email,now))};
+ w.update(bref(b),upd);
+ if(slotChanged&&isLiveBk){
+  slotDel(w,b);
+  const slotStatus=isP(b)?'paid':(b.status||'pending');
+  newHrs.forEach(h=>w.set(doc(db,'slots',slotId(newSp,newDs,h)),{uid:b.uid,sp:newSp,ds:newDs,h,ts:new Date(newDs).getTime()||now,bid:b.id,status:slotStatus},{merge:true}));
+ }
+ if(await ok(w.commit())){
+  BMS='';bmRender();
+  if(notifyUser&&realUid(uid)){
+   void pushUser({uid,title:'Booking Updated',body:`Your ${sn(newSp)} booking (${newDs} · ${newHrs.map(hh).join(', ')}) was updated by admin.`,category:'booking',route:'profile',bookingId:id,dedupKey:`bkEdit:${uid}:${id}:${now}`});
+  }
+ }
+};
+window.bkArchive=async(uid,id,archived)=>{
+ const b=bget(uid,id);if(!b)return;
+ const warn=archived&&live(b)?`<br><small style="color:var(--am)">⚠ ${T('আর্কাইভ করলে শুধু তালিকা থেকে সরবে; স্লট খালি করতে হলে আগে বাতিল করুন।','Archiving hides this record from Active view; cancel first if you need to free booked slots.')}</small>`:'';
+ openConfirmModal({
+  title:archived?T('বুকিং আর্কাইভ করবেন?','Archive this booking?'):T('বুকিং রিস্টোর করবেন?','Restore booking to Active?'),
+  confirmText:archived?T('আর্কাইভ করুন','Archive'):T('রিস্টোর করুন','Restore'),
+  html:`<b>${esc(nm(b))}</b> · #${esc(b.id)}${warn}`,
+  onConfirm:async()=>{
+   const now=Date.now();
+   if(await ok(updateDoc(bref(b),{archived:!!archived,archivedAt:archived?now:0,updatedAt:now,auditLog:arrayUnion(buildBookingAuditEntry(archived?'archive':'restore',archived?'Archived booking':'Restored booking to active',auth.currentUser?.email,now))}))){
+    BMS='';bmRender();draw();
+   }
+  }
+ });
+};
 window.bkDelete=async(uid,id)=>{const b=bget(uid,id);if(!b||!confirm(T('বুকিংয়ের রেকর্ড মুছে ফেলবেন? এটা আর ফেরানো যাবে না।','Delete this booking record permanently?')))return;const w=writeBatch(db);slotDel(w,b);w.delete(bref(b));if(await ok(w.commit()))bmClose()};
 window.bmRecv=()=>{if(!BM)return;bkPay(BM.uid,BM.id,$('#bm_a').value,$('#bm_k').value||undefined,$('#bm_m').value)};
 window.bmRef=()=>{if(BM)bkRefund(BM.uid,BM.id,$('#bm_r').value)};
 window.bmOpen=(uid,id)=>{BM={uid,id};BMS='';bmRender();$('#bm').classList.add('on')};
 window.bmClose=()=>{BM=null;$('#bm').classList.remove('on')};
 function bmRender(){const el=$('#bmc'),b=BM&&bget(BM.uid,BM.id);if(!el)return;if(!b){if(BM)bmClose();return}
- const sig=JSON.stringify([b.status,b.pays,b.pa,b.cx,b.hx,b.tot]);if(sig===BMS)return;BMS=sig;
- const net=paidNet(b),tt=amt(b),due=dueOf(b),dead=DEAD.includes(b.status),ps=pays(b),u=`'${b.uid}','${b.id}'`,ci=cxInfo(b),r=(l,v,c)=>`<div class="row"><span class="mu">${l}</span><b class="${c||''}">${v}</b></div>`;
- let h=`<div class="bmh"><div><b style="font-size:18px">${esc(nm(b))}</b> <span class="tag ${b.status||'pending'}">${stl(b)}</span><br><small class="mu">#${esc(b.id)}${b.phone?' · '+esc(b.phone):''}</small></div><button class="btn o s" onclick="bmClose()">✕</button></div>`;
- h+=r(T('খেলা','Game'),`${sn(b.sp)} · ${esc(b.ds)} · ${(b.hrs||[]).map(hh).join(', ')}`)+r(T('মাধ্যম','Method'),esc(b.pm||'—')+(b.txid?' · '+esc(b.txid):''))+r(T('মোট','Total'),'৳'+tt);
+ const sig=JSON.stringify([b.status,b.pays,b.pa,b.cx,b.hx,b.tot,b.name,b.phone,b.sp,b.ds,b.hrs,b.notes,b.adminNotes,b.archived,b.updatedAt,(b.auditLog||[]).length]);
+ if(sig===BMS)return;BMS=sig;
+ const net=paidNet(b),tt=amt(b),due=dueOf(b),dead=DEAD.includes(b.status),ps=pays(b),u=`'${esc(b.uid)}','${esc(b.id)}'`,ci=cxInfo(b),r=(l,v,c)=>`<div class="row"><span class="mu">${l}</span><b class="${c||''}">${v}</b></div>`;
+ let h=`<div class="bmh"><div><b style="font-size:18px">${esc(nm(b))}</b> <span class="tag ${b.status||'pending'}">${stl(b)}</span>${b.archived?` <span class="tag archived">${T('আর্কাইভড','Archived')}</span>`:''}<br><small class="mu">#${esc(b.id)}${b.phone?' · '+esc(b.phone):''} · UID: ${esc(b.uid)}</small></div><button class="btn o s" onclick="bmClose()">✕</button></div>`;
+ h+=r(T('খেলা','Game'),`${sn(b.sp)} · ${esc(b.ds)} · ${(b.hrs||[]).map(hh).join(', ')}`)+r(T('মাধ্যম','Method'),esc(b.pm||'—')+(b.txid?' · '+esc(b.txid):''))+r(T('মোট (সংরক্ষিত)','Total (protected)'),'৳'+tt);
  if(b.adv)h+=r(T('নির্ধারিত অগ্রিম','Advance asked'),'৳'+b.adv);
  if(b.status==='pending'&&b.pa)h+=r(T('ইউজার বলছে পাঠিয়েছে','User says sent'),'৳'+b.pa);
  h+=r(T('জমা হয়েছে','Received'),'৳'+net,'in');if(!dead)h+=r(T('বাকি','Due'),'৳'+due,due?'out':'in');
  if(b.status==='hold')h+=r(T('হোল্ড শেষ','Hold ends'),fd(b.hx));
  if(ps.length)h+=`<h4 class="bmt">${T('লেনদেন','Payments')}</h4>`+ps.map(p=>`<div class="row"><span>${T(...(KL[p.k]||['পেমেন্ট','Payment']))}${p.m?' · '+esc(p.m):''}<br><small class="mu">${fd(p.ts)}</small></span><b class="${p.a<0?'out':'in'}">${p.a<0?'−':'+'}৳${Math.abs(p.a)}</b></div>`).join('');
+ h+=`<h4 class="bmt">${T('বিস্তারিত এডিট করুন','Edit Booking Details')}</h4><div class="edit-box">
+  <div class="edit-grid">
+   <div><label style="margin-top:0">${T('কাস্টমারের নাম','Customer Name')}</label><input id="bm_ed_name" value="${esc(b.name||nm(b))}"></div>
+   <div><label style="margin-top:0">${T('ফোন','Phone')}</label><input id="bm_ed_phone" value="${esc(b.phone||'')}"></div>
+   <div><label>${T('খেলা','Sport')}</label><select id="bm_ed_sp">${SPORTS().map(s=>`<option value="${esc(s.k)}" ${b.sp===s.k?'selected':''}>${esc(sn(s.k))}</option>`).join('')}</select></div>
+   <div><label>${T('তারিখ (e.g. Sat Dec 05 2026)','Date string')}</label><input id="bm_ed_ds" value="${esc(b.ds||'')}"></div>
+  </div>
+  <label>${T('ঘণ্টা (0–23, কমা দিয়ে — যেমন 18, 19)','Hours (0–23, comma-separated — e.g. 18, 19)')}</label><input id="bm_ed_hrs" value="${esc((b.hrs||[]).join(', '))}">
+  <label>${T('অ্যাডমিন নোট','Admin Notes')}</label><textarea id="bm_ed_notes" rows="2" placeholder="${T('অভ্যন্তরীণ বা কাস্টমার নোট...','Internal or booking note...')}">${esc(b.notes||b.adminNotes||'')}</textarea>
+  <label style="display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer"><input id="bm_ed_notify" type="checkbox" style="width:auto"><span>${T('পরিবর্তনের পর ইউজারকে পুশ নোটিফিকেশন পাঠান','Notify user via OneSignal push on save')}</span></label>
+  <button class="btn s bmw" onclick="bkSaveDetails(${u})">💾 ${T('বিবরণ সেভ করুন (পেমেন্ট অপরিবর্তিত)','Save Details (payments untouched)')}</button>
+ </div>`;
  if(!dead){
   h+=`<h4 class="bmt">${b.status==='pending'?T('অ্যাপ্রুভ ও টাকা জমা','Approve & receive payment'):T('টাকা জমা নিন','Receive payment')}</h4><div class="bmg"><input id="bm_a" type="number" min="1" value="${b.status==='pending'&&b.pa?b.pa:(due||'')}" placeholder="৳"><select id="bm_k"><option value="">${T('অটো','Auto')}</option><option value="adv">${T('অগ্রিম','Advance')}</option><option value="due">${T('বাকি','Due')}</option><option value="full">${T('পুরো','Full')}</option></select><select id="bm_m">${['Cash','bKash','Nagad','Upay','Rocket','Card'].map(x=>`<option ${b.pm===x?'selected':''}>${x}</option>`).join('')}</select></div><button class="btn bmw" onclick="bmRecv()">${b.status==='pending'?T('অ্যাপ্রুভ করুন','Approve'):T('জমা নিন','Receive')}</button>`;
   if(b.status==='hold')h+=`<button class="btn o bmw" onclick="bkHold(${u})">${T('কনফার্ম (মাঠে পেমেন্ট)','Confirm (pay at turf)')}</button>`;
@@ -882,7 +2040,8 @@ function bmRender(){const el=$('#bmc'),b=BM&&bget(BM.uid,BM.id);if(!el)return;if
   if(ci.amt&&!ci.done){h+=`<div class="bmg2"><input id="bm_r" type="number" min="1" value="${ci.amt}"><button class="btn" onclick="bmRef()">${ci.rf?T('রিফান্ড দিলাম','Mark refunded'):T('তবুও রিফান্ড','Refund anyway')}</button></div>`;if(!ci.rf&&ci.net===0)h+=`<button class="btn o bmw" onclick="bkKeep(${u})">${T('টাকাটা আয় হিসেবে রাখুন ৳','Keep as income ৳')}${ci.amt}</button>`}
   else if(ci.done)h+=r(T('অবস্থা','Status'),ci.kept?T('আয় হিসেবে রাখা হয়েছে','Kept as income'):T('রিফান্ড দেওয়া হয়েছে','Refunded'),'in');
  }
- h+=`<button class="btn o bmw" style="margin-top:18px;color:var(--rd)" onclick="bkDelete(${u})">${T('রেকর্ড মুছুন','Delete record')}</button>`;
+ h+=`<h4 class="bmt">${T('অডিট লগ','Audit Log')}</h4>${auditTimelineHtml(b.auditLog)}`;
+ h+=`<div class="bmg2" style="margin-top:16px"><button class="btn o" onclick="bkArchive(${u},${!b.archived})">${b.archived?'↺ '+T('রিস্টোর','Restore'):'📦 '+T('আর্কাইভ','Archive')}</button><button class="btn o" style="color:var(--rd)" onclick="bkDelete(${u})">🗑 ${T('মুছুন','Delete')}</button></div>`;
  el.innerHTML=h}
 document.body.insertAdjacentHTML('beforeend','<div id="bm" onclick="if(event.target===this)bmClose()"><div class="bmc" id="bmc"></div></div>');
 document.body.insertAdjacentHTML('beforeend','<div id="rm" onclick="if(event.target===this)closeRegModal()"><div class="bmc" id="rmc"></div></div>');
@@ -892,16 +2051,15 @@ window.closeRegModal=()=>{RM=null;$('#rm').classList.remove('on')};
 function rmRender(){
  const el=$('#rmc'),r=RM&&findRegRec(RM.type,RM.id);
  if(!el)return;if(!r){if(RM)closeRegModal();return}
- const sig=JSON.stringify([r.approvalStatus,r.paymentStatus,r.rejectionReason,r.transactionId,r.updatedAt]);
+ const sig=JSON.stringify([r.approvalStatus,r.paymentStatus,r.rejectionReason,r.transactionId,r.updatedAt,r.archived,r.userPhone,r.teamName,r.playerCount,r.notes,r.adminNotes,r.membershipStartDate,r.membershipExpiryDate,(r.auditLog||[]).length]);
  if(sig===RMS)return;RMS=sig;
  const isT=RM.type==='tournament',ap=isT?(r.approvalStatus||'pending'):effectiveMemApproval(r),ps=r.paymentStatus||'unpaid',canApp=canApproveReg(r);
  const row=(l,v,c)=>`<div class="row"><span class="mu">${l}</span><b class="${c||''}">${v}</b></div>`;
  const idq=`'${RM.type}','${esc(r.id)}'`;
- let h=`<div class="bmh"><div><b style="font-size:18px">${esc(isT?(r.tournamentName||r.tournamentId):(r.planName||r.planId))}</b> <span class="tag ${ap==='expired'?'rejected':ap}">${esc(ap)}</span> <span class="tag ${ps}">${esc(ps)}</span><br><small class="mu">#${esc(r.id)} · UID: ${esc(r.uid)}</small></div><button class="btn o s" onclick="closeRegModal()">✕</button></div>`;
+ let h=`<div class="bmh"><div><b style="font-size:18px">${esc(isT?(r.tournamentName||r.tournamentId):(r.planName||r.planId))}</b> <span class="tag ${ap==='expired'?'rejected':ap}">${esc(ap)}</span> <span class="tag ${ps}">${esc(ps)}</span>${r.archived?` <span class="tag archived">${T('আর্কাইভড','Archived')}</span>`:''}<br><small class="mu">#${esc(r.id)} · UID: ${esc(r.uid)}</small></div><button class="btn o s" onclick="closeRegModal()">✕</button></div>`;
  h+=row(T('নাম','User'),esc(r.userName||'—'))+row(T('ইমেইল','Email'),esc(r.userEmail||'—'))+row(T('ফোন','Phone'),esc(r.userPhone||'—'));
  if(isT){
   h+=row(T('দল','Team'),esc(r.teamName||'—'))+row(T('খেলোয়াড়','Players'),+r.playerCount||1);
-  if(r.notes)h+=row(T('নোট','Notes'),esc(r.notes));
  }else{
   h+=row(T('ডিসকাউন্ট','Discount'),(+r.discountPct||0)+'%')+row(T('মেয়াদ','Duration'),(+r.durationDays||30)+'d');
   if(ms(r.membershipStartDate))h+=row(T('শুরু','Start'),fd(ms(r.membershipStartDate)));
@@ -911,7 +2069,8 @@ function rmRender(){
  h+=row(T('পেমেন্ট মাধ্যম','Method'),esc(r.paymentMethod||'—'))+row('TXID',esc(r.transactionId||'—'))+row(T('পেমেন্ট প্রমাণ','Proof note'),esc(r.paymentProof||'—'));
  h+=row(T('জমার সময়','Created'),fd(ms(r.createdAt)));
  if(r.reviewedByAdminUid)h+=row(T('রিভিউ করেছেন','Reviewed by'),esc(r.reviewedByAdminUid)+' · '+fd(ms(r.reviewedAt)));
- if(r.rejectionReason)h+=row(T('বাতিলের কারণ','Rejection reason'),esc(r.rejectionReason),'out');
+ if(r.rejectionReason)h+=row(T('বাতিলের কারণ','Reason'),esc(r.rejectionReason),'out');
+
  if(r.approvalStatus==='pending'&&(+r.amount||0)>0){
   h+=`<h4 class="bmt">${T('পেমেন্ট যাচাই','Payment verification')}</h4><div class="bmg2"><button class="btn" onclick="verifyRegPayment(${idq},'verified')">✓ ${T('পেমেন্ট ভেরিফাই','Verify Payment')}</button><button class="btn o r" onclick="verifyRegPayment(${idq},'rejected')">✕ ${T('পেমেন্ট রিজেক্ট','Reject Payment')}</button></div>`;
  }
@@ -922,14 +2081,193 @@ function rmRender(){
   h+=`<label>${T('রিজেকশনের কারণ (ঐচ্ছিক)','Rejection reason (optional)')}</label><input id="rm_reason" value="${esc(r.rejectionReason||'')}" placeholder="${T('কারণ লিখুন...','Enter reason...')}">`;
   h+=`<button class="btn r bmw" onclick="rejectRegistration(${idq},$('#rm_reason')?.value||'')">✕ ${T('রিজেক্ট করুন','Reject Request')}</button>`;
  }
+
+ /* Edit details for pending & approved records */
+ if(isT){
+  h+=`<h4 class="bmt">${T('অংশগ্রহণকারীর তথ্য এডিট','Edit Participant Details')}</h4><div class="edit-box">
+   <div class="edit-grid">
+    <div><label style="margin-top:0">${T('দলের নাম','Team Name')}</label><input id="rm_ed_team" value="${esc(r.teamName||'')}"></div>
+    <div><label style="margin-top:0">${T('খেলোয়াড় সংখ্যা','Player Count')}</label><input id="rm_ed_cnt" type="number" min="1" max="50" value="${+r.playerCount||1}"></div>
+   </div>
+   <label>${T('ফোন নম্বর','Phone')}</label><input id="rm_ed_phone" value="${esc(r.userPhone||'')}">
+   <label>${T('নোট','Notes')}</label><textarea id="rm_ed_notes" rows="2">${esc(r.notes||'')}</textarea>
+   <button class="btn s bmw" onclick="saveRegDetails('tournament','${esc(r.id)}')">💾 ${T('তথ্য আপডেট করুন','Save Participant Details')}</button>
+  </div>`;
+  if(r.approvalStatus==='approved'){
+   h+=`<h4 class="bmt">${T('অ্যাপ্রুভড অংশগ্রহণকারী বাতিল / রিমুভ','Remove Approved Participant')}</h4>
+   <label>${T('বাতিলের কারণ (ঐচ্ছিক)','Removal reason (optional)')}</label><input id="rm_rem_reason" placeholder="${T('কারণ লিখুন...','Enter reason...')}">
+   <button class="btn r bmw" onclick="removeApprovedTournament('${esc(r.id)}',$('#rm_rem_reason')?.value||'')">✕ ${T('রিমুভ ও সিট ফেরত দিন','Remove Participant & Restore Spot')}</button>`;
+  }
+ }else{
+  h+=`<h4 class="bmt">${T('মেম্বারের তথ্য এডিট','Edit Member Details')}</h4><div class="edit-box">
+   <label style="margin-top:0">${T('ফোন নম্বর','Phone')}</label><input id="rm_ed_phone" value="${esc(r.userPhone||'')}">
+   <label>${T('অ্যাডমিন নোট','Admin Notes')}</label><textarea id="rm_ed_notes" rows="2">${esc(r.notes||r.adminNotes||'')}</textarea>
+   <button class="btn s bmw" onclick="saveRegDetails('membership','${esc(r.id)}')">💾 ${T('তথ্য আপডেট করুন','Save Member Details')}</button>
+  </div>`;
+  if(r.approvalStatus==='approved'){
+   const stVal=toDateInputVal(ms(r.membershipStartDate)||Date.now()),exVal=toDateInputVal(ms(r.membershipExpiryDate)||(Date.now()+30*86400000));
+   h+=`<h4 class="bmt">${T('মেয়াদ পরিবর্তন / বাড়ান (ইউজার প্রোফাইলে সিঙ্ক হবে)','Adjust / Extend Membership Dates (syncs to user)')}</h4><div class="edit-box">
+    <div class="edit-grid">
+     <div><label style="margin-top:0">${T('শুরুর তারিখ','Start Date')}</label><input id="rm_m_start" type="date" value="${esc(stVal)}"></div>
+     <div><label style="margin-top:0">${T('শেষের তারিখ','Expiry Date')}</label><input id="rm_m_exp" type="date" value="${esc(exVal)}"></div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+     <button type="button" class="btn s o" onclick="extendMemQuick(7)">+7d</button>
+     <button type="button" class="btn s o" onclick="extendMemQuick(30)">+30d</button>
+     <button type="button" class="btn s o" onclick="extendMemQuick(90)">+90d</button>
+     <button type="button" class="btn s o" onclick="extendMemQuick(365)">+1y</button>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer"><input id="rm_m_notify" type="checkbox" checked style="width:auto"><span>${T('ইউজারকে পুশ নোটিফিকেশন পাঠান','Notify user via OneSignal push')}</span></label>
+    <button class="btn s bmw" onclick="updateMembershipDates('${esc(r.id)}')">💾 ${T('মেয়াদ আপডেট ও সিঙ্ক করুন','Update & Sync Dates')}</button>
+   </div>
+   <h4 class="bmt">${T('সক্রিয় মেম্বারশিপ বাতিল (Revoke)','Revoke Approved Membership')}</h4>
+   <label>${T('বাতিলের কারণ (ঐচ্ছিক)','Revoke reason (optional)')}</label><input id="rm_rev_reason" placeholder="${T('কারণ লিখুন...','Enter reason...')}">
+   <button class="btn r bmw" onclick="revokeApprovedMembership('${esc(r.id)}',$('#rm_rev_reason')?.value||'')">✕ ${T('মেম্বারশিপ বাতিল করুন','Revoke Membership')}</button>`;
+  }
+ }
+ h+=`<h4 class="bmt">${T('অডিট লগ','Audit Log')}</h4>${auditTimelineHtml(r.auditLog)}`;
+ h+=`<button class="btn o bmw" style="margin-top:14px" onclick="archiveRegistration(${idq},${!r.archived})">${r.archived?'↺ '+T('সক্রিয় তালিকায় রিস্টোর','Restore to Active'):'📦 '+T('আর্কাইভ করুন','Archive Record')}</button>`;
  el.innerHTML=h;
 }
+window.extendMemQuick=days=>{
+ const el=$('#rm_m_exp');if(!el)return;
+ const base=Math.max(Date.now(),fromDateInputVal(el.value,false)||Date.now());
+ el.value=toDateInputVal(base+days*86400000);
+};
+window.saveRegDetails=async(type,id)=>{
+ const rec=findRegRec(type,id);if(!rec)return;
+ const col=type==='tournament'?'tournament_registrations':'membership_requests';
+ const now=Date.now(),by=auth.currentUser?.email||'admin';
+ const phone=($('#rm_ed_phone')?.value||'').trim();
+ const notes=($('#rm_ed_notes')?.value||'').trim();
+ const upd={userPhone:phone,notes,adminNotes:notes,updatedAt:now};
+ const ch=[];
+ if(phone!==(rec.userPhone||''))ch.push(`phone→"${phone}"`);
+ if(notes!==(rec.notes||rec.adminNotes||''))ch.push('notes updated');
+ if(type==='tournament'){
+  const teamName=($('#rm_ed_team')?.value||'').trim();
+  const playerCount=Math.max(1,Math.min(50,Math.round(+($('#rm_ed_cnt')?.value||1)||1)));
+  upd.teamName=teamName;upd.playerCount=playerCount;
+  if(teamName!==(rec.teamName||''))ch.push(`team→"${teamName}"`);
+  if(playerCount!==(+rec.playerCount||1))ch.push(`players→${playerCount}`);
+ }
+ if(!ch.length)return toast(T('কোনো পরিবর্তন নেই','No changes'));
+ upd.auditLog=arrayUnion(buildAuditEntry('edit_details',ch.join('; '),by,now));
+ if(await ok(updateDoc(doc(db,col,id),upd))){RMS='';rmRender()}
+};
+window.updateMembershipDates=async(id)=>{
+ const rec=findRegRec('membership',id);if(!rec)return;
+ const startMs=fromDateInputVal($('#rm_m_start')?.value,false);
+ const expiryMs=fromDateInputVal($('#rm_m_exp')?.value,true);
+ if(!startMs||!expiryMs||expiryMs<=startMs)return toast(T('সঠিক শুরু ও শেষের তারিখ দিন','Expiry date must be after start date'));
+ const notifyUser=!!$('#rm_m_notify')?.checked;
+ const now=Date.now(),adminUid=auth.currentUser?.uid||'admin',by=auth.currentUser?.email||'admin';
+ const durDays=Math.max(1,Math.round((expiryMs-startMs)/86400000));
+ try{
+  await runTransaction(db,async tx=>{
+   const reqRef=doc(db,'membership_requests',id);
+   const userRef=doc(db,'users',rec.uid);
+   const entry=buildAuditEntry('update_dates',`Dates updated: ${toDateInputVal(startMs)} → ${toDateInputVal(expiryMs)} (${durDays}d)`,by,now);
+   tx.update(reqRef,{membershipStartDate:startMs,membershipExpiryDate:expiryMs,durationDays:durDays,reviewedByAdminUid:adminUid,updatedAt:now,auditLog:arrayUnion(entry)});
+   tx.set(userRef,{plan:rec.planId,planStatus:'approved',membershipStartDate:startMs,membershipExpiryDate:expiryMs,activeMembershipRequestId:id},{merge:true});
+  });
+  pop(1,T('মেম্বারশিপের মেয়াদ আপডেট হয়েছে','Membership dates updated & synced'));
+  RMS='';rmRender();
+  if(notifyUser&&realUid(rec.uid)){
+   void pushUser({uid:rec.uid,title:'Membership Updated',body:`Your ${rec.planName||'Green Turf'} membership is now valid until ${fd(expiryMs)}.`,category:'membership',route:'plans',planId:rec.planId,requestId:id,dedupKey:`mr_dates:${id}:${expiryMs}`});
+  }
+ }catch(e){pop(0,T('আপডেট ব্যর্থ: ','Update failed: ')+(e.message||e.code||e))}
+};
+window.revokeApprovedMembership=(id,reasonInput)=>{
+ const rec=findRegRec('membership',id);if(!rec)return;
+ const reason=String(reasonInput||'').trim()||T('অ্যাডমিন কর্তৃক বাতিল (Revoked)','Revoked by admin');
+ openConfirmModal({
+  title:T('মেম্বারশিপ বাতিল (Revoke) করবেন?','Revoke this active membership?'),danger:true,
+  confirmText:T('হ্যাঁ, বাতিল করুন','Yes, revoke'),
+  html:`<b>${esc(rec.userName||rec.userEmail||rec.uid)}</b> · ${esc(rec.planName||rec.planId)}<br><small class="mu">${T('ইউজারের অ্যাকাউন্ট থেকে মেম্বারশিপ ও ডিসকাউন্ট সরিয়ে ফেলা হবে।','Active membership & discount will be removed from the user account.')}</small><br><small>${T('কারণ','Reason')}: ${esc(reason)}</small>`,
+  onConfirm:async()=>{
+   const now=Date.now(),adminUid=auth.currentUser?.uid||'admin',by=auth.currentUser?.email||'admin';
+   try{
+    await runTransaction(db,async tx=>{
+     const reqRef=doc(db,'membership_requests',id);
+     const userRef=doc(db,'users',rec.uid);
+     const uSnap=await tx.get(userRef);
+     const ud=uSnap.exists()?uSnap.data():{};
+     const entry=buildAuditEntry('revoke',`Revoked active membership: ${reason}`,by,now);
+     tx.update(reqRef,{approvalStatus:'rejected',revoked:true,rejectionReason:reason,reviewedByAdminUid:adminUid,reviewedAt:now,updatedAt:now,auditLog:arrayUnion(entry)});
+     if(!ud.activeMembershipRequestId||ud.activeMembershipRequestId===id||ud.plan===rec.planId){
+      tx.set(userRef,{plan:'',planStatus:'rejected',membershipStartDate:0,membershipExpiryDate:0,activeMembershipRequestId:''},{merge:true});
+     }
+    });
+    pop(1,T('মেম্বারশিপ বাতিল করা হয়েছে','Membership revoked'));
+    RMS='';rmRender();
+    if(realUid(rec.uid)){
+     void pushUser({uid:rec.uid,title:'Membership Revoked',body:`Your ${rec.planName||'Green Turf'} membership was revoked: ${reason}`,category:'membership',route:'plans',planId:rec.planId,requestId:id,dedupKey:`mr_rev:${id}:${now}`});
+    }
+   }catch(e){pop(0,T('বাতিল ব্যর্থ: ','Revoke failed: ')+(e.message||e.code||e))}
+  }
+ });
+};
+window.removeApprovedTournament=(id,reasonInput)=>{
+ const rec=findRegRec('tournament',id);if(!rec)return;
+ const reason=String(reasonInput||'').trim()||T('অ্যাডমিন কর্তৃক রিমুভ করা হয়েছে','Removed by admin');
+ openConfirmModal({
+  title:T('অংশগ্রহণকারী রিমুভ করবেন?','Remove approved participant?'),danger:true,
+  confirmText:T('হ্যাঁ, রিমুভ করুন','Yes, remove'),
+  html:`<b>${esc(rec.userName||rec.userEmail||rec.uid)}</b> · ${esc(rec.tournamentName||rec.tournamentId)}<br><small class="mu">${T('ইউজারের রেজিস্ট্রেশন বাতিল হবে এবং টুর্নামেন্টে ১টি সিট ফেরত যোগ হবে।','Registration will be cancelled and 1 tournament spot will be restored.')}</small><br><small>${T('কারণ','Reason')}: ${esc(reason)}</small>`,
+  onConfirm:async()=>{
+   const now=Date.now(),adminUid=auth.currentUser?.uid||'admin',by=auth.currentUser?.email||'admin';
+   try{
+    await runTransaction(db,async tx=>{
+     const regRef=doc(db,'tournament_registrations',id);
+     const regSnap=await tx.get(regRef);
+     if(!regSnap.exists())throw new Error('Registration not found');
+     const rd=regSnap.data();
+     const wasApproved=rd.approvalStatus==='approved';
+     const userRef=doc(db,'users',rd.uid);
+     const uSnap=await tx.get(userRef);
+     const ud=uSnap.exists()?uSnap.data():{};
+     const evRef=rd.tournamentId?doc(db,'events',rd.tournamentId):null;
+     const evSnap=evRef?await tx.get(evRef):null;
+     const nextRg=(Array.isArray(ud.rg)?ud.rg:[]).filter(x=>x!==rd.tournamentId);
+     const nextStatus={...(ud.rgStatus||{}),[rd.tournamentId]:'rejected'};
+     const entry=buildAuditEntry('remove_participant',`Removed approved participant (${wasApproved?'+1 spot restored':'no spot change'}): ${reason}`,by,now);
+     tx.update(regRef,{approvalStatus:'rejected',removedAfterApproval:true,rejectionReason:reason,reviewedByAdminUid:adminUid,reviewedAt:now,updatedAt:now,auditLog:arrayUnion(entry)});
+     tx.set(userRef,{rg:nextRg,rgStatus:nextStatus},{merge:true});
+     if(wasApproved&&evSnap&&evSnap.exists()){
+      tx.update(evRef,{spots:Math.max(0,(+evSnap.data().spots||0)+1)});
+     }
+    });
+    pop(1,T('অংশগ্রহণকারী রিমুভ হয়েছে ও সিট ফেরত যোগ হয়েছে','Participant removed & spot restored'));
+    RMS='';rmRender();
+    if(realUid(rec.uid)){
+     void pushUser({uid:rec.uid,title:'Tournament Registration Cancelled',body:`Your entry for ${rec.tournamentName||'the tournament'} was cancelled: ${reason}`,category:'tournament',route:'events',eventId:rec.tournamentId,registrationId:id,dedupKey:`tr_rem:${id}:${now}`});
+    }
+   }catch(e){pop(0,T('রিমুভ ব্যর্থ: ','Remove failed: ')+(e.message||e.code||e))}
+  }
+ });
+};
+window.archiveRegistration=(type,id,archived)=>{
+ const rec=findRegRec(type,id);if(!rec)return;
+ const col=type==='tournament'?'tournament_registrations':'membership_requests';
+ openConfirmModal({
+  title:archived?T('রেকর্ড আর্কাইভ করবেন?','Archive this record?'):T('রেকর্ড রিস্টোর করবেন?','Restore record to Active?'),
+  confirmText:archived?T('আর্কাইভ','Archive'):T('রিস্টোর','Restore'),
+  html:`<b>${esc(rec.userName||rec.userEmail||rec.uid)}</b> · #${esc(rec.id)}<br><small class="mu">${archived?T('সক্রিয় তালিকা থেকে সরিয়ে আর্কাইভ ট্যাবে রাখা হবে।','Moves this record to the Archived tab without changing user access.'):T('আবার সক্রিয় তালিকায় দেখানো হবে।','Moves this record back to the Active tab.')}</small>`,
+  onConfirm:async()=>{
+   const now=Date.now(),by=auth.currentUser?.email||'admin';
+   if(await ok(updateDoc(doc(db,col,id),{archived:!!archived,archivedAt:archived?now:0,updatedAt:now,auditLog:arrayUnion(buildAuditEntry(archived?'archive':'restore',archived?'Archived record':'Restored record to active',by,now))}))){
+    RMS='';rmRender();draw();
+   }
+  }
+ });
+};
 window.verifyRegPayment=async(type,id,nextPayStatus)=>{
  const rec=findRegRec(type,id);if(!rec)return;
  if(nextPayStatus==='rejected'&&!confirm(T('এই পেমেন্ট রিজেক্ট করবেন?','Reject this payment submission?')))return;
  const col=type==='tournament'?'tournament_registrations':'membership_requests';
- const now=Date.now(),adminUid=auth.currentUser?.uid||'admin';
- const res=await ok(updateDoc(doc(db,col,id),{paymentStatus:nextPayStatus,reviewedByAdminUid:adminUid,reviewedAt:now,updatedAt:now}));
+ const now=Date.now(),adminUid=auth.currentUser?.uid||'admin',by=auth.currentUser?.email||'admin';
+ const res=await ok(updateDoc(doc(db,col,id),{paymentStatus:nextPayStatus,reviewedByAdminUid:adminUid,reviewedAt:now,updatedAt:now,auditLog:arrayUnion(buildAuditEntry('payment_'+nextPayStatus,`Marked payment ${nextPayStatus}`,by,now))}));
  if(res){
   RMS='';rmRender();
   if(realUid(rec.uid)){
@@ -949,7 +2287,7 @@ window.approveRegistration=async(type,id)=>{
  const rec=findRegRec(type,id);if(!rec)return;
  if(!canApproveReg(rec)){pop(0,T('আগে পেমেন্ট ভেরিফাই করুন','Verify payment before approving'));return}
  if(!confirm(T('এই রিকোয়েস্টটি অ্যাপ্রুভ করবেন?','Approve this request?')))return;
- const now=Date.now(),adminUid=auth.currentUser?.uid||'admin';
+ const now=Date.now(),adminUid=auth.currentUser?.uid||'admin',by=auth.currentUser?.email||'admin';
  try{
   if(type==='tournament'){
    await runTransaction(db,async tx=>{
@@ -967,7 +2305,7 @@ window.approveRegistration=async(type,id)=>{
     const prevRg=Array.isArray(ud.rg)?ud.rg:[];
     const nextRg=prevRg.includes(rd.tournamentId)?prevRg:[...prevRg,rd.tournamentId];
     const nextStatus={...(ud.rgStatus||{}),[rd.tournamentId]:'approved'};
-    tx.update(regRef,{approvalStatus:'approved',rejectionReason:'',reviewedByAdminUid:adminUid,reviewedAt:now,updatedAt:now});
+    tx.update(regRef,{approvalStatus:'approved',removedAfterApproval:false,rejectionReason:'',reviewedByAdminUid:adminUid,reviewedAt:now,updatedAt:now,auditLog:arrayUnion(buildAuditEntry('approve','Approved tournament registration',by,now))});
     tx.set(userRef,{rg:nextRg,rgStatus:nextStatus},{merge:true});
     if(evSnap&&evSnap.exists()&&(+evSnap.data().spots||0)>0){
      tx.update(evRef,{spots:Math.max(0,(+evSnap.data().spots||0)-1)});
@@ -989,7 +2327,7 @@ window.approveRegistration=async(type,id)=>{
     if(md.approvalStatus==='approved')throw new Error('Already approved');
     const d=computeMembershipDates(now,md.durationDays||30);
     const userRef=doc(db,'users',md.uid);
-    tx.update(reqRef,{approvalStatus:'approved',rejectionReason:'',reviewedByAdminUid:adminUid,reviewedAt:now,membershipStartDate:d.start,membershipExpiryDate:d.expiry,updatedAt:now});
+    tx.update(reqRef,{approvalStatus:'approved',revoked:false,rejectionReason:'',reviewedByAdminUid:adminUid,reviewedAt:now,membershipStartDate:d.start,membershipExpiryDate:d.expiry,updatedAt:now,auditLog:arrayUnion(buildAuditEntry('approve',`Approved membership (${md.durationDays||30}d)`,by,now))});
     tx.set(userRef,{plan:md.planId,planStatus:'approved',membershipStartDate:d.start,membershipExpiryDate:d.expiry,activeMembershipRequestId:id},{merge:true});
    });
    pop(1,T('মেম্বারশিপ অ্যাপ্রুভ হয়েছে','Membership request approved'));
@@ -1004,7 +2342,7 @@ window.rejectRegistration=async(type,id,reasonInput)=>{
  const rec=findRegRec(type,id);if(!rec)return;
  const reason=String(reasonInput||'').trim()||T('অ্যাডমিন কর্তৃক বাতিল করা হয়েছে','Rejected by admin');
  if(!confirm(T('এই রিকোয়েস্টটি রিজেক্ট করবেন?','Reject this request?')))return;
- const now=Date.now(),adminUid=auth.currentUser?.uid||'admin';
+ const now=Date.now(),adminUid=auth.currentUser?.uid||'admin',by=auth.currentUser?.email||'admin';
  try{
   if(type==='tournament'){
    await runTransaction(db,async tx=>{
@@ -1014,7 +2352,7 @@ window.rejectRegistration=async(type,id,reasonInput)=>{
     const ud=userSnap.exists()?userSnap.data():{};
     const nextRg=(Array.isArray(ud.rg)?ud.rg:[]).filter(x=>x!==rec.tournamentId);
     const nextStatus={...(ud.rgStatus||{}),[rec.tournamentId]:'rejected'};
-    tx.update(regRef,{approvalStatus:'rejected',rejectionReason:reason,reviewedByAdminUid:adminUid,reviewedAt:now,updatedAt:now});
+    tx.update(regRef,{approvalStatus:'rejected',rejectionReason:reason,reviewedByAdminUid:adminUid,reviewedAt:now,updatedAt:now,auditLog:arrayUnion(buildAuditEntry('reject',`Rejected: ${reason}`,by,now))});
     tx.set(userRef,{rg:nextRg,rgStatus:nextStatus},{merge:true});
    });
    pop(1,T('রিজেক্ট করা হয়েছে','Registration rejected'));
@@ -1028,7 +2366,7 @@ window.rejectRegistration=async(type,id,reasonInput)=>{
     const userRef=doc(db,'users',rec.uid);
     const userSnap=await tx.get(userRef);
     const ud=userSnap.exists()?userSnap.data():{};
-    tx.update(reqRef,{approvalStatus:'rejected',rejectionReason:reason,reviewedByAdminUid:adminUid,reviewedAt:now,updatedAt:now});
+    tx.update(reqRef,{approvalStatus:'rejected',rejectionReason:reason,reviewedByAdminUid:adminUid,reviewedAt:now,updatedAt:now,auditLog:arrayUnion(buildAuditEntry('reject',`Rejected: ${reason}`,by,now))});
     if(ud.activeMembershipRequestId===id||ud.planStatus==='pending'){
      tx.set(userRef,{plan:'',planStatus:'rejected',membershipStartDate:0,membershipExpiryDate:0},{merge:true});
     }
@@ -1046,8 +2384,9 @@ setInterval(()=>{if(auth.currentUser)sweep()},20000);
 setInterval(()=>{if(R==='slot'&&!SM&&auth.currentUser)draw()},60000);
 window.savePay=()=>ok(setDoc(doc(db,'config','payment'),Object.fromEntries(['bkash','nagad','upay','rocket'].map(k=>[k,$('#p_'+k).value.trim()])),{merge:true}));
 window.draw=draw;window.$=$;Object.defineProperty(window,'FT',{get:()=>FT,set:v=>FT=v});Object.defineProperty(window,'SP',{get:()=>SP,set:v=>SP=v});Object.defineProperty(window,'DAY',{get:()=>DAY,set:v=>DAY=v});
-Object.defineProperty(window,'TR_Q',{get:()=>TR_Q,set:v=>TR_Q=v});Object.defineProperty(window,'TR_ST',{get:()=>TR_ST,set:v=>TR_ST=v});Object.defineProperty(window,'TR_DT',{get:()=>TR_DT,set:v=>TR_DT=v});
-Object.defineProperty(window,'MR_Q',{get:()=>MR_Q,set:v=>MR_Q=v});Object.defineProperty(window,'MR_ST',{get:()=>MR_ST,set:v=>MR_ST=v});Object.defineProperty(window,'MR_DT',{get:()=>MR_DT,set:v=>MR_DT=v});
-window.__gtAdminHelpers={isMemReqActive,effectiveMemApproval,canApproveReg,computeMembershipDates,computeRegKpis,filterRegList,detectNewRegEvents,normalizeBrandingMediaType,validateBrandingMediaUrl,buildBrandingPayload};
+Object.defineProperty(window,'BK_Q',{get:()=>BK_Q,set:v=>BK_Q=v});Object.defineProperty(window,'BK_SP',{get:()=>BK_SP,set:v=>BK_SP=v});Object.defineProperty(window,'BK_DT',{get:()=>BK_DT,set:v=>BK_DT=v});Object.defineProperty(window,'BK_ARCH',{get:()=>BK_ARCH,set:v=>BK_ARCH=v});
+Object.defineProperty(window,'TR_Q',{get:()=>TR_Q,set:v=>TR_Q=v});Object.defineProperty(window,'TR_ST',{get:()=>TR_ST,set:v=>TR_ST=v});Object.defineProperty(window,'TR_DT',{get:()=>TR_DT,set:v=>TR_DT=v});Object.defineProperty(window,'TR_ARCH',{get:()=>TR_ARCH,set:v=>TR_ARCH=v});
+Object.defineProperty(window,'MR_Q',{get:()=>MR_Q,set:v=>MR_Q=v});Object.defineProperty(window,'MR_ST',{get:()=>MR_ST,set:v=>MR_ST=v});Object.defineProperty(window,'MR_DT',{get:()=>MR_DT,set:v=>MR_DT=v});Object.defineProperty(window,'MR_ARCH',{get:()=>MR_ARCH,set:v=>MR_ARCH=v});
+window.__gtAdminHelpers={isMemReqActive,effectiveMemApproval,canApproveReg,computeMembershipDates,computeRegKpis,filterRegList,detectNewRegEvents,normalizeBrandingMediaType,validateBrandingMediaUrl,validateThemeVariant,buildBrandingPayload,extractIframeSrc,normalizeCarouselType,validateCarouselMediaUrl,normalizeCarouselItems,buildAuditEntry,buildBookingAuditEntry,filterRecordsByArchiveAndQuery,parseBookingHoursInput,filterBookingsList,filterUsersForNotification,resolveNotificationRoute,buildNotificationPayload,normalizeGameOrientation,isPrivateOrLocalHost,validateGameUrl,slugifyGameId,parseGamesConfigDoc,validateGameEntry,reorderGamesList,buildGamesConfigPayload,aggregateGameStatsFromUsers,filterAdminGames,formatAdminPlaytime};
 applyTheme();nav();
 </script></body></html>
