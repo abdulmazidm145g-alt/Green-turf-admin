@@ -305,7 +305,7 @@ video.ci-prev{height:auto;max-height:220px;min-height:120px;object-fit:contain;b
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,collectionGroup,doc,setDoc,deleteDoc,onSnapshot,writeBatch,addDoc,updateDoc,deleteField,runTransaction,arrayUnion}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,collection,collectionGroup,doc,getDoc,getDocFromServer,setDoc,deleteDoc,onSnapshot,writeBatch,addDoc,updateDoc,deleteField,runTransaction,arrayUnion}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const ADMINS=['greenturf121@gmail.com']; /* <-- নিজের admin email */
 const PUSH_WORKER_URL='https://green-turf-push.greenturf121.workers.dev';
 const app=initializeApp({apiKey:"AIzaSyCca1PWXnrW8XV_o69fyDdxelr1GM_yLi4",authDomain:"green-turf-86d36.firebaseapp.com",projectId:"green-turf-86d36",storageBucket:"green-turf-86d36.firebasestorage.app",messagingSenderId:"57008159263",appId:"1:57008159263:web:1a770c8f5b1c14bd9f732a"});
@@ -388,7 +388,38 @@ const I={chat:'M21 12a8 8 0 01-11.8 7L3 21l2-5.2A8 8 0 1121 12z',dash:'M3 12l9-9
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
 const NAV=[['dash','ড্যাশবোর্ড','Dashboard','dash'],['book','বুকিং','Bookings','book'],['slot','স্লট','Slots','slot'],['ana','অ্যানালিটিক্স','Analytics','ana'],['edit','কনটেন্ট','Content','edit']];
 const MORE=[['branding','Powered By ব্র্যান্ডিং','Powered By Branding','star'],['tournReqs','টুর্নামেন্ট রিকোয়েস্ট','Tournament Reqs','cup'],['memReqs','মেম্বারশিপ রিকোয়েস্ট','Membership Reqs','star'],['fin','হিসাব','Finance','fin'],['plans','মেম্বারশিপ','Membership','star'],['games','গেম জোন','Game Zone','game'],['support','সাপোর্ট চ্যাট','Support chat','chat'],['live','লাইভ ম্যাচ','Live match','cup'],['events','টুর্নামেন্ট','Tournaments','cup'],['pay','পেমেন্ট নম্বর','Payment numbers','pay'],['notify','নোটিফিকেশন','Notifications','chat'],['set','সেটিংস','Settings','set'],['out','লগআউট','Logout','out']];
-let CHATS=[],SMSG=[],SUPID='',SUPD='',SMU=null,LVD=null,R='dash',SITE={},BRANDING=null,BR_DRAFT=null,GAMES=[],GAMES_META={updatedAt:0,updatedBy:''},PLANS=[],EVS=[],BK=[],SLOTS=[],FIN=[],USERS=[],LOGINS=[],TOURN_REGS=[],MEM_REQS=[],DR=null,DRD=0,DRM={plans:{},events:{}},PAY={},SP='football',DAY=dk(new Date()),FT='all',un=[];
+let CHATS=[],SMSG=[],SUPID='',SUPD='',SMU=null,LVD=null,R='dash',SITE={},BRANDING=null,BR_DRAFT=null,BR_DIRTY={light:false,dark:false},GAMES=[],GAMES_META={updatedAt:0,updatedBy:''},PLANS=[],EVS=[],BK=[],SLOTS=[],FIN=[],USERS=[],LOGINS=[],TOURN_REGS=[],MEM_REQS=[],DR=null,DRD=0,DR_CAROUSEL_DIRTY=0,DRM={plans:{},events:{}},PAY={},SP='football',DAY=dk(new Date()),FT='all',un=[];
+function sanitizeUrlForLog(rawUrl){
+ const s=String(rawUrl||'').trim();
+ if(!s)return'';
+ try{const u=new URL(s);return`${u.origin}${u.pathname}`}catch(e){return s.split('?')[0].split('#')[0].slice(0,160)}
+}
+function syncLog(op,path,details={}){
+ try{
+  const safe={op:String(op||'EVENT'),path:String(path||''),ts:Date.now()};
+  if(details.id!==undefined)safe.id=String(details.id);
+  if(details.theme!==undefined)safe.theme=String(details.theme);
+  if(details.url!==undefined)safe.url=sanitizeUrlForLog(details.url);
+  if(details.prevUrl!==undefined)safe.prevUrl=sanitizeUrlForLog(details.prevUrl);
+  if(details.count!==undefined)safe.count=+details.count||0;
+  if(details.enabled!==undefined)safe.enabled=!!details.enabled;
+  if(details.status!==undefined)safe.status=String(details.status);
+  if(details.source!==undefined)safe.source=String(details.source);
+  if(details.updatedAt!==undefined)safe.updatedAt=+details.updatedAt||0;
+  if(details.evicted!==undefined)safe.evicted=+details.evicted||0;
+  if(details.error!==undefined)safe.error=String(details.error).slice(0,180);
+  if(typeof console!=='undefined'&&console.info)console.info('[GreenTurfSync]',safe);
+ }catch(e){}
+}
+async function fetchLatestDocFromServer(ref){
+ try{
+  const snap=await getDocFromServer(ref);
+  return{exists:snap.exists(),data:snap.exists()?(snap.data()||{}):null,source:'SERVER'};
+ }catch(e){
+  const snap=await getDoc(ref);
+  return{exists:snap.exists(),data:snap.exists()?(snap.data()||{}):null,source:snap.metadata?.fromCache?'CACHE':'SERVER'};
+ }
+}
 let TRI=0,MRI=0,KNOWN_TR=new Set(),KNOWN_MR=new Set(),TR_Q='',TR_ST='all',TR_DT='all',TR_ARCH='active',MR_Q='',MR_ST='all',MR_DT='all',MR_ARCH='active',BK_Q='',BK_SP='all',BK_DT='all',BK_ARCH='active',RM=null,RMS='';
 let GZ_UI={q:'',status:'all',cat:'all',editingId:null,draft:null,previewTheme:'dark',previewTab:'details',shotInput:'',saving:false};
 const GZ_CATEGORIES=['Sports','Arcade','Action','Puzzle','Racing','Strategy','Board','Casual'];
@@ -433,7 +464,7 @@ window.login=()=>{if(LGBUSY)return;const e=$('#em').value.trim(),p=$('#pw').valu
 window.side=v=>$('#side').classList.toggle('on',!!v);
 onAuthStateChanged(auth,async u=>{const L=$('#login'),b=$('#lgb');
 if(u&&!ADMINS.includes(u.email)){await signOut(auth);lgFail(lgMsg('not-admin'));return}
-un.forEach(f=>f());un=[];BKI=0;TRI=0;MRI=0;KNOWN_PEND.clear();KNOWN_TR.clear();KNOWN_MR.clear();TOURN_REGS=[];MEM_REQS=[];BRANDING=null;BR_DRAFT=null;
+un.forEach(f=>f());un=[];BKI=0;TRI=0;MRI=0;KNOWN_PEND.clear();KNOWN_TR.clear();KNOWN_MR.clear();TOURN_REGS=[];MEM_REQS=[];BRANDING=null;BR_DRAFT=null;BR_DIRTY={light:false,dark:false};DR=null;DRD=0;DR_CAROUSEL_DIRTY=0;
 if(u){if(LGBUSY){LGBUSY=0;b.classList.remove('ld');b.classList.add('okk');setTimeout(()=>{L.classList.add('out');setTimeout(()=>{L.style.display='none'},550)},750)}else L.style.display='none';start()}
 else{L.style.display='grid';void L.offsetWidth;L.classList.remove('out');b.classList.remove('okk','ld');b.disabled=false;$('#pw').value='';$('#lgerr').textContent=''}});
 function notifyAdminNewBooking(nb){
@@ -579,12 +610,18 @@ function normalizeVideoMeta(raw){
  if(raw.fileHash)out.fileHash=String(raw.fileHash).trim().slice(0,128);
  return Object.keys(out).length?out:null;
 }
-function validateThemeVariant(variant,label){
+function validateThemeVariant(variant,label,fallbackUpdatedAt=0){
  const enabled=!!variant?.enabled;
  const mediaType=normalizeBrandingMediaType(variant?.mediaType||'image');
  const rawUrl=String(variant?.mediaUrl||'').trim();
  const meta=mediaType==='video'?normalizeVideoMeta(variant?.videoMeta):null;
- const attach=obj=>meta?{...obj,videoMeta:meta}:obj;
+ const ts=Math.max(0,Math.floor(ms(variant?.updatedAt)||(+fallbackUpdatedAt||0)));
+ const attach=obj=>{
+  const out={...obj};
+  if(meta)out.videoMeta=meta;
+  if(ts>0)out.updatedAt=ts;
+  return out;
+ };
  if(enabled){
   const v=validateBrandingMediaUrl(mediaType,rawUrl);
   if(!v.ok)throw new Error((label?label+': ':'')+v.reason);
@@ -595,10 +632,26 @@ function validateThemeVariant(variant,label){
   if(!v.ok)throw new Error((label?label+': ':'')+v.reason);
   return attach({enabled:false,mediaType:v.mode,mediaUrl:v.url});
  }
- return{enabled:false,mediaType,mediaUrl:''};
+ return ts>0?{enabled:false,mediaType,mediaUrl:'',updatedAt:ts}:{enabled:false,mediaType,mediaUrl:''};
+}
+function extractBrandingVariantFromDoc(rawDoc,theme){
+ const key=theme==='dark'?'dark':'light';
+ const empty={enabled:false,mediaType:'image',mediaUrl:''};
+ if(!rawDoc||typeof rawDoc!=='object')return empty;
+ const hasSplit=!!(rawDoc.light||rawDoc.dark);
+ const src=hasSplit?rawDoc[key]:rawDoc;
+ if(!src||typeof src!=='object')return empty;
+ const mediaType=normalizeBrandingMediaType(src.mediaType||'image');
+ const vm=mediaType==='video'?normalizeVideoMeta(src.videoMeta):null;
+ const ts=Math.max(0,Math.floor(ms(src.updatedAt)||0));
+ const out={enabled:!!src.enabled,mediaType,mediaUrl:String(src.mediaUrl||'').trim()};
+ if(vm)out.videoMeta=vm;
+ if(ts>0)out.updatedAt=ts;
+ return out;
 }
 function buildBrandingPayload(draft,adminEmail,nowMs=Date.now()){
  const by=String(adminEmail||'admin');
+ const now=Math.max(1,Math.floor(+nowMs||Date.now()));
  if(draft&&typeof draft==='object'&&(draft.light!==undefined||draft.dark!==undefined)){
   const light=validateThemeVariant(draft.light||{enabled:false,mediaType:'image',mediaUrl:''},'Light Mode');
   const dark=validateThemeVariant(draft.dark||{enabled:false,mediaType:'image',mediaUrl:''},'Dark Mode');
@@ -606,30 +659,44 @@ function buildBrandingPayload(draft,adminEmail,nowMs=Date.now()){
   const topEnabled=!!primary;
   const topType=primary?primary.mediaType:(dark.mediaUrl?dark.mediaType:(light.mediaUrl?light.mediaType:'image'));
   const topUrl=primary?primary.mediaUrl:(dark.mediaUrl||light.mediaUrl||'');
-  return{enabled:topEnabled,mediaType:topType,mediaUrl:topUrl,light,dark,updatedAt:nowMs,updatedBy:by};
+  return{enabled:topEnabled,mediaType:topType,mediaUrl:topUrl,light,dark,updatedAt:now,updatedBy:by};
  }
  const single=validateThemeVariant(draft||{enabled:false,mediaType:'image',mediaUrl:''},'');
- return{enabled:single.enabled,mediaType:single.mediaType,mediaUrl:single.mediaUrl,updatedAt:nowMs,updatedBy:by};
+ return{enabled:single.enabled,mediaType:single.mediaType,mediaUrl:single.mediaUrl,updatedAt:now,updatedBy:by};
+}
+function mergeBrandingThemeUpdate(serverDoc,theme,nextVariant,adminEmail,nowMs=Date.now()){
+ const target=theme==='dark'?'dark':'light';
+ const other=target==='dark'?'light':'dark';
+ const now=Math.max(1,Math.floor(+nowMs||Date.now()));
+ const preservedOtherRaw=extractBrandingVariantFromDoc(serverDoc,other);
+ let preservedOther;
+ try{
+  preservedOther=validateThemeVariant(preservedOtherRaw,other==='dark'?'Dark Mode':'Light Mode');
+ }catch(e){
+  preservedOther={enabled:false,mediaType:'image',mediaUrl:''};
+  if(preservedOtherRaw.updatedAt>0)preservedOther.updatedAt=preservedOtherRaw.updatedAt;
+ }
+ const validatedTarget=validateThemeVariant({...(nextVariant||{enabled:false,mediaType:'image',mediaUrl:''}),updatedAt:now},target==='dark'?'Dark Mode':'Light Mode',now);
+ const pair=target==='dark'?{light:preservedOther,dark:validatedTarget}:{light:validatedTarget,dark:preservedOther};
+ return buildBrandingPayload(pair,adminEmail,now);
+}
+function syncBrandingDraftFromServer(serverDoc){
+ const nextLight=extractBrandingVariantFromDoc(serverDoc,'light');
+ const nextDark=extractBrandingVariantFromDoc(serverDoc,'dark');
+ if(!BR_DRAFT){
+  BR_DRAFT={light:nextLight,dark:nextDark};
+  return BR_DRAFT;
+ }
+ if(!BR_DIRTY.light)BR_DRAFT.light=nextLight;
+ if(!BR_DIRTY.dark)BR_DRAFT.dark=nextDark;
+ return BR_DRAFT;
 }
 function brState(){
  if(BR_DRAFT)return BR_DRAFT;
- const hasSplit=!!(BRANDING&&(BRANDING.light||BRANDING.dark));
- const mk=(raw,fb)=>{
-  const mediaType=normalizeBrandingMediaType(raw?.mediaType??fb?.mediaType??'image');
-  const vm=mediaType==='video'?normalizeVideoMeta(raw?.videoMeta??fb?.videoMeta):null;
-  const o={enabled:!!(raw?.enabled??fb?.enabled),mediaType,mediaUrl:String(raw?.mediaUrl??fb?.mediaUrl??'')};
-  if(vm)o.videoMeta=vm;
-  return o;
+ BR_DRAFT={
+  light:extractBrandingVariantFromDoc(BRANDING,'light'),
+  dark:extractBrandingVariantFromDoc(BRANDING,'dark')
  };
- if(hasSplit){
-  BR_DRAFT={
-   light:BRANDING.light?mk(BRANDING.light):{enabled:false,mediaType:'image',mediaUrl:''},
-   dark:BRANDING.dark?mk(BRANDING.dark):{enabled:false,mediaType:'image',mediaUrl:''}
-  };
- }else{
-  const legacy=BRANDING?mk(BRANDING):{enabled:false,mediaType:'image',mediaUrl:''};
-  BR_DRAFT={light:{...legacy},dark:{...legacy}};
- }
  return BR_DRAFT;
 }
 function brThemeValid(v){
@@ -643,9 +710,10 @@ function brPreviewHtml(modeKey,v){
  const res=validateBrandingMediaUrl(v.mediaType,v.mediaUrl);
  if(!res.url)return`<div class="br-box ${cls}" style="opacity:.75"><small style="opacity:.75">${T('কোনো মিডিয়া কনফিগার করা হয়নি — এই থিমে লুকানো থাকবে','No media configured — hidden in this theme')}</small></div>`;
  if(!res.ok)return`<div class="br-err">⚠ ${esc(res.reason)}</div>`;
+ const mKey=`${res.url}#${+v.updatedAt||0}`;
  const media=res.mode==='video'
-  ?`<video src="${esc(res.url)}" autoplay loop muted playsinline controlslist="nodownload" onerror="const e=this.closest('.br-box')?.nextElementSibling;if(e)e.textContent='${T('ভিডিও লোড হয়নি — ভিডিও পুনরায় আপলোড বা ফরম্যাট চেক করুন','Could not load video — please re-upload or check format')}'"></video>`
-  :`<img src="${esc(res.url)}" alt="Powered By ${modeKey} preview" onerror="const e=this.closest('.br-box')?.nextElementSibling;if(e)e.textContent='${T('ইমেজ লোড হয়নি — সরাসরি ইমেজ লিংক দিন','Could not load image — use a direct image link')}'">`;
+  ?`<video data-media-key="${esc(mKey)}" src="${esc(res.url)}" autoplay loop muted playsinline controlslist="nodownload" onerror="const e=this.closest('.br-box')?.nextElementSibling;if(e)e.textContent='${T('ভিডিও লোড হয়নি — ভিডিও পুনরায় আপলোড বা ফরম্যাট চেক করুন','Could not load video — please re-upload or check format')}'"></video>`
+  :`<img data-media-key="${esc(mKey)}" src="${esc(res.url)}" alt="Powered By ${modeKey} preview" onerror="const e=this.closest('.br-box')?.nextElementSibling;if(e)e.textContent='${T('ইমেজ লোড হয়নি — সরাসরি ইমেজ লিংক দিন','Could not load image — use a direct image link')}'">`;
  return`<div class="br-box ${cls}" style="opacity:${v.enabled?1:.58}">
   <small style="font-size:10.5px;opacity:.65;letter-spacing:.08em;text-transform:uppercase">${T('হোম ফুটার (এক লাইন, ফ্রেমলেস)','Home Footer (single-line, frameless)')}</small>
   <div class="br-inline"><span class="br-inline-lbl">POWERED BY</span>${media}</div>
@@ -655,6 +723,7 @@ function brPreviewHtml(modeKey,v){
 }
 window.brSet=(theme,k,val)=>{
  const s=brState();if(!s[theme])return;
+ BR_DIRTY[theme]=true;
  if(k==='mediaType'){
   const nextType=normalizeBrandingMediaType(val);
   if(s[theme].mediaType!==nextType){
@@ -667,20 +736,75 @@ window.brSet=(theme,k,val)=>{
  }
  draw();
 };
-window.brUrlInput=(theme,val)=>{const s=brState();if(!s[theme])return;s[theme].mediaUrl=val;const el=$('#br_prev_'+theme);if(el)el.innerHTML=brPreviewHtml(theme,s[theme]);const btn=$('#br_save_btn');if(btn)btn.disabled=!brCanSaveAll(s)};
-window.brCopyTheme=(from,to)=>{const s=brState();s[to]={...s[from],...(s[from]?.videoMeta?{videoMeta:{...s[from].videoMeta}}:{})};toast(T('কপি করা হয়েছে — সেভ করুন','Copied — remember to save'));draw()};
-window.brClearTheme=theme=>{const s=brState();vuCancel('brand_'+theme,true);s[theme]={enabled:false,mediaType:'image',mediaUrl:''};toast(T('রিসেট হয়েছে — সেভ করুন','Reset — remember to save'));draw()};
+window.brUrlInput=(theme,val)=>{const s=brState();if(!s[theme])return;BR_DIRTY[theme]=true;s[theme].mediaUrl=val;const el=$('#br_prev_'+theme);if(el)el.innerHTML=brPreviewHtml(theme,s[theme]);const btn=$('#br_save_btn');if(btn)btn.disabled=!brCanSaveAll(s)||vuHasActiveUpload('brand_')};
+window.brCopyTheme=(from,to)=>{const s=brState();BR_DIRTY[to]=true;s[to]={...s[from],...(s[from]?.videoMeta?{videoMeta:{...s[from].videoMeta}}:{})};toast(T('কপি করা হয়েছে — সেভ করুন','Copied — remember to save'));draw()};
+window.brClearTheme=async theme=>{
+ const tKey=theme==='dark'?'dark':'light';
+ const s=brState();
+ vuCancel('brand_'+tKey,true);
+ const prevUrl=String(s[tKey]?.mediaUrl||BRANDING?.[tKey]?.mediaUrl||'').trim();
+ const evicted=prevUrl?vidCacheEvictByUrl(prevUrl):0;
+ const cleared={enabled:false,mediaType:'image',mediaUrl:''};
+ const saved=await persistBrandingTheme(tKey,'DELETE',cleared,{prevUrl,evicted});
+ if(saved){
+  delete VU_STATE['brand_'+tKey];
+  toast(T(
+   `✓ ${tKey==='dark'?'Dark':'Light'} ব্র্যান্ডিং মুছে Firestore-এ সেভ হয়েছে`,
+   `✓ ${tKey==='dark'?'Dark':'Light'} branding cleared & saved`
+  ));
+ }else{
+  s[tKey]=cleared;
+  BR_DIRTY[tKey]=true;
+ }
+ draw();
+};
 window.saveBranding=async()=>{
  if(vuHasActiveUpload('brand_')){toast(T('ভিডিও আপলোড শেষ হওয়া পর্যন্ত অপেক্ষা করুন','Wait for the video upload to finish'));return}
+ const st=brState();
+ const ref=doc(db,'config','branding');
+ const now=Date.now();
+ const by=auth.currentUser?.email||'admin';
  try{
-  const payload=buildBrandingPayload(brState(),auth.currentUser?.email||'admin',Date.now());
-  if(await ok(setDoc(doc(db,'config','branding'),payload))){BR_DRAFT=null;draw()}
- }catch(e){toast(e.message||String(e))}
+  const latest=await fetchLatestDocFromServer(ref);
+  const serverDoc=latest.exists?latest.data:BRANDING;
+  const lightPrev=extractBrandingVariantFromDoc(serverDoc,'light');
+  const darkPrev=extractBrandingVariantFromDoc(serverDoc,'dark');
+  const lightChanged=BR_DIRTY.light||lightPrev.enabled!==!!st.light.enabled||lightPrev.mediaType!==st.light.mediaType||lightPrev.mediaUrl!==String(st.light.mediaUrl||'').trim();
+  const darkChanged=BR_DIRTY.dark||darkPrev.enabled!==!!st.dark.enabled||darkPrev.mediaType!==st.dark.mediaType||darkPrev.mediaUrl!==String(st.dark.mediaUrl||'').trim();
+  const lightInput=lightChanged?{...st.light,updatedAt:now}:lightPrev;
+  const darkInput=darkChanged?{...st.dark,updatedAt:now}:darkPrev;
+  const payload=buildBrandingPayload({light:lightInput,dark:darkInput},by,now);
+  const r=await ok(setDoc(ref,payload));
+  if(r){
+   if(lightPrev.mediaUrl&&lightPrev.mediaUrl!==payload.light.mediaUrl)vidCacheEvictByUrl(lightPrev.mediaUrl);
+   if(darkPrev.mediaUrl&&darkPrev.mediaUrl!==payload.dark.mediaUrl)vidCacheEvictByUrl(darkPrev.mediaUrl);
+   const confirmed=await fetchLatestDocFromServer(ref);
+   BRANDING=confirmed.exists?confirmed.data:payload;
+   BR_DIRTY={light:false,dark:false};
+   BR_DRAFT=null;
+   syncLog('UPDATE','config/branding',{status:'OK',updatedAt:payload.updatedAt,enabled:payload.enabled,theme:lightChanged&&darkChanged?'light+dark':(darkChanged?'dark':'light')});
+   draw();
+  }else{
+   syncLog('UPDATE','config/branding',{status:'FAILED',error:'setDoc rejected'});
+  }
+ }catch(e){
+  syncLog('UPDATE','config/branding',{status:'FAILED',error:e?.code||e?.message||String(e)});
+  toast(e.message||String(e));
+ }
 };
 window.removeBranding=async()=>{
  if(!confirm(T('Light ও Dark উভয় Powered By ব্র্যান্ডিং মুছে ফেলবেন?','Remove both Light and Dark Powered By branding from the app?')))return;
  vuCancel('brand_light',true);vuCancel('brand_dark',true);
- if(await ok(deleteDoc(doc(db,'config','branding')))){BRANDING=null;BR_DRAFT=null;draw()}
+ const oldUrls=[BRANDING?.mediaUrl,BRANDING?.light?.mediaUrl,BRANDING?.dark?.mediaUrl,BR_DRAFT?.light?.mediaUrl,BR_DRAFT?.dark?.mediaUrl].filter(Boolean);
+ let evicted=0;oldUrls.forEach(u=>{evicted+=vidCacheEvictByUrl(u)});
+ if(await ok(deleteDoc(doc(db,'config','branding')))){
+  BRANDING=null;BR_DRAFT=null;BR_DIRTY={light:false,dark:false};
+  delete VU_STATE.brand_light;delete VU_STATE.brand_dark;
+  syncLog('DELETE','config/branding',{status:'OK',evicted});
+  draw();
+ }else{
+  syncLog('DELETE','config/branding',{status:'FAILED',evicted});
+ }
 };
 
 /* ===== Reusable Cloudinary Direct Video Upload Engine (Unsigned, NO API key/secret) ===== */
@@ -801,6 +925,7 @@ function friendlyCloudinaryVideoError(status,rawText){
  if(status)return T(`আপলোড ব্যর্থ হয়েছে (HTTP ${status})। আবার চেষ্টা করুন।`,`Upload failed (HTTP ${status}). Please try again.`);
  return T('নেটওয়ার্ক সমস্যার কারণে ভিডিও আপলোড ব্যর্থ হয়েছে। ইন্টারনেট চেক করে আবার চেষ্টা করুন।','Network error during video upload. Check your connection and try again.');
 }
+const DELETED_VIDEO_URLS=new Set();
 function loadVideoUploadCache(){
  try{
   const raw=localStorage.getItem(CLD_VIDEO_CACHE_KEY);
@@ -811,9 +936,13 @@ function loadVideoUploadCache(){
 function vidCacheGet(fileKey){
  if(!fileKey)return null;
  const scoped=`${CLD_CLOUD_NAME}:${CLD_VIDEO_PRESET}:${fileKey}`;
- if(CLD_VIDEO_MEM_CACHE.has(scoped))return CLD_VIDEO_MEM_CACHE.get(scoped);
+ if(CLD_VIDEO_MEM_CACHE.has(scoped)){
+  const hit=CLD_VIDEO_MEM_CACHE.get(scoped);
+  if(hit?.url&&!DELETED_VIDEO_URLS.has(hit.url))return hit;
+  CLD_VIDEO_MEM_CACHE.delete(scoped);
+ }
  const stored=loadVideoUploadCache()[scoped];
- if(stored&&stored.url&&validateBrandingMediaUrl('video',stored.url).ok){
+ if(stored&&stored.url&&!DELETED_VIDEO_URLS.has(stored.url)&&validateBrandingMediaUrl('video',stored.url).ok){
   CLD_VIDEO_MEM_CACHE.set(scoped,stored);
   return stored;
  }
@@ -821,8 +950,11 @@ function vidCacheGet(fileKey){
 }
 function vidCacheSet(fileKey,entry){
  if(!fileKey||!entry?.url)return;
+ const cleanUrl=String(entry.url).trim();
+ if(!cleanUrl)return;
+ DELETED_VIDEO_URLS.delete(cleanUrl);
  const scoped=`${CLD_CLOUD_NAME}:${CLD_VIDEO_PRESET}:${fileKey}`;
- const val={url:entry.url,videoMeta:normalizeVideoMeta({...entry.videoMeta,fileHash:fileKey}),ts:Date.now()};
+ const val={url:cleanUrl,videoMeta:normalizeVideoMeta({...entry.videoMeta,fileHash:fileKey}),ts:Date.now()};
  CLD_VIDEO_MEM_CACHE.set(scoped,val);
  try{
   const all=loadVideoUploadCache();
@@ -832,6 +964,29 @@ function vidCacheSet(fileKey,entry){
   keys.slice(0,30).forEach(k=>{trimmed[k]=all[k]});
   localStorage.setItem(CLD_VIDEO_CACHE_KEY,JSON.stringify(trimmed));
  }catch(e){}
+}
+function vidCacheEvictByUrl(rawUrl){
+ const target=String(rawUrl||'').trim();
+ if(!target)return 0;
+ DELETED_VIDEO_URLS.add(target);
+ let removed=0;
+ for(const [k,v] of [...CLD_VIDEO_MEM_CACHE.entries()]){
+  if(String(v?.url||'').trim()===target){CLD_VIDEO_MEM_CACHE.delete(k);removed++}
+ }
+ try{
+  const all=loadVideoUploadCache();
+  let changed=false;
+  for(const k of Object.keys(all)){
+   if(String(all[k]?.url||'').trim()===target){delete all[k];changed=true;removed++}
+  }
+  if(changed)localStorage.setItem(CLD_VIDEO_CACHE_KEY,JSON.stringify(all));
+ }catch(e){}
+ return removed;
+}
+function vidCacheClearAll(){
+ CLD_VIDEO_MEM_CACHE.clear();
+ DELETED_VIDEO_URLS.clear();
+ try{localStorage.removeItem(CLD_VIDEO_CACHE_KEY)}catch(e){}
 }
 async function computeVideoFileKey(file){
  const size=Number(file?.size||0);
@@ -867,20 +1022,26 @@ async function computeVideoFileKey(file){
  }catch(e){}
  return`meta_${size}_${lm}_${name.slice(0,60)}`;
 }
-function findExistingUploadedVideoByHash(fileHash){
- if(!fileHash)return null;
+function findExistingUploadedVideoByHash(fileHash,{excludeUrls=[]}={}){
+ // Only deduplicate using cryptographic SHA-256 hashes — weak metadata keys risk collisions on replace
+ if(!fileHash||!String(fileHash).startsWith('sha256_'))return null;
+ const excluded=new Set((excludeUrls||[]).map(u=>String(u||'').trim()).filter(Boolean));
+ const isAllowed=u=>{
+  const clean=String(u||'').trim();
+  return !!clean&&!excluded.has(clean)&&!DELETED_VIDEO_URLS.has(clean)&&validateBrandingMediaUrl('video',clean).ok;
+ };
  const cached=vidCacheGet(fileHash);
- if(cached)return cached;
+ if(cached&&isAllowed(cached.url))return cached;
  const check=(u,vm)=>{
-  if(u&&vm?.fileHash===fileHash&&validateBrandingMediaUrl('video',u).ok)return{url:u,videoMeta:normalizeVideoMeta(vm)};
+  if(vm?.fileHash===fileHash&&isAllowed(u))return{url:String(u).trim(),videoMeta:normalizeVideoMeta(vm)};
   return null;
  };
  const br=BRANDING||{};
- for(const v of [br.light,br.dark,BR_DRAFT?.light,BR_DRAFT?.dark]){
+ for(const v of [br.light,br.dark]){
   const hit=check(v?.mediaUrl,v?.videoMeta);
   if(hit)return hit;
  }
- for(const it of [...(SITE?.carouselItems||[]),...(DR?.carouselItems||[])]){
+ for(const it of (SITE?.carouselItems||[])){
   const hit=check(it?.url,it?.videoMeta);
   if(hit)return hit;
  }
@@ -998,7 +1159,7 @@ function renderVideoUploadWidget({slotKey,url='',videoMeta=null,legacyEmbed=fals
   if(meta?.bytes)chips.push(`<span class="vu-chip">${esc(formatVideoBytes(meta.bytes))}</span>`);
   return`<div class="vu-box ${compact?'compact':''}" id="vu_box_${id}" ondragover="vuDrag(event,'${id}',true)" ondragleave="vuDrag(event,'${id}',false)" ondrop="vuDrop(event,'${esc(slotKey)}','${id}')">${fileInput}
    <div class="vu-stage">
-    <video class="vu-prev-vid" src="${esc(cleanUrl)}" autoplay loop muted playsinline controls preload="metadata" onerror="const n=this.parentElement?.nextElementSibling;if(n&&!n.dataset.err){n.dataset.err='1';n.insertAdjacentHTML('beforeend','<span class=&quot;vu-chip warn&quot;>⚠ Preview unavailable</span>')}"></video>
+    <video class="vu-prev-vid" data-media-key="${esc(cleanUrl)}#${+meta?.uploadedAt||0}" src="${esc(cleanUrl)}" autoplay loop muted playsinline controls preload="metadata" onerror="const n=this.parentElement?.nextElementSibling;if(n&&!n.dataset.err){n.dataset.err='1';n.insertAdjacentHTML('beforeend','<span class=&quot;vu-chip warn&quot;>⚠ Preview unavailable</span>')}"></video>
    </div>
    <div class="vu-meta">${chips.join('')}</div>
    <div class="vu-acts">
@@ -1043,45 +1204,75 @@ function vuRefreshSlot(slotKey){
  if(slotKey.startsWith('carousel_')){
   const itemId=slotKey.slice('carousel_'.length);
   const a=dr().carouselItems;
-  const idx=a.findIndex(x=>x.id===itemId);
-  if(idx>=0){
-   const it=a[idx];
-   const wrap=$('#ci_vu_'+idx);
+  const it=a.find(x=>x.id===itemId);
+  if(it){
+   const wrap=$('#ci_vu_'+vuDomId(itemId));
    if(wrap)wrap.innerHTML=renderVideoUploadWidget({slotKey,url:it.url,videoMeta:it.videoMeta,legacyEmbed:it.type==='video_embed',saved:!!it._saved});
   }
  }
 }
-async function vuPersistBranding(theme){
- const bs=brState();
- if(!brCanSaveAll(bs)){
-  toast(T('ভিডিও আপলোড হয়েছে! অন্য থিম সম্পূর্ণ করে "সেভ করুন" বাটনে চাপুন।','Video uploaded! Finish the other theme and tap Save Branding.'));
-  return false;
- }
+async function persistBrandingTheme(theme,op,nextVariant,{prevUrl='',evicted=0,silent=false}={}){
+ const tKey=theme==='dark'?'dark':'light';
+ const ref=doc(db,'config','branding');
+ const now=Date.now();
+ const by=auth.currentUser?.email||'admin';
  try{
-  const payload=buildBrandingPayload(bs,auth.currentUser?.email||'admin',Date.now());
-  await setDoc(doc(db,'config','branding'),payload);
-  toast(T('✓ ভিডিও আপলোড ও Firestore-এ সেভ হয়েছে','✓ Video uploaded & saved to Firestore'));
+  const latest=await fetchLatestDocFromServer(ref);
+  const serverDoc=latest.exists?latest.data:BRANDING;
+  const payload=mergeBrandingThemeUpdate(serverDoc,tKey,nextVariant,by,now);
+  await setDoc(ref,payload);
+  const confirmed=await fetchLatestDocFromServer(ref);
+  BRANDING=confirmed.exists?confirmed.data:payload;
+  BR_DIRTY[tKey]=false;
+  syncBrandingDraftFromServer(BRANDING);
+  syncLog(op,'config/branding',{theme:tKey,enabled:payload[tKey]?.enabled,url:payload[tKey]?.mediaUrl||'',prevUrl,updatedAt:payload.updatedAt,evicted,status:'OK',source:confirmed.source});
+  if(!silent&&op!=='DELETE'){
+   toast(T(
+    `✓ ${tKey==='dark'?'Dark':'Light'} ভিডিও আপলোড ও Firestore-এ সেভ হয়েছে`,
+    `✓ ${tKey==='dark'?'Dark':'Light'} video uploaded & saved to Firestore`
+   ));
+  }
   return true;
  }catch(e){
-  toast(T('ভিডিও আপলোড হয়েছে, কিন্তু সেভ ব্যর্থ — "সেভ করুন" চাপুন: ','Video uploaded, save failed — tap Save: ')+(e.code||e.message));
+  const errMsg=e?.code||e?.message||String(e);
+  syncLog(op,'config/branding',{theme:tKey,url:nextVariant?.mediaUrl||'',prevUrl,evicted,status:'FAILED',error:errMsg});
+  toast(T('Firestore সেভ ব্যর্থ হয়েছে: ','Firestore save failed: ')+errMsg);
   return false;
  }
 }
-async function vuPersistCarousel(){
+async function persistCarouselMutation(op,payload,{prevUrl='',evicted=0,silent=false}={}){
+ const ref=doc(db,'config','site');
+ const now=Date.now();
  try{
-  const D=dr();
-  const validList=D.carouselItems.filter(it=>{
-   const clean=extractIframeSrc(it.url);
-   return !!clean&&validateCarouselMediaUrl(it.type,clean).ok;
-  });
-  const norm=normalizeCarouselItems(validList,[]);
-  const syncedSlides=norm.slides.length?norm.slides:(validList.length?[]:(SITE.slides||DEMO.slides));
-  await setDoc(doc(db,'config','site'),{carouselItems:norm.carouselItems,slides:syncedSlides},{merge:true});
-  SITE={...SITE,carouselItems:norm.carouselItems,slides:syncedSlides};
-  toast(T('✓ ভিডিও আপলোড ও ক্যারোসেল সেভ হয়েছে','✓ Video uploaded & carousel saved to Firestore'));
+  const latest=await fetchLatestDocFromServer(ref);
+  const serverDoc=latest.exists?latest.data:(SITE||{});
+  const baseItems=Array.isArray(serverDoc.carouselItems)
+   ?normalizeCarouselItems(serverDoc.carouselItems,null,{explicit:true}).carouselItems
+   :normalizeCarouselItems(undefined,serverDoc.slides&&serverDoc.slides.length?serverDoc.slides:[]).carouselItems;
+  const merged=mergeCarouselMutation(baseItems,op,payload,now);
+  await setDoc(ref,{carouselItems:merged.carouselItems,slides:merged.slides,carouselUpdatedAt:now},{merge:true});
+  const confirmed=await fetchLatestDocFromServer(ref);
+  const nextSite=confirmed.exists?confirmed.data:{...serverDoc,carouselItems:merged.carouselItems,slides:merged.slides,carouselUpdatedAt:now};
+  SITE=nextSite;
+  const confirmedItems=normalizeCarouselItems(nextSite.carouselItems,null,{explicit:true}).carouselItems.map(x=>({...x,_saved:true}));
+  if(DR){
+   // Preserve unsaved blank draft cards (not yet uploaded/typed) while keeping saved items synced to server
+   const deletedId=op==='DELETE'?String(payload?.id||''):'';
+   const savedIds=new Set(confirmedItems.map(x=>x.id));
+   const unsavedBlanks=(DR.carouselItems||[]).filter(x=>x.id!==deletedId&&!savedIds.has(x.id)&&!extractIframeSrc(x.url));
+   DR.carouselItems=[...confirmedItems,...unsavedBlanks];
+   DR.slides=[...merged.slides];
+  }
+  DR_CAROUSEL_DIRTY=0;
+  syncLog(op,'config/site',{id:payload?.id||'',url:payload?.url||'',prevUrl,count:confirmedItems.length,updatedAt:now,evicted,status:'OK',source:confirmed.source});
+  if(!silent&&op!=='DELETE'){
+   toast(T('✓ ক্যারোসেল পরিবর্তন Firestore-এ সেভ হয়েছে','✓ Carousel update saved to Firestore'));
+  }
   return true;
  }catch(e){
-  toast(T('ভিডিও আপলোড হয়েছে, কিন্তু সেভ ব্যর্থ — "সব সেভ করুন" চাপুন: ','Video uploaded, save failed — tap Save all changes: ')+(e.code||e.message));
+  const errMsg=e?.code||e?.message||String(e);
+  syncLog(op,'config/site',{id:payload?.id||'',url:payload?.url||'',prevUrl,evicted,status:'FAILED',error:errMsg});
+  toast(T('Firestore সেভ ব্যর্থ হয়েছে: ','Firestore save failed: ')+errMsg);
   return false;
  }
 }
@@ -1123,10 +1314,21 @@ window.vuRemove=async slotKey=>{
   const theme=slotKey==='brand_dark'?'dark':'light';
   const bs=brState();
   if(!bs[theme])return;
-  bs[theme].mediaUrl='';delete bs[theme].videoMeta;
-  bs[theme].enabled=false;
+  const prevUrl=String(bs[theme].mediaUrl||BRANDING?.[theme]?.mediaUrl||'').trim();
+  const evicted=prevUrl?vidCacheEvictByUrl(prevUrl):0;
+  const cleared={enabled:false,mediaType:'video',mediaUrl:''};
+  const saved=await persistBrandingTheme(theme,'DELETE',cleared,{prevUrl,evicted});
+  if(saved){
+   delete VU_STATE[slotKey];
+   toast(T(
+    `✓ ${theme==='dark'?'Dark':'Light'} ভিডিও মুছে Firestore-এ সেভ হয়েছে`,
+    `✓ ${theme==='dark'?'Dark':'Light'} video deleted & saved`
+   ));
+  }else{
+   bs[theme]=cleared;
+   BR_DIRTY[theme]=true;
+  }
   draw();
-  toast(T('ভিডিও সরানো হয়েছে — স্থায়ী করতে সেভ করুন','Video removed — tap Save to apply'));
   return;
  }
  if(slotKey.startsWith('carousel_')){
@@ -1134,11 +1336,21 @@ window.vuRemove=async slotKey=>{
   const a=dr().carouselItems;
   const idx=a.findIndex(x=>x.id===itemId);
   if(idx>=0){
-   DRD=1;
-   a[idx].url='';delete a[idx].videoMeta;delete a[idx]._saved;
-   if(a[idx].type==='video_embed')a[idx].type='video_direct';
+   const prevUrl=String(a[idx].url||'').trim();
+   const evicted=prevUrl?vidCacheEvictByUrl(prevUrl):0;
+   const wasOnServer=(SITE?.carouselItems||[]).some(x=>x.id===itemId);
+   if(wasOnServer||prevUrl){
+    const saved=await persistCarouselMutation('DELETE',{id:itemId},{prevUrl,evicted});
+    if(saved){
+     delete VU_STATE[slotKey];
+     toast(T('✓ ভিডিও মুছে Firestore-এ সেভ হয়েছে','✓ Video deleted & synced to app'));
+    }
+   }else{
+    a.splice(idx,1);
+    delete VU_STATE[slotKey];
+    toast(T('ড্রাফট স্লট সরানো হয়েছে','Draft slot removed'));
+   }
    draw();
-   toast(T('ভিডিও সরানো হয়েছে — নতুন ভিডিও আপলোড করুন বা সেভ করুন','Video removed — upload a new video or save changes'));
   }
  }
 };
@@ -1158,13 +1370,23 @@ async function vuStartUpload(slotKey,file){
   toast('⚠ '+msg);
   return;
  }
+ // Capture previous URL so replacing a video never reuses the old URL and evicts it after replacement
+ let previousUrl='';
+ if(slotKey==='brand_light'||slotKey==='brand_dark'){
+  const theme=slotKey==='brand_dark'?'dark':'light';
+  previousUrl=String(brState()[theme]?.mediaUrl||BRANDING?.[theme]?.mediaUrl||'').trim();
+ }else if(slotKey.startsWith('carousel_')){
+  const itemId=slotKey.slice('carousel_'.length);
+  const cur=dr().carouselItems.find(x=>x.id===itemId);
+  previousUrl=String(cur?.url||'').trim();
+ }
  VU_STATE[slotKey]={uploading:true,progress:2,fileName:check.name,statusText:T('ভিডিও যাচাই করা হচ্ছে...','Checking video & duplicate cache...'),error:'',xhr:null};
  vuRefreshSlot(slotKey);
  try{
   const [fileHash,localMeta]=await Promise.all([computeVideoFileKey(file),probeLocalVideoMetadata(file)]);
   if(!VU_STATE[slotKey]?.uploading)return;
   let result=null,reused=false;
-  const existing=findExistingUploadedVideoByHash(fileHash);
+  const existing=findExistingUploadedVideoByHash(fileHash,{excludeUrls:previousUrl?[previousUrl]:[]});
   if(existing){
    result={url:existing.url,videoMeta:normalizeVideoMeta({...localMeta,...existing.videoMeta,fileHash})};
    reused=true;
@@ -1185,21 +1407,28 @@ async function vuStartUpload(slotKey,file){
     ...localMeta,
     ...up.videoMeta,
     bytes:up.videoMeta?.bytes||check.size,
+    uploadedAt:Date.now(),
     fileHash
    });
    result={url:up.url,videoMeta:mergedMeta};
    vidCacheSet(fileHash,result);
   }
   if(!VU_STATE[slotKey]?.uploading)return;
+  const evicted=(previousUrl&&previousUrl!==result.url)?vidCacheEvictByUrl(previousUrl):0;
   VU_STATE[slotKey]={uploading:false,progress:100,error:'',reused,justSaved:false};
 
   if(slotKey==='brand_light'||slotKey==='brand_dark'){
    const theme=slotKey==='brand_dark'?'dark':'light';
    const bs=brState();
-   bs[theme].mediaType='video';
-   bs[theme].mediaUrl=result.url;
-   if(result.videoMeta)bs[theme].videoMeta=result.videoMeta;
-   const saved=await vuPersistBranding(theme);
+   // Auto-enable when admin uploads a new branding video so re-adding after delete displays immediately
+   const nextVariant={enabled:true,mediaType:'video',mediaUrl:result.url};
+   if(result.videoMeta)nextVariant.videoMeta=result.videoMeta;
+   const op=previousUrl?'UPDATE':'ADD';
+   const saved=await persistBrandingTheme(theme,op,nextVariant,{prevUrl:previousUrl,evicted,silent:reused});
+   if(!saved){
+    bs[theme]=nextVariant;
+    BR_DIRTY[theme]=true;
+   }
    VU_STATE[slotKey].justSaved=saved;
    if(reused&&saved)toast(T('✓ একই ভিডিও পুনরায় ব্যবহার ও সেভ হয়েছে','✓ Reused existing video & saved'));
    draw();
@@ -1210,11 +1439,16 @@ async function vuStartUpload(slotKey,file){
    const a=dr().carouselItems;
    const idx=a.findIndex(x=>x.id===itemId);
    if(idx>=0){
-    a[idx].type='video_direct';
-    a[idx].url=result.url;
-    if(result.videoMeta)a[idx].videoMeta=result.videoMeta;
-    const saved=await vuPersistCarousel();
-    a[idx]._saved=saved;
+    const op=previousUrl?'UPDATE':'ADD';
+    const itemPayload={id:itemId,type:'video_direct',url:result.url,videoMeta:result.videoMeta||null,insertIndex:idx};
+    const saved=await persistCarouselMutation(op,itemPayload,{prevUrl:previousUrl,evicted,silent:reused});
+    if(!saved){
+     a[idx].type='video_direct';
+     a[idx].url=result.url;
+     if(result.videoMeta)a[idx].videoMeta=result.videoMeta;
+     a[idx]._saved=false;
+     DR_CAROUSEL_DIRTY=1;
+    }
     VU_STATE[slotKey].justSaved=saved;
     if(reused&&saved)toast(T('✓ একই ভিডিও পুনরায় ব্যবহার ও সেভ হয়েছে','✓ Reused existing video & saved'));
     draw();
@@ -1724,35 +1958,114 @@ function validateCarouselMediaUrl(type,rawUrl){
  if(!validHost||!validPath||!hasParams)return{ok:false,mode:'video_embed',url:clean,reason:T('Cloudinary player embed লিংক দিন (https://player.cloudinary.com/embed/?cloud_name=...&public_id=...)','Use a Cloudinary player embed URL (https://player.cloudinary.com/embed/?cloud_name=...&public_id=...)')};
  return{ok:true,mode:'video_embed',url:clean,reason:''};
 }
-function normalizeCarouselItems(items,fallbackSlides){
- const src=Array.isArray(items)&&items.length?items:(Array.isArray(fallbackSlides)?fallbackSlides.map((u,i)=>({id:'slide_'+i,type:'image',url:String(u||'')})):[]);
+let _GT_ID_SEQ=0;
+function generateUniqueMediaId(prefix='cm'){
+ const p=String(prefix||'cm').replace(/[^a-zA-Z0-9_-]/g,'')||'cm';
+ try{
+  if(typeof crypto!=='undefined'&&typeof crypto.randomUUID==='function'){
+   return`${p}_${crypto.randomUUID().replace(/-/g,'').slice(0,16)}`;
+  }
+ }catch(e){}
+ _GT_ID_SEQ=(_GT_ID_SEQ+1)%100000;
+ return`${p}_${Date.now().toString(36)}_${_GT_ID_SEQ.toString(36)}_${Math.random().toString(36).slice(2,8)}`;
+}
+function normalizeCarouselItems(items,fallbackSlides,opts={}){
+ const explicitEmpty=!!opts?.explicit||(Array.isArray(items)&&fallbackSlides===null);
+ const hasItemsArray=Array.isArray(items);
+ const src=explicitEmpty
+  ?(hasItemsArray?items:[])
+  :(hasItemsArray&&items.length?items:(Array.isArray(fallbackSlides)?fallbackSlides.map((u,i)=>({id:'slide_'+i,type:'image',url:String(u||'')})):[]));
  const normalized=[];
+ const seenIds=new Set();
  src.forEach((it,i)=>{
   if(!it)return;
   const url=extractIframeSrc(typeof it==='string'?it:it.url);
   if(!url)return;
   const type=normalizeCarouselType(typeof it==='string'?'image':it.type);
-  const id=String((typeof it==='object'&&it.id)||('c_'+i)).trim()||('c_'+i);
+  const rawId=String((typeof it==='object'&&it.id)||('c_'+i)).trim()||('c_'+i);
+  let id=rawId,n=2;
+  while(seenIds.has(id)){id=`${rawId}_${n++}`}
+  seenIds.add(id);
   const entry={id,type,url};
   if(type==='video_direct'&&typeof it==='object'&&it.videoMeta){
    const vm=normalizeVideoMeta(it.videoMeta);
    if(vm)entry.videoMeta=vm;
   }
+  const updatedAt=typeof it==='object'?Math.max(0,Math.floor(ms(it.updatedAt)||0)):0;
+  if(updatedAt>0)entry.updatedAt=updatedAt;
   normalized.push(entry);
  });
  const slides=normalized.filter(x=>x.type==='image').map(x=>x.url);
  return{carouselItems:normalized,slides};
+}
+function mergeCarouselMutation(serverItems,op,payload={},nowMs=Date.now()){
+ const now=Math.max(1,Math.floor(+nowMs||Date.now()));
+ const base=normalizeCarouselItems(Array.isArray(serverItems)?serverItems:[],null,{explicit:true}).carouselItems.map(x=>({...x}));
+ const id=String(payload?.id||'').trim();
+ if(op==='DELETE'){
+  const next=id?base.filter(x=>x.id!==id):base;
+  return normalizeCarouselItems(next,null,{explicit:true});
+ }
+ if(op==='REORDER'){
+  const dir=payload?.dir<0?-1:1;
+  const idx=base.findIndex(x=>x.id===id);
+  const j=idx+dir;
+  if(idx>=0&&j>=0&&j<base.length){
+   [base[idx],base[j]]=[base[j],base[idx]];
+  }
+  return normalizeCarouselItems(base,null,{explicit:true});
+ }
+ if(op==='SYNC_ALL'){
+  const list=Array.isArray(payload?.items)?payload.items:[];
+  const prevById=new Map(base.map(x=>[x.id,x]));
+  const stamped=list.map(it=>{
+   const cleanUrl=extractIframeSrc(it?.url);
+   if(!cleanUrl)return null;
+   const type=normalizeCarouselType(it?.type);
+   const itemId=String(it?.id||'').trim()||generateUniqueMediaId('cm');
+   const prev=prevById.get(itemId);
+   const changed=!prev||prev.url!==cleanUrl||prev.type!==type;
+   const out={id:itemId,type,url:cleanUrl,updatedAt:changed?now:(prev.updatedAt||now)};
+   if(type==='video_direct'&&it?.videoMeta){
+    const vm=normalizeVideoMeta(it.videoMeta);
+    if(vm)out.videoMeta=vm;
+   }
+   return out;
+  }).filter(Boolean);
+  return normalizeCarouselItems(stamped,null,{explicit:true});
+ }
+ // ADD or UPDATE
+ const cleanUrl=extractIframeSrc(payload?.url);
+ const type=normalizeCarouselType(payload?.type||'video_direct');
+ const v=validateCarouselMediaUrl(type,cleanUrl);
+ if(!v.ok)throw new Error(v.reason);
+ const nextId=id||generateUniqueMediaId('cm');
+ const entry={id:nextId,type:v.mode,url:v.url,updatedAt:now};
+ if(v.mode==='video_direct'&&payload?.videoMeta){
+  const vm=normalizeVideoMeta(payload.videoMeta);
+  if(vm)entry.videoMeta=vm;
+ }
+ const existingIdx=base.findIndex(x=>x.id===nextId);
+ if(existingIdx>=0){
+  base[existingIdx]=entry;
+ }else if(Number.isInteger(payload?.insertIndex)&&payload.insertIndex>=0&&payload.insertIndex<=base.length){
+  base.splice(payload.insertIndex,0,entry);
+ }else{
+  base.push(entry);
+ }
+ return normalizeCarouselItems(base,null,{explicit:true});
 }
 function ciPreviewHtml(it){
  const clean=extractIframeSrc(it.url);
  if(!clean)return`<small class="mu">${T('প্রিভিউ দেখতে URL বসান','Paste a URL to preview')}</small>`;
  const v=validateCarouselMediaUrl(it.type,clean);
  if(!v.ok)return`<div class="br-err">⚠ ${esc(v.reason)}</div>`;
- if(v.mode==='image')return`<img class="ci-prev" src="${esc(v.url)}" alt="Carousel image preview">`;
- if(v.mode==='video_direct')return`<video class="ci-prev" src="${esc(v.url)}" autoplay loop muted playsinline controls></video>`;
+ const mKey=`${it.id||''}:${v.url}#${+it.updatedAt||0}`;
+ if(v.mode==='image')return`<img class="ci-prev" data-media-key="${esc(mKey)}" src="${esc(v.url)}" alt="Carousel image preview">`;
+ if(v.mode==='video_direct')return`<video class="ci-prev" data-media-key="${esc(mKey)}" src="${esc(v.url)}" autoplay loop muted playsinline controls></video>`;
  const sep=v.url.includes('?')?'&':'?';
  const previewSrc=v.url+(v.url.includes('muted=')?'':sep+'autoplay=true&loop=true&muted=true&controls=false');
- return`<iframe class="ci-iframe" src="${esc(previewSrc)}" allow="autoplay; encrypted-media" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="no-referrer"></iframe><small class="mu" style="font-size:11px">${T('অ্যাপে মিউট, অটো-প্লে ও সোয়াইপ-সাপোর্টসহ চলবে','Plays muted & looping inside the app with swipe pass-through')}</small>`;
+ return`<iframe class="ci-iframe" data-media-key="${esc(mKey)}" src="${esc(previewSrc)}" allow="autoplay; encrypted-media" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="no-referrer"></iframe><small class="mu" style="font-size:11px">${T('অ্যাপে মিউট, অটো-প্লে ও সোয়াইপ-সাপোর্টসহ চলবে','Plays muted & looping inside the app with swipe pass-through')}</small>`;
 }
 
 /* ===== Archive, Audit Log, Search & Notification pure helpers ===== */
@@ -1852,7 +2165,28 @@ window.runConfirmModal=async()=>{const fn=CM_CB;closeConfirmModal();if(typeof fn
 const toDateInputVal=t=>{if(!t)return'';const d=new Date(+t);if(Number.isNaN(d.getTime()))return'';const p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
 const fromDateInputVal=(s,endOfDay=false)=>{if(!s)return 0;const parts=String(s).split('-').map(Number);if(parts.length!==3)return 0;const d=new Date(parts[0],parts[1]-1,parts[2],endOfDay?23:0,endOfDay?59:0,endOfDay?59:0,0);return d.getTime()};
 function start(){const w=(r,f)=>un.push(onSnapshot(r,s=>{f(s);draw()},e=>toast('Permission: '+e.code)));
-w(doc(db,'config','site'),s=>{SITE=s.data()||{};if(!DRD)DR=null});w(doc(db,'config','branding'),s=>{BRANDING=s.exists()?(s.data()||null):null;if(!BR_DRAFT)BR_DRAFT=null});w(doc(db,'config','games'),s=>{const d=s.exists()?(s.data()||{}):{};GAMES_META={updatedAt:ms(d.updatedAt),updatedBy:String(d.updatedBy||'')};GAMES=parseGamesConfigDoc(d)});w(doc(db,'config','payment'),s=>PAY=s.data()||{});
+w(doc(db,'config','site'),s=>{
+ SITE=s.exists()?(s.data()||{}):{};
+ const hasExplicit=Array.isArray(SITE.carouselItems);
+ const count=hasExplicit?SITE.carouselItems.length:(SITE.slides?.length||0);
+ syncLog('SNAPSHOT','config/site',{source:s.metadata?.fromCache?'CACHE':'SERVER',count,updatedAt:ms(SITE.carouselUpdatedAt)});
+ if(!DRD&&!DR_CAROUSEL_DIRTY){DR=null}
+ else if(DR&&!DR_CAROUSEL_DIRTY){
+  const fresh=hasExplicit
+   ?normalizeCarouselItems(SITE.carouselItems,null,{explicit:true})
+   :normalizeCarouselItems(undefined,SITE.slides&&SITE.slides.length?SITE.slides:DEMO.slides);
+  const savedIds=new Set(fresh.carouselItems.map(x=>x.id));
+  const unsavedBlanks=(DR.carouselItems||[]).filter(x=>!savedIds.has(x.id)&&!extractIframeSrc(x.url));
+  DR.carouselItems=[...fresh.carouselItems.map(x=>({...x,_saved:true})),...unsavedBlanks];
+  DR.slides=[...fresh.slides];
+ }
+});
+w(doc(db,'config','branding'),s=>{
+ BRANDING=s.exists()?(s.data()||null):null;
+ syncLog('SNAPSHOT','config/branding',{source:s.metadata?.fromCache?'CACHE':'SERVER',enabled:!!BRANDING?.enabled,updatedAt:ms(BRANDING?.updatedAt)});
+ if(BR_DRAFT)syncBrandingDraftFromServer(BRANDING);
+});
+w(doc(db,'config','games'),s=>{const d=s.exists()?(s.data()||{}):{};GAMES_META={updatedAt:ms(d.updatedAt),updatedBy:String(d.updatedBy||'')};GAMES=parseGamesConfigDoc(d)});w(doc(db,'config','payment'),s=>PAY=s.data()||{});
 w(collection(db,'plans'),s=>PLANS=s.docs.map(d=>({id:d.id,...d.data()})));w(collection(db,'events'),s=>EVS=s.docs.map(d=>({id:d.id,...d.data()})));
 w(collectionGroup(db,'bookings'),s=>{
  const o=bq(),first=!BKI;BKI=1;
@@ -2157,22 +2491,22 @@ return`<h2>${T('কনটেন্ট কাস্টমাইজ','Customise co
 <div class="card"><div class="row" style="padding:0;border:0"><div><b>POWERED BY Branding (Light / Dark)</b><br><small class="mu">${brSummary}</small></div><button class="btn s" onclick="go('branding')">${T('ম্যানেজ করুন','Configure')}</button></div></div>
 <div class="card"><h3>${T('হিরো ক্যারোসেল (ছবি + ডিরেক্ট ভিডিও আপলোড)','Hero Carousel (Images + Direct Video Upload)')}</h3>
 <p class="mu" style="font-size:13px;margin-bottom:10px">${T('ছবির জন্য PostImage URL ব্যবহার করুন এবং ভিডিও সরাসরি ফোন গ্যালারি বা ফাইল থেকে আপলোড করুন। পুরোনো সেভ করা ভিডিও URL ও Embed লিংকও স্বাভাবিকভাবে চলবে।','Use PostImage direct URLs for images, and upload videos straight from your phone gallery or files. Previously saved video URLs and Cloudinary embeds stay fully supported.')}</p>
-${D.carouselItems.map((it,i)=>{const slotKey='carousel_'+it.id;const isVid=it.type==='video_direct'||it.type==='video_embed';return`<div class="ci-card">
+${D.carouselItems.map((it,i)=>{const slotKey='carousel_'+it.id;const domId=vuDomId(it.id);const idArg=esc(it.id);const isVid=it.type==='video_direct'||it.type==='video_embed';return`<div class="ci-card" data-item-id="${idArg}">
  <div class="ci-bar">
   <span class="ci-idx">#${i+1}</span>
-  <select style="flex:1;min-width:150px;padding:6px 10px" onchange="ciSet(${i},'type',this.value)">
+  <select style="flex:1;min-width:150px;padding:6px 10px" onchange="ciSet('${idArg}','type',this.value)">
    <option value="image" ${it.type==='image'?'selected':''}>🖼 ${T('ইমেজ (PostImage URL)','Image (PostImage URL)')}</option>
    <option value="video_direct" ${it.type==='video_direct'?'selected':''}>🎬 ${T('ভিডিও (ডিরেক্ট আপলোড)','Video (Direct Upload)')}</option>
    ${it.type==='video_embed'?`<option value="video_embed" selected>▶ ${T('পুরোনো Cloudinary Embed','Legacy Cloudinary Embed')}</option>`:''}
   </select>
-  <button type="button" class="btn s o" ${i===0?'disabled':''} onclick="ciMove(${i},-1)" title="Move up">↑</button>
-  <button type="button" class="btn s o" ${i===D.carouselItems.length-1?'disabled':''} onclick="ciMove(${i},1)" title="Move down">↓</button>
-  <button type="button" class="btn s r" onclick="ciDel(${i})" title="Remove">✕</button>
+  <button type="button" class="btn s o" ${i===0?'disabled':''} onclick="ciMove('${idArg}',-1)" title="Move up">↑</button>
+  <button type="button" class="btn s o" ${i===D.carouselItems.length-1?'disabled':''} onclick="ciMove('${idArg}',1)" title="Move down">↓</button>
+  <button type="button" class="btn s r" onclick="ciDel('${idArg}')" title="Remove">✕</button>
  </div>
  ${isVid
-  ?`<div id="ci_vu_${i}">${renderVideoUploadWidget({slotKey,url:it.url,videoMeta:it.videoMeta,legacyEmbed:it.type==='video_embed',saved:!!it._saved})}</div>`
-  :`<input type="url" value="${esc(it.url)}" placeholder="https://i.postimg.cc/.../hero.jpg" oninput="ciUrl(${i},this.value)">
-    <div id="ci_prev_${i}" style="margin-top:6px">${ciPreviewHtml(it)}</div>`}
+  ?`<div id="ci_vu_${domId}">${renderVideoUploadWidget({slotKey,url:it.url,videoMeta:it.videoMeta,legacyEmbed:it.type==='video_embed',saved:!!it._saved})}</div>`
+  :`<input type="url" value="${esc(it.url)}" placeholder="https://i.postimg.cc/.../hero.jpg" oninput="ciUrl('${idArg}',this.value)">
+    <div id="ci_prev_${domId}" style="margin-top:6px">${ciPreviewHtml(it)}</div>`}
 </div>`}).join('')||`<p class="mu" style="margin-bottom:10px">${T('কোনো ক্যারোসেল আইটেম নেই','No carousel items yet')}</p>`}
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
  <button type="button" class="btn o s" onclick="ciAdd('image')">+ 🖼 ${T('ছবি যোগ (URL)','Add Image (URL)')}</button>
@@ -2268,14 +2602,20 @@ notify(){
 set(){const sg=(v,cur,fn,l)=>`<div class="seg">${l.map(([k,n])=>`<button class="${cur===k?'on':''}" onclick="${fn}('${k}')">${n}</button>`).join('')}</div>`;
 return`<h2>${T('সেটিংস','Settings')}</h2><div class="card"><h3>${T('থিম','Theme')}</h3>${sg(0,TH,'setTh',[['system',T('ডিভাইস অনুযায়ী','Device')],['dark',T('ডার্ক','Dark')],['light',T('লাইট','Light')]])}</div><div class="card"><h3>${T('ভাষা','Language')}</h3>${sg(0,LG,'setLg',[['system',T('ডিভাইস অনুযায়ী','Device')],['bn','বাংলা'],['en','English']])}</div>`}};
 const DEFSOC=[{t:'wa',u:''},{t:'call',u:''},{t:'dir',u:''}];
-const dr=()=>DR||(DR={
- slides:JSON.parse(JSON.stringify((SITE.slides&&SITE.slides.length?SITE.slides:DEMO.slides))),
- carouselItems:JSON.parse(JSON.stringify(normalizeCarouselItems(SITE.carouselItems,SITE.slides&&SITE.slides.length?SITE.slides:DEMO.slides).carouselItems)),
- soc:JSON.parse(JSON.stringify(SITE.soc&&SITE.soc.length?SITE.soc:DEFSOC)),
- sports:JSON.parse(JSON.stringify(SPORTS())),
- addons:JSON.parse(JSON.stringify(ADDONS())),
- fields:JSON.parse(JSON.stringify(SITE.fields||[]))
-});
+const dr=()=>DR||(DR=(()=>{
+ const hasExplicit=Array.isArray(SITE.carouselItems);
+ const norm=hasExplicit
+  ?normalizeCarouselItems(SITE.carouselItems,null,{explicit:true})
+  :normalizeCarouselItems(undefined,SITE.slides&&SITE.slides.length?SITE.slides:DEMO.slides);
+ return{
+  slides:JSON.parse(JSON.stringify(norm.slides)),
+  carouselItems:JSON.parse(JSON.stringify(norm.carouselItems.map(x=>({...x,_saved:true})))),
+  soc:JSON.parse(JSON.stringify(SITE.soc&&SITE.soc.length?SITE.soc:DEFSOC)),
+  sports:JSON.parse(JSON.stringify(SPORTS())),
+  addons:JSON.parse(JSON.stringify(ADDONS())),
+  fields:JSON.parse(JSON.stringify(SITE.fields||[]))
+ };
+})());
 const lst=(key,title,arr)=>`<div class="card"><h3>${title}</h3>${arr.map((x,i)=>`<div class="row"><input style="flex:2" value="${esc(x.n)}" placeholder="বাংলা" onchange="li('${key}',${i},'n',this.value)"><input style="flex:2" value="${esc(x.e||'')}" placeholder="English" onchange="li('${key}',${i},'e',this.value)"><input style="flex:1" type="number" value="${x.p}" onchange="li('${key}',${i},'p',+this.value)"><button class="btn s r" onclick="li('${key}',${i})">✕</button></div>${key==='sports'?`<div class="row" style="padding-top:0"><input style="flex:1 1 100%" placeholder="${T('পোস্ট ইমেজ লিংক','Post image link')}" value="${esc(x.img||'')}" onchange="li('${key}',${i},'img',this.value)"><input style="flex:1" placeholder="${T('বিবরণ (বাংলা)','Description (Bangla)')}" value="${esc(x.ds||'')}" onchange="li('${key}',${i},'ds',this.value)"><input style="flex:1" placeholder="Description (English)" value="${esc(x.dse||'')}" onchange="li('${key}',${i},'dse',this.value)"><input style="flex:1" placeholder="${T('দামের নিচের লেখা (বাংলা)','Price note (Bangla)')}" value="${esc(x.nt||'')}" onchange="li('${key}',${i},'nt',this.value)"><input style="flex:1" placeholder="Price note (English)" value="${esc(x.nte||'')}" onchange="li('${key}',${i},'nte',this.value)"></div><hr style="border:0;border-top:1px dashed var(--ln);margin:4px 0 10px">`:''}`).join('')}<br><button class="btn o s" onclick="li('${key}',-1)">+ ${T('নতুন','New')}</button></div>`;
 function mgr(col,title,list,f){const D=DRM[col],all=[...list.map(x=>D[x.id]||x),...Object.values(D).filter(x=>x.id.startsWith('new'))];const seed=!all.length?`<div class="card"><p class="mu">${T('এখনো কিছু নেই। ইউজার সাইটের ডেমো ডেটা লোড করে এডিট করুন।','Nothing yet. Load the user-site demo data to edit it.')}</p><br><button class="btn" onclick="seedDemo('${col}')">${T('ডেমো ডেটা লোড করুন','Load demo data')}</button></div>`:'';
 return`<h2>${title}</h2>${seed}${all.map(x=>`<div class="card">${f.map(([k,n,t])=>`<label>${n}</label><input type="${t||'text'}" value="${esc(Array.isArray(x[k])?x[k].join(', '):x[k])}" onchange="upd('${col}','${x.id}','${k}',this.value,'${t||''}')">`).join('')}<br><br><button class="btn s r" onclick="del('${col}','${x.id}')">${T('ডিলিট','Delete')}</button></div>`).join('')}<button class="btn o" onclick="addDoc2('${col}')">+ ${T('নতুন যোগ করুন','Add new')}</button> <button class="btn" onclick="saveM('${col}')">💾 ${T('সেভ করুন','Save')}</button>`}
@@ -2285,18 +2625,67 @@ window.lv=(k,v)=>{lvd()[k]=v;if(k==='on'||k==='st')draw()};
 window.saveLive=async()=>{const L=lvd();if(!+L.st)return toast(T('শুরুর সময় দিন','Set the start time'));if(!L.cA&&!L.cB)return toast(T('ক্লাবের নাম দিন','Enter club names'));if(await ok(setDoc(doc(db,'config','site'),{live:{...L,on:L.on?1:0,st:+L.st,du:+L.du||90,fin:+L.fin||0}},{merge:true})))LVD=null};
 window.clearLive=async()=>{if(!confirm(T('লাইভ ম্যাচ মুছবেন?','Clear the live match?')))return;if(await ok(setDoc(doc(db,'config','site'),{live:deleteField()},{merge:true})))LVD=null};
 window.sd=(i,v)=>{const a=dr().slides;DRD=1;if(i===-1)a.push('');else if(v!==undefined)a[i]=v;else a.splice(i,1);if(i===-1||v===undefined)draw()};
-window.ciAdd=type=>{const a=dr().carouselItems;DRD=1;const id='c_'+Date.now()+'_'+a.length;a.push({id,type:normalizeCarouselType(type),url:''});draw()};
-window.ciDel=i=>{const a=dr().carouselItems;if(a[i])vuCancel('carousel_'+a[i].id,true);DRD=1;a.splice(i,1);draw()};
-window.ciMove=(i,dir)=>{const a=dr().carouselItems,j=i+dir;if(j<0||j>=a.length)return;DRD=1;[a[i],a[j]]=[a[j],a[i]];draw()};
-window.ciSet=(i,k,v)=>{
- const a=dr().carouselItems;if(!a[i])return;
- DRD=1;
+const ciFindIdx=(arr,idOrIdx)=>typeof idOrIdx==='number'?idOrIdx:arr.findIndex(x=>x.id===String(idOrIdx));
+window.ciAdd=type=>{
+ const a=dr().carouselItems;
+ const id=generateUniqueMediaId('cm');
+ a.push({id,type:normalizeCarouselType(type),url:'',_saved:false});
+ DR_CAROUSEL_DIRTY=1;
+ draw();
+};
+window.ciDel=async idOrIdx=>{
+ const a=dr().carouselItems;
+ const i=ciFindIdx(a,idOrIdx);
+ if(i<0||!a[i])return;
+ const item=a[i];
+ vuCancel('carousel_'+item.id,true);
+ const prevUrl=String(item.url||'').trim();
+ const evicted=(item.type==='video_direct'&&prevUrl)?vidCacheEvictByUrl(prevUrl):0;
+ const wasOnServer=Array.isArray(SITE.carouselItems)
+  ?SITE.carouselItems.some(x=>x.id===item.id)
+  :!!(item._saved&&prevUrl);
+ if(wasOnServer){
+  const saved=await persistCarouselMutation('DELETE',{id:item.id},{prevUrl,evicted});
+  if(saved){
+   delete VU_STATE['carousel_'+item.id];
+   toast(T('✓ আইটেম মুছে Firestore-এ সেভ হয়েছে','✓ Item deleted & synced to app'));
+  }
+ }else{
+  a.splice(i,1);
+  delete VU_STATE['carousel_'+item.id];
+  if(!a.some(x=>!x._saved))DR_CAROUSEL_DIRTY=0;
+ }
+ draw();
+};
+window.ciMove=async(idOrIdx,dir)=>{
+ const a=dr().carouselItems;
+ const i=ciFindIdx(a,idOrIdx);
+ const j=i+dir;
+ if(i<0||j<0||j>=a.length)return;
+ const movedId=a[i].id;
+ const bothSaved=!!(a[i]._saved&&a[j]._saved);
+ [a[i],a[j]]=[a[j],a[i]];
+ DR_CAROUSEL_DIRTY=1;
+ draw();
+ if(bothSaved){
+  await persistCarouselMutation('REORDER',{id:movedId,dir},{silent:true});
+  draw();
+ }
+};
+window.ciSet=(idOrIdx,k,v)=>{
+ const a=dr().carouselItems;
+ const i=ciFindIdx(a,idOrIdx);
+ if(i<0||!a[i])return;
+ DR_CAROUSEL_DIRTY=1;
  if(k==='type'){
   const nextType=normalizeCarouselType(v);
   if(a[i].type!==nextType){
    vuCancel('carousel_'+a[i].id,true);
    const cur=extractIframeSrc(a[i].url);
-   if(cur&&!validateCarouselMediaUrl(nextType,cur).ok){a[i].url='';delete a[i].videoMeta;delete a[i]._saved}
+   if(cur&&!validateCarouselMediaUrl(nextType,cur).ok){
+    if(a[i].type==='video_direct')vidCacheEvictByUrl(cur);
+    a[i].url='';delete a[i].videoMeta;a[i]._saved=false;
+   }
   }
   a[i].type=nextType;
  }else{
@@ -2304,7 +2693,16 @@ window.ciSet=(i,k,v)=>{
  }
  draw();
 };
-window.ciUrl=(i,v)=>{const a=dr().carouselItems;if(!a[i])return;DRD=1;a[i].url=extractIframeSrc(v);const p=$('#ci_prev_'+i);if(p)p.innerHTML=ciPreviewHtml(a[i])};
+window.ciUrl=(idOrIdx,v)=>{
+ const a=dr().carouselItems;
+ const i=ciFindIdx(a,idOrIdx);
+ if(i<0||!a[i])return;
+ DR_CAROUSEL_DIRTY=1;
+ a[i].url=extractIframeSrc(v);
+ a[i]._saved=false;
+ const p=$('#ci_prev_'+vuDomId(a[i].id));
+ if(p)p.innerHTML=ciPreviewHtml(a[i]);
+};
 window.so=(i,k,v)=>{const a=dr().soc;DRD=1;if(i===-1)a.push({t:'facebook',u:''});else if(k)a[i][k]=v;else a.splice(i,1);if(i===-1||!k)draw()};
 
 const supList=()=>[...CHATS].sort((x,y)=>(y.ts||0)-(x.ts||0)).map(c=>`<button class="supc ${c.id===SUPID?'on':''}" onclick="supOpen('${esc(c.id)}')"><b>${esc(c.n||c.e||c.id.slice(0,8))}${c.id.startsWith('g_')?' <span class="tag">Guest</span>':''}</b>${unr(c)?`<i class="supb">${unr(c)>99?'99+':unr(c)}</i>`:''}<small>${c.lf==='a'?T('আপনি: ','You: '):''}${esc(c.last||'')}</small><em>${fd(c.ts)}</em></button>`).join('')||`<p class="mu" style="padding:14px">${T('এখনো কোনো মেসেজ নেই','No messages yet')}</p>`;
@@ -2450,16 +2848,37 @@ window.saveContent=async()=>{
   const v=validateCarouselMediaUrl(it.type,clean);
   if(!v.ok){toast(`Carousel #${i+1}: ${v.reason}`);return}
  }
- const norm=normalizeCarouselItems(D.carouselItems,[]);
- const syncedSlides=norm.slides.length?norm.slides:(D.carouselItems.length?[]:(SITE.slides||DEMO.slides));
- const r=await ok(setDoc(doc(db,'config','site'),{
+ const ref=doc(db,'config','site');
+ const now=Date.now();
+ let serverItems=Array.isArray(SITE.carouselItems)?SITE.carouselItems:[];
+ try{
+  const latest=await fetchLatestDocFromServer(ref);
+  if(latest.exists&&Array.isArray(latest.data?.carouselItems))serverItems=latest.data.carouselItems;
+ }catch(e){}
+ const prevUrls=new Set(serverItems.map(x=>String(x?.url||'').trim()).filter(Boolean));
+ const norm=mergeCarouselMutation(serverItems,'SYNC_ALL',{items:D.carouselItems},now);
+ const nextUrls=new Set(norm.carouselItems.map(x=>x.url));
+ let evicted=0;
+ prevUrls.forEach(u=>{if(!nextUrls.has(u))evicted+=vidCacheEvictByUrl(u)});
+ const r=await ok(setDoc(ref,{
   carouselItems:norm.carouselItems,
-  slides:syncedSlides,
+  slides:norm.slides,
+  carouselUpdatedAt:now,
   texts:{...Object.fromEntries(['secSp','secSpS','ftD','contact','locTxt','hours','cpr'].flatMap(k=>[[k,g('t_'+k)],[k+'e',g('t_'+k+'e')]])),h1:g('t_h1'),h1e:g('t_h1e'),hp:g('t_hp'),hpe:g('t_hpe'),feat:ln('#t_feat'),feate:ln('#t_feate'),fac:ln('#t_fac'),face:ln('#t_face')},
   logo:g('c_logo').trim(),tel:g('c_tel').trim(),ftn:ln('#c_ftn'),wa:g('c_wa').trim(),map:g('c_map').trim(),
   sports:D.sports,addons:D.addons,fields:D.fields.filter(f=>f.k),soc:D.soc.filter(s=>s.t)
  },{merge:true}));
- if(r){DRD=0;DR=null;draw()}
+ if(r){
+  try{
+   const confirmed=await fetchLatestDocFromServer(ref);
+   if(confirmed.exists)SITE=confirmed.data;
+  }catch(e){}
+  DRD=0;DR_CAROUSEL_DIRTY=0;DR=null;
+  syncLog('UPDATE','config/site',{status:'OK',count:norm.carouselItems.length,updatedAt:now,evicted});
+  draw();
+ }else{
+  syncLog('UPDATE','config/site',{status:'FAILED',count:norm.carouselItems.length,evicted});
+ }
 };
 window.fld=(i,k,v)=>{const f=dr().fields;DRD=1;if(i===-1)f.push({k:'',v:''});else if(k)f[i][k]=v;else f.splice(i,1);if(i===-1||!k)draw()};
 
@@ -3027,6 +3446,6 @@ window.draw=draw;window.$=$;Object.defineProperty(window,'FT',{get:()=>FT,set:v=
 Object.defineProperty(window,'BK_Q',{get:()=>BK_Q,set:v=>BK_Q=v});Object.defineProperty(window,'BK_SP',{get:()=>BK_SP,set:v=>BK_SP=v});Object.defineProperty(window,'BK_DT',{get:()=>BK_DT,set:v=>BK_DT=v});Object.defineProperty(window,'BK_ARCH',{get:()=>BK_ARCH,set:v=>BK_ARCH=v});
 Object.defineProperty(window,'TR_Q',{get:()=>TR_Q,set:v=>TR_Q=v});Object.defineProperty(window,'TR_ST',{get:()=>TR_ST,set:v=>TR_ST=v});Object.defineProperty(window,'TR_DT',{get:()=>TR_DT,set:v=>TR_DT=v});Object.defineProperty(window,'TR_ARCH',{get:()=>TR_ARCH,set:v=>TR_ARCH=v});
 Object.defineProperty(window,'MR_Q',{get:()=>MR_Q,set:v=>MR_Q=v});Object.defineProperty(window,'MR_ST',{get:()=>MR_ST,set:v=>MR_ST=v});Object.defineProperty(window,'MR_DT',{get:()=>MR_DT,set:v=>MR_DT=v});Object.defineProperty(window,'MR_ARCH',{get:()=>MR_ARCH,set:v=>MR_ARCH=v});
-window.__gtAdminHelpers={isMemReqActive,effectiveMemApproval,canApproveReg,computeMembershipDates,computeRegKpis,filterRegList,detectNewRegEvents,normalizeBrandingMediaType,validateBrandingMediaUrl,normalizeVideoMeta,validateThemeVariant,buildBrandingPayload,CLD_CLOUD_NAME,CLD_VIDEO_PRESET,CLD_VIDEO_FOLDER,CLD_VIDEO_ENDPOINT,CLD_VIDEO_MAX_BYTES,CLD_VIDEO_ALLOWED_MIMES,CLD_VIDEO_ALLOWED_EXTS,formatVideoBytes,formatVideoDuration,describeVideoOrientation,validateVideoUploadFile,shouldRetryVideoUploadWithoutFolder,buildCloudinaryVideoFormData,parseCloudinaryVideoResponse,friendlyCloudinaryVideoError,uploadVideoToCloudinary,computeVideoFileKey,vidCacheGet,vidCacheSet,extractIframeSrc,normalizeCarouselType,validateCarouselMediaUrl,normalizeCarouselItems,buildAuditEntry,buildBookingAuditEntry,filterRecordsByArchiveAndQuery,parseBookingHoursInput,filterBookingsList,filterUsersForNotification,resolveNotificationRoute,buildNotificationPayload,normalizeGameOrientation,isPrivateOrLocalHost,validateGameUrl,slugifyGameId,parseGamesConfigDoc,validateGameEntry,reorderGamesList,buildGamesConfigPayload,aggregateGameStatsFromUsers,filterAdminGames,formatAdminPlaytime};
+window.__gtAdminHelpers={isMemReqActive,effectiveMemApproval,canApproveReg,computeMembershipDates,computeRegKpis,filterRegList,detectNewRegEvents,normalizeBrandingMediaType,validateBrandingMediaUrl,normalizeVideoMeta,validateThemeVariant,extractBrandingVariantFromDoc,buildBrandingPayload,mergeBrandingThemeUpdate,CLD_CLOUD_NAME,CLD_VIDEO_PRESET,CLD_VIDEO_FOLDER,CLD_VIDEO_ENDPOINT,CLD_VIDEO_MAX_BYTES,CLD_VIDEO_ALLOWED_MIMES,CLD_VIDEO_ALLOWED_EXTS,formatVideoBytes,formatVideoDuration,describeVideoOrientation,validateVideoUploadFile,shouldRetryVideoUploadWithoutFolder,buildCloudinaryVideoFormData,parseCloudinaryVideoResponse,friendlyCloudinaryVideoError,uploadVideoToCloudinary,computeVideoFileKey,vidCacheGet,vidCacheSet,vidCacheEvictByUrl,vidCacheClearAll,findExistingUploadedVideoByHash,DELETED_VIDEO_URLS,sanitizeUrlForLog,generateUniqueMediaId,extractIframeSrc,normalizeCarouselType,validateCarouselMediaUrl,normalizeCarouselItems,mergeCarouselMutation,buildAuditEntry,buildBookingAuditEntry,filterRecordsByArchiveAndQuery,parseBookingHoursInput,filterBookingsList,filterUsersForNotification,resolveNotificationRoute,buildNotificationPayload,normalizeGameOrientation,isPrivateOrLocalHost,validateGameUrl,slugifyGameId,parseGamesConfigDoc,validateGameEntry,reorderGamesList,buildGamesConfigPayload,aggregateGameStatsFromUsers,filterAdminGames,formatAdminPlaytime};
 applyTheme();nav();
 </script></body></html>
