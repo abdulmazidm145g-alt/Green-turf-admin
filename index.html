@@ -684,7 +684,7 @@ window.removeBranding=async()=>{
 };
 
 /* ===== Reusable Cloudinary Direct Video Upload Engine (Unsigned, NO API key/secret) ===== */
-const CLD_CLOUD_NAME='lk1gl0ic3';
+const CLD_CLOUD_NAME='ik1goic3';
 const CLD_VIDEO_PRESET='greenturf_videos';
 const CLD_VIDEO_FOLDER='green-turf/videos';
 const CLD_VIDEO_ENDPOINT=`https://api.cloudinary.com/v1_1/${CLD_CLOUD_NAME}/video/upload`;
@@ -794,8 +794,8 @@ function friendlyCloudinaryVideoError(status,rawText){
  if(low.includes('invalid video')||low.includes('unsupported')||low.includes('format not allowed')){
   return T('ভিডিও ফরম্যাটটি Cloudinary সমর্থন করেনি। অনুগ্রহ করে স্ট্যান্ডার্ড MP4 (H.264) ভিডিও দিন।','Unsupported video format. Please choose a standard MP4 (H.264), WebM, or MOV video.');
  }
- if(status===401||status===403){
-  return T(`Cloudinary আপলোড অনুমোদিত হয়নি (${status})। "${CLD_VIDEO_PRESET}" preset-এর Signing Mode "Unsigned" আছে কি না চেক করুন।`,`Cloudinary rejected the upload (${status}). Ensure preset "${CLD_VIDEO_PRESET}" uses Unsigned signing mode.`);
+ if(status===401||status===403||low.includes('unknown api key')){
+  return T(`Cloudinary আপলোড অনুমোদিত হয়নি (${status||401})। Cloud Name "${CLD_CLOUD_NAME}" এবং "${CLD_VIDEO_PRESET}" preset-এর Signing Mode "Unsigned" আছে কি না চেক করুন।`,`Cloudinary rejected the upload (${status||401}). Verify Cloud Name "${CLD_CLOUD_NAME}" and ensure preset "${CLD_VIDEO_PRESET}" uses Unsigned signing mode.`);
  }
  if(msg)return T('আপলোড ব্যর্থ: ','Upload failed: ')+msg;
  if(status)return T(`আপলোড ব্যর্থ হয়েছে (HTTP ${status})। আবার চেষ্টা করুন।`,`Upload failed (HTTP ${status}). Please try again.`);
